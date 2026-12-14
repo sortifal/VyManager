@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import {
@@ -23,7 +23,7 @@ import { LanguageSelector } from "@/components/ui/language-selector";
 import { SearchCommand } from "@/components/search/SearchCommand";
 import { BugReportModal } from "@/components/bug-report/BugReportModal";
 
-import { getSidebarNavigation, type NavItem, type NavChild } from "@/lib/navigation";
+import { getHomeNavigation, getMoreNavigation, type NavItem, type NavChild } from "@/lib/navigation";
 import { useNavTitle } from "@/i18n/nav-title";
 
 
@@ -31,7 +31,37 @@ export function Sidebar() {
   const t = useTranslations("sidebar");
   const navTitle = useNavTitle();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const router = useRouter();
+  // Home profile: the sidebar shows what one home router needs; the rest
+  // of VyManager stays one click away under "More". Remembered per browser.
+  const [showMore, setShowMore] = useState(false);
+  useEffect(() => {
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read a per-browser preference after mount
+      setShowMore(localStorage.getItem("nav-show-more") === "1");
+    } catch {
+      /* storage unavailable: start collapsed */
+    }
+  }, []);
+  const toggleMore = () => {
+    setShowMore((prev) => {
+      try {
+        localStorage.setItem("nav-show-more", prev ? "0" : "1");
+      } catch {
+        /* storage unavailable: keep the choice for this visit only */
+      }
+      return !prev;
+    });
+  };
+
+  /** A link with a query (Wi-Fi, Port Forwards) is active only when the query matches too. */
+  const isHrefActive = (href: string) => {
+    const [path, query] = href.split("?");
+    if (pathname !== path) return false;
+    if (!query) return !searchParams.get("type");
+    return [...new URLSearchParams(query)].every(([k, v]) => searchParams.get(k) === v);
+  };
   const [openItems, setOpenItems] = useState<string[]>([]);
   const [bugReportOpen, setBugReportOpen] = useState(false);
   const { data: session } = useSession();
@@ -51,14 +81,12 @@ export function Sidebar() {
   // Initialize and update openItems based on current pathname
   useEffect(() => {
     const activeParents: string[] = [];
-    getSidebarNavigation({ appliance }).forEach((item) => {
-      if (item.children) {
-        const hasActiveChild = item.children.some((child) => pathname === child.href);
-        if (hasActiveChild) {
-          activeParents.push(item.title);
-        }
+    const parents: [string, NavItem[]][] = [["", getHomeNavigation({ appliance })], ["more:", getMoreNavigation({ appliance })]];
+    parents.forEach(([prefix, items]) => items.forEach((item) => {
+      if (item.children?.some((child) => pathname === child.href.split("?")[0])) {
+        activeParents.push(prefix + item.title);
       }
-    });
+    }));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- open the active route's parent menus on navigation
     setOpenItems(activeParents);
   }, [pathname, appliance]);
@@ -195,7 +223,83 @@ export function Sidebar() {
     }).filter((item): item is NavItem => item !== null);
   };
 
-  const visibleNavigation = filterNavigation(getSidebarNavigation({ appliance }));
+  const homeItems = filterNavigation(getHomeNavigation({ appliance }));
+  const moreItems = filterNavigation(getMoreNavigation({ appliance }));
+  // An item under "More" that is open right now keeps the section visible.
+  const moreHasActive = moreItems.some((item) =>
+    (item.href && isHrefActive(item.href)) || item.children?.some((c) => isHrefActive(c.href))
+  );
+  const moreOpen = showMore || moreHasActive;
+
+  const renderItems = (items: NavItem[], start: number, keyPrefix: string) =>
+    items.map((item, i) => {
+      const num = String(start + i).padStart(2, "0");
+      const isActive = (item.href ? isHrefActive(item.href) : false) ||
+        !!item.children?.some((child) => isHrefActive(child.href));
+      const openKey = keyPrefix + item.title;
+
+      if (item.children) {
+        const isOpen = openItems.includes(openKey);
+        return (
+          <Collapsible
+            key={openKey}
+            open={isOpen}
+            onOpenChange={() => toggleItem(openKey)}
+          >
+            <CollapsibleTrigger
+              className={cn(
+                "group flex w-full items-center gap-3 border border-transparent px-3 py-[9px] text-left text-sm transition-colors",
+                isActive ? "text-foreground" : "text-fg-2 hover:text-foreground"
+              )}
+            >
+              <span className={cn("ds-num", isActive && "text-fg-2")}>{num}</span>
+              <span className="flex-1 truncate">{navTitle(item.title)}</span>
+              <ChevronDown
+                className={cn(
+                  "h-3.5 w-3.5 text-fg-4 transition-transform group-hover:text-fg-2",
+                  isOpen && "rotate-180"
+                )}
+              />
+            </CollapsibleTrigger>
+            <CollapsibleContent className="ml-[22px] mb-1 flex flex-col gap-0.5 border-l border-line pl-2">
+              {item.children.map((child: NavChild) => {
+                const isChildActive = isHrefActive(child.href);
+                return (
+                  <Link
+                    key={`${child.href}-${child.title}`}
+                    href={child.href}
+                    className={cn(
+                      "flex items-center border px-3 py-[7px] text-[13px] transition-colors",
+                      isChildActive
+                        ? "border-line-2 bg-bg-2 text-foreground"
+                        : "border-transparent text-fg-2 hover:text-foreground"
+                    )}
+                  >
+                    <span className="truncate">{navTitle(child.title)}</span>
+                  </Link>
+                );
+              })}
+            </CollapsibleContent>
+          </Collapsible>
+        );
+      }
+
+      return (
+        <Link
+          key={openKey}
+          href={item.href!}
+          className={cn(
+            "flex items-center gap-3 border px-3 py-[9px] text-sm transition-colors",
+            isActive
+              ? "border-line-2 bg-bg-2 text-foreground"
+              : "border-transparent text-fg-2 hover:text-foreground"
+          )}
+        >
+          <span className={cn("ds-num", isActive && "text-fg-2")}>{num}</span>
+          <span className="truncate">{navTitle(item.title)}</span>
+        </Link>
+      );
+    });
 
   return (
     <div className="flex h-screen w-[232px] shrink-0 flex-col border-r border-line bg-background">
@@ -213,73 +317,22 @@ export function Sidebar() {
       {/* Navigation: numbered, square, hairline-bordered active item */}
       <ScrollArea className="flex-1 min-h-0 px-2.5 py-[14px]">
         <nav className="flex flex-col gap-0.5">
-          {visibleNavigation.map((item, index) => {
-            const num = String(index + 1).padStart(2, "0");
-            const isActive = pathname === item.href ||
-              item.children?.some(child => pathname === child.href);
+          {renderItems(homeItems, 1, "")}
 
-            if (item.children) {
-              const isOpen = openItems.includes(item.title);
-              return (
-                <Collapsible
-                  key={item.title}
-                  open={isOpen}
-                  onOpenChange={() => toggleItem(item.title)}
-                >
-                  <CollapsibleTrigger
-                    className={cn(
-                      "group flex w-full items-center gap-3 border border-transparent px-3 py-[9px] text-left text-sm transition-colors",
-                      isActive ? "text-foreground" : "text-fg-2 hover:text-foreground"
-                    )}
-                  >
-                    <span className={cn("ds-num", isActive && "text-fg-2")}>{num}</span>
-                    <span className="flex-1 truncate">{navTitle(item.title)}</span>
-                    <ChevronDown
-                      className={cn(
-                        "h-3.5 w-3.5 text-fg-4 transition-transform group-hover:text-fg-2",
-                        isOpen && "rotate-180"
-                      )}
-                    />
-                  </CollapsibleTrigger>
-                  <CollapsibleContent className="ml-[22px] mb-1 flex flex-col gap-0.5 border-l border-line pl-2">
-                    {item.children.map((child: NavChild) => {
-                      const isChildActive = pathname === child.href;
-                      return (
-                        <Link
-                          key={`${child.href}-${child.title}`}
-                          href={child.href}
-                          className={cn(
-                            "flex items-center border px-3 py-[7px] text-[13px] transition-colors",
-                            isChildActive
-                              ? "border-line-2 bg-bg-2 text-foreground"
-                              : "border-transparent text-fg-2 hover:text-foreground"
-                          )}
-                        >
-                          <span className="truncate">{navTitle(child.title)}</span>
-                        </Link>
-                      );
-                    })}
-                  </CollapsibleContent>
-                </Collapsible>
-              );
-            }
-
-            return (
-              <Link
-                key={item.title}
-                href={item.href!}
-                className={cn(
-                  "flex items-center gap-3 border px-3 py-[9px] text-sm transition-colors",
-                  isActive
-                    ? "border-line-2 bg-bg-2 text-foreground"
-                    : "border-transparent text-fg-2 hover:text-foreground"
-                )}
+          {moreItems.length > 0 && (
+            <>
+              <button
+                type="button"
+                onClick={toggleMore}
+                aria-expanded={moreOpen}
+                className="mt-[14px] flex w-full items-center gap-3 border-t border-line px-3 pt-[14px] pb-[9px] text-left"
               >
-                <span className={cn("ds-num", isActive && "text-fg-2")}>{num}</span>
-                <span className="truncate">{navTitle(item.title)}</span>
-              </Link>
-            );
-          })}
+                <span className="ds-label flex-1">{moreOpen ? t("fewerFeatures") : t("moreFeatures")}</span>
+                <ChevronDown className={cn("h-3.5 w-3.5 text-fg-4 transition-transform", moreOpen && "rotate-180")} />
+              </button>
+              {moreOpen && renderItems(moreItems, homeItems.length + 1, "more:")}
+            </>
+          )}
         </nav>
       </ScrollArea>
 

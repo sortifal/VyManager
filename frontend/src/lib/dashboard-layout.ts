@@ -11,7 +11,7 @@ export const GRID_COLUMNS = 3;
 export const ROW_UNIT = 46;
 
 /** Gap (px) between grid tracks — must match the `gap-6` class on the grid. */
-export const GRID_GAP = 24;
+export const GRID_GAP = 14; // SRT-B&W grid gap; must match the gap-[14px] on the dashboard grid
 
 /**
  * Height presets, expressed as a count of row-units. Rendered pixel height of a
@@ -108,3 +108,17 @@ export function compactLayout(cards: DashboardCard[]): DashboardCard[] {
     return { ...card, span, height, column: col, position: row };
   });
 }
+
+/**
+ * What a fresh dashboard shows on a home router before anyone edits it:
+ * the router's health, live throughput, every interface, remote-access
+ * peers and what the firewall is dropping. Nothing is saved until the
+ * user edits and saves, so the API's "no layout yet" stays true until then.
+ */
+export const HOME_STARTER_CARDS = [
+  { id: "home-system-info", type: "system-info", column: 0, position: 0, span: 1, height: DEFAULT_HEIGHT },
+  { id: "home-network-speed", type: "network-speed", column: 1, position: 0, span: 2, height: DEFAULT_HEIGHT },
+  { id: "home-interfaces", type: "interface-statistics", column: 0, position: 1, span: 2, height: DEFAULT_HEIGHT },
+  { id: "home-wireguard", type: "wireguard-peers", column: 2, position: 1, span: 1, height: DEFAULT_HEIGHT },
+  { id: "home-firewall-hits", type: "firewall-hits", column: 0, position: 2, span: 3, height: DEFAULT_HEIGHT },
+];

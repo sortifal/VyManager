@@ -35,6 +35,7 @@
   "ndpProxy": "NDP Proxy",
   "network": "Network",
   "policies": "Policies",
+  "portForwards": "Port Forwards",
   "pppoeServer": "PPPoE Server",
   "prefixList": "Prefix List",
   "route": "Route",
@@ -46,6 +47,7 @@
   "service": "Service",
   "settings": "Settings",
   "staticFailover": "Static & Failover",
+  "staticRoutes": "Static Routes",
   "suricata": "Suricata",
   "suricataLogging": "Suricata logging",
   "system": "System",
@@ -53,6 +55,7 @@
   "unicastProtocols": "Unicast Protocols",
   "watchedInterfaces": "Watched interfaces",
   "webProxy": "Web Proxy",
+  "wiFi": "Wi-Fi",
   "yourNetwork": "Your network",
   "zones": "Zones"
 }

@@ -35,6 +35,7 @@
   "ndpProxy": "NDP 代理",
   "network": "网络",
   "policies": "策略",
+  "portForwards": "端口转发",
   "pppoeServer": "PPPoE 服务器",
   "prefixList": "前缀列表",
   "route": "策略路由",
@@ -46,6 +47,7 @@
   "service": "服务",
   "settings": "设置",
   "staticFailover": "静态路由与故障转移",
+  "staticRoutes": "静态路由",
   "suricata": "Suricata",
   "suricataLogging": "Suricata 日志",
   "system": "系统",
@@ -53,6 +55,7 @@
   "unicastProtocols": "单播协议",
   "watchedInterfaces": "监视的接口",
   "webProxy": "Web 代理",
+  "wiFi": "Wi-Fi",
   "yourNetwork": "您的网络",
   "zones": "区域"
 }

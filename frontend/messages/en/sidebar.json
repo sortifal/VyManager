@@ -6,5 +6,7 @@
   "connectToInstance": "Connect to Instance",
   "userFallback": "User",
   "logout": "Logout",
-  "logoAlt": "VyOS Logo"
+  "logoAlt": "VyOS Logo",
+  "moreFeatures": "More",
+  "fewerFeatures": "Fewer"
 }

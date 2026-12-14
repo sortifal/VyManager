@@ -6,5 +6,7 @@
   "connectToInstance": "连接到实例",
   "userFallback": "用户",
   "logout": "退出登录",
-  "logoAlt": "VyOS 标志"
+  "logoAlt": "VyOS 标志",
+  "moreFeatures": "更多",
+  "fewerFeatures": "收起"
 }

@@ -23,7 +23,8 @@ if [ -n "${BASH_VERSION:-}" ]; then
 fi
 
 REGISTRY="ghcr.io/community-vyprojects"
-FRONTEND_IMAGE="${REGISTRY}/vymanager-frontend:beta"
+# Fork: set VYMANAGER_FRONTEND_IMAGE to your own build of this frontend (see HOME.md).
+FRONTEND_IMAGE="${VYMANAGER_FRONTEND_IMAGE:-${REGISTRY}/vymanager-frontend:beta}"
 BACKEND_IMAGE="${REGISTRY}/vymanager-backend:beta"
 POSTGRES_IMAGE="postgres:16-alpine"
 NET_NAME="vymanager"

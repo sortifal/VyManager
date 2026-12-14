@@ -344,3 +344,76 @@ export function getSidebarNavigation(opts?: { appliance?: boolean }): NavItem[] 
     })
     .filter((item) => !item.children || item.children.length > 0);
 }
+
+// ============================================================================
+// Home profile
+// ============================================================================
+
+/**
+ * The sidebar for one router at home: a homelab, Wi-Fi and a few PCs.
+ * Every link here is also in `navigation` above, so search, permissions and
+ * routes are unchanged; this only decides what the sidebar shows first.
+ * Everything else stays one click away under "More".
+ */
+export type NavProfile = "home" | "full";
+
+export const homeNavigation: NavItem[] = [
+  { title: "Dashboard", href: "/", icon: LayoutDashboard },
+  {
+    title: "Network",
+    icon: Network,
+    children: [
+      { title: "Interfaces", href: "/network/interfaces", requiredPermission: FeatureGroup.INTERFACES },
+      { title: "Wi-Fi", href: "/network/interfaces?type=wireless", requiredPermission: FeatureGroup.INTERFACES },
+      { title: "DHCP Server", href: "/service/dhcp-server", requiredPermission: FeatureGroup.DHCP },
+      { title: "DNS Forwarding", href: "/service/dns-forwarding", requiredPermission: FeatureGroup.DNS_FORWARDING },
+      { title: "DNS Dynamic", href: "/service/dns-dynamic", requiredPermission: FeatureGroup.DNS_DYNAMIC },
+      { title: "Static Routes", href: "/routing/static-failover/static-routes", requiredPermission: FeatureGroup.STATIC_ROUTES },
+    ],
+  },
+  {
+    title: "Firewall",
+    icon: Shield,
+    children: [
+      { title: "Policies", href: "/firewall/policies", requiredPermission: FeatureGroup.FIREWALL_POLICIES },
+      { title: "Port Forwards", href: "/network/nat?type=destination", requiredPermission: FeatureGroup.NAT },
+      { title: "NAT", href: "/network/nat", requiredPermission: FeatureGroup.NAT },
+      { title: "Groups", href: "/firewall/groups", requiredPermission: FeatureGroup.FIREWALL_GROUPS },
+    ],
+  },
+  { title: "WireGuard", href: "/vpn/wireguard", icon: Lock, requiredPermission: FeatureGroup.WIREGUARD },
+  { title: "Containers", href: "/system/containers", icon: Box, requiredPermission: FeatureGroup.CONTAINER },
+  { title: "Monitoring", href: "/monitoring", icon: Activity, requiredPermission: FeatureGroup.MONITORING },
+  { title: "Console", href: "/console", icon: Terminal, requiredPermission: FeatureGroup.SSH_CONSOLE },
+  { title: "System", href: "/system/settings", icon: Server, requiredPermission: FeatureGroup.SYSTEM },
+  { title: "Administration", href: "/administration", icon: Users, applianceOnly: true },
+  { title: "Settings", href: "/settings", icon: Settings },
+];
+
+function hrefsOf(items: NavItem[]): Set<string> {
+  const out = new Set<string>();
+  for (const item of items) {
+    if (item.href) out.add(item.href);
+    item.children?.forEach((c) => out.add(c.href));
+  }
+  return out;
+}
+
+/**
+ * Everything the home profile leaves out, in the original order. A parent
+ * keeps only the children the home sidebar does not already show.
+ */
+export function getMoreNavigation(opts?: { appliance?: boolean }): NavItem[] {
+  const shown = hrefsOf(homeNavigation);
+  return getSidebarNavigation(opts)
+    .map((item) => {
+      if (!item.children) return item.href && shown.has(item.href) ? null : item;
+      const children = item.children.filter((c) => !shown.has(c.href));
+      return children.length ? { ...item, children } : null;
+    })
+    .filter((item): item is NavItem => item !== null);
+}
+
+export function getHomeNavigation(opts?: { appliance?: boolean }): NavItem[] {
+  return homeNavigation.filter((item) => !item.applianceOnly || opts?.appliance);
+}

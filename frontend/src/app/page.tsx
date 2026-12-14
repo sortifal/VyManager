@@ -18,6 +18,7 @@ import {
   DEFAULT_HEIGHT,
   GRID_COLUMNS,
   ROW_UNIT,
+  HOME_STARTER_CARDS,
 } from "@/lib/dashboard-layout";
 import { versionService, VersionCheckResponse } from "@/lib/api/version";
 import { InterfaceStatisticsCard } from "@/components/dashboard/InterfaceStatisticsCard";
@@ -172,7 +173,8 @@ export default function Home() {
         });
         setCards(compactLayout(normalized));
       } else {
-        setCards([]);
+        // No saved layout yet: start from the home starter set instead of an empty page.
+        setCards(compactLayout(HOME_STARTER_CARDS.map((card) => ({ ...card }))));
       }
     } catch (err) {
       // Extract error message for logging
