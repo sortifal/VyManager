@@ -16,6 +16,7 @@ on:
   push:
     branches:
       - beta
+      - srt-bw-redesign
 
 jobs:
   pytest:

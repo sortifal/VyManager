@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - beta
+      - srt-bw-redesign
 
 permissions:
   contents: read

@@ -20,6 +20,7 @@ removed. Security changes are listed in [SECURITY-HARDENING.md](SECURITY-HARDENI
   finds every page.
 - **Starter dashboard.** A new install opens with system info, live speed,
   interfaces, WireGuard peers and firewall hits.
+- **Own images.** GitHub Actions builds and signs both images from this fork.
 - **Look.** SRT-B&W: near-black and greys, square corners, hairlines, and
   colour only for status.
 
@@ -55,15 +56,35 @@ If you really want plain http on a trusted network, set
 `AUTH_ALLOW_INSECURE_HTTP=true`. The installer and the frontend then warn
 instead of refusing.
 
-## 3. Build the frontend image
+## 3. Get the images
 
-Only the frontend differs from upstream. The backend and database use the
-upstream images.
+GitHub Actions on this fork builds both images (amd64 and arm64) on every push
+to `srt-bw-redesign`. The frontend build runs the sign-in and translation tests
+first, so a failing test stops the image. Images are signed with cosign.
 
-```bash
-docker build -f Dockerfile.frontend -t ghcr.io/sortifal/vymanager-frontend:home .
-docker push ghcr.io/sortifal/vymanager-frontend:home
-```
+| Image | Tags |
+| --- | --- |
+| `ghcr.io/sortifal/vymanager-frontend` | `home` (latest build), `home-<commit>` (one exact build) |
+| `ghcr.io/sortifal/vymanager-backend` | same |
+
+Both images come from this fork. The backend carries the fail-closed
+token-verification change, so do not mix in the upstream backend.
+
+Two one-time settings on GitHub:
+
+1. **Enable Actions.** Forks start with Actions off: open the repository's
+   **Actions** tab and click *I understand my workflows, go ahead and enable
+   them*. Then run **Docker Frontend container build** and **Docker Backend
+   Container Build** once with *Run workflow* (branch `srt-bw-redesign`), or
+   push a commit.
+2. **Let the router pull the images.** After the first build, open each of
+   the two packages (your profile → *Packages*) and check its visibility. If
+   it is private, either set it to public in *Package settings*, or keep it
+   private and give the router a read-only token (`read:packages`) as
+   registry credentials for `ghcr.io`.
+
+To pin an exact build instead of following `home`, use the `home-<commit>`
+tag.
 
 ## 4. Install on the router
 
@@ -72,6 +93,7 @@ command (with secrets redacted) and asks before committing.
 
 ```bash
 export VYMANAGER_FRONTEND_IMAGE=ghcr.io/sortifal/vymanager-frontend:home
+export VYMANAGER_BACKEND_IMAGE=ghcr.io/sortifal/vymanager-backend:home
 export VYMANAGER_PUBLIC_URL=https://vymanager.home.example
 export VYMANAGER_PUBLIC_WS_URL=wss://vymanager.home.example:8443
 
@@ -92,7 +114,7 @@ first sign-in from the admin group creates your account. There is no
 onboarding form.
 
 Running VyManager with Docker on a homelab box instead works the same way. Use
-the upstream `docker-compose.yml`, swap in the frontend image, and put the
+the upstream `docker-compose.yml`, swap in both images, and put the
 variables above on the frontend service. Put `VYMANAGER_MODE=appliance` and
 the `VYMANAGER_APPLIANCE_*` variables on the backend.
 

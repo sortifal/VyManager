@@ -13,11 +13,14 @@ on:
   schedule:
     - cron: '41 20 * * *'
   push:
-    branches: [ "beta", "test-publish" ]
+    # Fork: srt-bw-redesign publishes the home edition (tag "home").
+    branches: [ "beta", "test-publish", "srt-bw-redesign" ]
     # Publish semver tags as releases.
     tags: [ 'v*.*.*' ]
   pull_request:
-    branches: [ "beta", "test-publish" ]
+    branches: [ "beta", "test-publish", "srt-bw-redesign" ]
+  # Fork: rebuild by hand from the Actions tab.
+  workflow_dispatch:
 
 env:
   # Use docker.io for Docker Hub if empty
@@ -173,6 +176,15 @@ jobs:
         uses: docker/metadata-action@96383f45573cb7f253c731d3b3ab81c87ef81934 # v5.0.0
         with:
           images: ${{ steps.image.outputs.ref }}
+          # Upstream's default tags, plus the fork's: "home" follows the
+          # srt-bw-redesign branch, "home-<sha>" pins one exact build.
+          tags: |
+            type=schedule
+            type=ref,event=branch
+            type=ref,event=tag
+            type=ref,event=pr
+            type=raw,value=home,enable=${{ github.ref == 'refs/heads/srt-bw-redesign' }}
+            type=sha,prefix=home-,format=short,enable=${{ github.ref == 'refs/heads/srt-bw-redesign' }}
 
       - name: Create manifest list and push
         id: merge
