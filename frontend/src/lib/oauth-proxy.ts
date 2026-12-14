@@ -1,6 +1,22 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { invalidateAuth } from "@/lib/auth";
 import { proxyToBackend } from "@/lib/backend-proxy";
+import { currentAuthEnv } from "@/lib/auth-env";
+
+/**
+ * The provider id a write targets: the path segment after /oauth-config/, or
+ * the providerId in the body of a create (POST /oauth-config).
+ */
+async function targetProviderId(request: NextRequest, backendPath: string): Promise<string | null> {
+  const match = backendPath.match(/^\/oauth-config\/([^/]+)/);
+  if (match) return decodeURIComponent(match[1]);
+  try {
+    const body = (await request.clone().json()) as { providerId?: unknown };
+    return typeof body.providerId === "string" ? body.providerId : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Forward an oauth-config request (providers or role mappings) to the backend,
@@ -17,6 +33,18 @@ export async function proxyOauthConfig(
   backendPath: string,
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
 ): Promise<Response> {
+  // The env-managed provider (auth-env.ts) is read-only here: creating,
+  // editing, disabling or re-mapping it in the UI would silently fight the
+  // environment, so refuse instead.
+  if (method !== "GET") {
+    const env = currentAuthEnv().provider;
+    if (env && (await targetProviderId(request, backendPath)) === env.providerId) {
+      return NextResponse.json(
+        { detail: `Provider "${env.providerId}" is configured by environment variables (OIDC_*) and cannot be changed here.` },
+        { status: 409 },
+      );
+    }
+  }
   return proxyToBackend(request, {
     path: backendPath,
     method,

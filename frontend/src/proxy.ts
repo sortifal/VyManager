@@ -1,8 +1,24 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getAuth, userMustEnrollTwoFactor } from "./lib/auth";
+import { requestIsHttps, securityHeaders } from "./lib/security-headers";
+
+/** Add the fork's runtime security headers to any response this proxy returns. */
+function secured(request: NextRequest, response: NextResponse): NextResponse {
+  const headers = securityHeaders({
+    production: process.env.NODE_ENV === "production",
+    https: requestIsHttps(request.url, request.headers.get("x-forwarded-proto")),
+    env: process.env,
+  });
+  for (const [key, value] of Object.entries(headers)) response.headers.set(key, value);
+  return response;
+}
 
 export default async function proxy(request: NextRequest) {
+  return secured(request, await route(request));
+}
+
+async function route(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
   const publicRoutes = [
     "/login",

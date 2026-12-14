@@ -124,7 +124,10 @@ def test_unreachable_jwks_is_unavailable(idp, monkeypatch):
 
 
 def test_strict_mode_flag(monkeypatch):
+    # Fork default: strict unless explicitly turned off.
     monkeypatch.delenv("VYMANAGER_SSO_REQUIRE_JWT_VERIFY", raising=False)
-    assert sso_jwt_verify.require_verification() is False
+    assert sso_jwt_verify.require_verification() is True
     monkeypatch.setenv("VYMANAGER_SSO_REQUIRE_JWT_VERIFY", "1")
     assert sso_jwt_verify.require_verification() is True
+    monkeypatch.setenv("VYMANAGER_SSO_REQUIRE_JWT_VERIFY", "0")
+    assert sso_jwt_verify.require_verification() is False

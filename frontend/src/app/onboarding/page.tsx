@@ -42,6 +42,18 @@ export default function OnboardingPage() {
     const checkOnboardingAccess = async () => {
       try {
         console.log("[OnboardingPage] Checking if onboarding is needed...");
+        // Password sign-in off: there is no local admin to create. The first
+        // admin is whoever in OIDC_ADMIN_GROUP signs in at the login page.
+        try {
+          const pubRes = await fetch("/api/oauth-config/public");
+          const pub = pubRes.ok ? await pubRes.json() : null;
+          if (pub?.passwordLogin === false) {
+            router.push("/login");
+            return;
+          }
+        } catch {
+          /* fall through to the normal onboarding check */
+        }
         const data = await sessionService.getOnboardingStatus();
 
         if (!data.needs_onboarding) {

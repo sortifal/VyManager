@@ -12,6 +12,7 @@ import {
 } from "./sso-role-mapping";
 import { publishedOAuthRedirectURI } from "./oauth-callback";
 import { betterAuthIpAddress } from "./login-rate-limit";
+import { readAuthEnv, twoFactorGateApplies, secureCookiesFor } from "./auth-env";
 
 const prisma = new PrismaClient();
 
@@ -191,8 +192,19 @@ if (!authSecret) {
   throw new Error("BETTER_AUTH_SECRET must be set in production");
 }
 
-const secureCookies =
-  process.env.BETTER_AUTH_SECURE_COOKIES === "true" && isProd;
+// Fork hardening: cookies are Secure whenever the public URL is https,
+// instead of only when BETTER_AUTH_SECURE_COOKIES=true was remembered.
+// (A Secure cookie over plain http would be dropped and break sign-in.)
+const secureCookies = isProd && secureCookiesFor(process.env);
+
+/** Env-configured sign-in (see auth-env.ts). Read once at startup. */
+export const authEnv = readAuthEnv(process.env, { production: isProd });
+
+// Fork hardening: sessions default to 12 hours instead of 7 days.
+const sessionHours = Math.min(
+  Math.max(Number(process.env.AUTH_SESSION_HOURS) || 12, 1),
+  24 * 7,
+);
 
 // ---------------------------------------------------------------------------
 // Async singleton — re-initializes automatically after config changes
@@ -202,21 +214,76 @@ let _authInstance: ReturnType<typeof betterAuth> | null = null;
 let _initPromise: Promise<ReturnType<typeof betterAuth>> | null = null;
 
 async function buildAuth() {
-  // Load enabled OAuth providers from DB
-  const providers = await prisma.oAuthProvider.findMany({
+  // Fail closed: a half-configured OIDC provider or "no way to sign in" must
+  // not start with a weaker setup than the one asked for.
+  if (authEnv.errors.length) {
+    throw new Error(`[auth] Invalid sign-in configuration: ${authEnv.errors.join(" ")}`);
+  }
+
+  // Load enabled OAuth providers from DB. An env-managed provider takes
+  // precedence over a database row with the same id.
+  const envProvider = authEnv.provider;
+  const dbProviders = await prisma.oAuthProvider.findMany({
     where: { enabled: true },
   });
+  const providers = dbProviders
+    .filter((p) => !envProvider || p.providerId !== envProvider.providerId)
+    .map((p) => ({ ...p }));
+  // The env provider lives only in memory: its client secret is never
+  // written to the database, and the admin UI cannot edit or disable it.
+  if (envProvider) {
+    providers.push({
+      id: `env:${envProvider.providerId}`,
+      providerId: envProvider.providerId,
+      displayName: envProvider.displayName,
+      enabled: true,
+      clientId: envProvider.clientId,
+      clientSecret: envProvider.clientSecret,
+      discoveryUrl: envProvider.discoveryUrl,
+      authorizationUrl: null,
+      tokenUrl: null,
+      userInfoUrl: null,
+      scopes: envProvider.scopes,
+      pkce: true,
+      roleMappingEnabled: true,
+      groupsClaim: envProvider.groupsClaim,
+      createdAt: new Date(0),
+      updatedAt: new Date(0),
+    });
+  }
 
   // Load SSO role-mapping rules for those providers (issue #359) and index them
   // by providerId so the login hook can resolve roles from IdP claims.
-  const mappingRows = providers.length
+  const dbMappingProviderIds = providers
+    .map((p) => p.providerId)
+    .filter((id) => !envProvider || id !== envProvider.providerId);
+  const mappingRows = dbMappingProviderIds.length
     ? await prisma.oAuthRoleMapping.findMany({
-        where: { providerId: { in: providers.map((p) => p.providerId) } },
+        where: { providerId: { in: dbMappingProviderIds } },
       })
     : [];
 
   const mappingByProvider = new Map<string, ProviderMappingConfig>();
   for (const p of providers) {
+    if (envProvider && p.providerId === envProvider.providerId) {
+      // Members of the admin group become ADMIN; nobody else gets in.
+      mappingByProvider.set(p.providerId, {
+        enabled: true,
+        groupsClaim: envProvider.groupsClaim,
+        rules: [
+          {
+            claimValue: envProvider.adminGroup,
+            siteRole: "ADMIN",
+            instanceId: null,
+            siteId: null,
+            instanceRole: null,
+            featurePermissions: null,
+            priority: 100,
+          },
+        ],
+      });
+      continue;
+    }
     mappingByProvider.set(p.providerId, {
       enabled: p.roleMappingEnabled,
       groupsClaim: p.groupsClaim || DEFAULT_GROUPS_CLAIM,
@@ -286,7 +353,9 @@ async function buildAuth() {
       provider: "postgresql",
     }),
     emailAndPassword: {
-      enabled: true,
+      // Fork: AUTH_PASSWORD_LOGIN=false removes the email + password
+      // endpoints entirely (sign-in and sign-up), not just the form.
+      enabled: authEnv.passwordLogin,
       requireEmailVerification: false,
     },
     user: {
@@ -333,8 +402,8 @@ async function buildAuth() {
       },
     },
     session: {
-      expiresIn: 60 * 60 * 24 * 7, // 7 days
-      updateAge: 60 * 60 * 24, // 1 day
+      expiresIn: 60 * 60 * sessionHours, // AUTH_SESSION_HOURS, default 12
+      updateAge: 60 * 60, // refresh at most hourly
     },
     baseURL: authBaseURL,
     secret: authSecret,
@@ -414,6 +483,8 @@ export async function userMustEnrollTwoFactor(
   userId?: string,
 ): Promise<boolean> {
   if (twoFactorEnabled) return false;
+  // OAuth-only: the IdP enforces the strong factor (e.g. a YubiKey passkey).
+  if (!twoFactorGateApplies(authEnv)) return false;
   if (!cookieHeader) return false;
   const now = Date.now();
   if (userId) {

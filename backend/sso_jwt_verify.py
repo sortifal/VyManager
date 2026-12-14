@@ -49,7 +49,10 @@ class VerificationUnavailable(Exception):
 
 
 def require_verification() -> bool:
-    return os.getenv("VYMANAGER_SSO_REQUIRE_JWT_VERIFY") == "1"
+    # Fork hardening: fail closed. An id_token whose signature cannot be
+    # checked (IdP keys unreachable) never mints grants unless the operator
+    # opts out with VYMANAGER_SSO_REQUIRE_JWT_VERIFY=0.
+    return os.getenv("VYMANAGER_SSO_REQUIRE_JWT_VERIFY", "1") != "0"
 
 
 async def _fetch_json(url: str) -> Dict[str, Any]:

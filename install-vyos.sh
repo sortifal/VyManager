@@ -274,6 +274,7 @@ redact_set_line() {
     -e "s/(BETTER_AUTH_SECRET value )'[^']*'/\1'<redacted>'/" \
     -e "s/(SSH_ENCRYPTION_KEY value )'[^']*'/\1'<redacted>'/" \
     -e "s/(VYMANAGER_APPLIANCE_API_KEY value )'[^']*'/\1'<redacted>'/" \
+    -e "s/(OIDC_CLIENT_SECRET value )'[^']*'/\1'<redacted>'/" \
     -e "s/( keys id ${KEY_ID} key )'[^']*'/\1'<redacted>'/"
 }
 
@@ -611,6 +612,24 @@ if nat_rule_taken "$NAT_RULE_API"; then
 fi
 
 APP_URL="$(build_app_url "$UI_IP" "$UI_PORT")"
+# Fork: the URL browsers use, when VyManager sits behind a TLS reverse proxy
+# (e.g. https://vymanager.home.example -> this router's UI port).
+if [ -n "${VYMANAGER_PUBLIC_URL:-}" ]; then
+  APP_URL="${VYMANAGER_PUBLIC_URL%/}"
+fi
+# Fork hardening: the frontend refuses to start on plain http in production,
+# because session cookies are bearer credentials for this router. Fail here,
+# before anything is committed, rather than after.
+case "$APP_URL" in
+  https://*) ;;
+  http://*)
+    if [ "${AUTH_ALLOW_INSECURE_HTTP:-}" != "true" ]; then
+      fail "The UI would be served over plain http (${APP_URL}). Set VYMANAGER_PUBLIC_URL to the https URL of your reverse proxy, or export AUTH_ALLOW_INSECURE_HTTP=true to accept the risk."
+    fi
+    warn "Serving the UI over plain http (AUTH_ALLOW_INSECURE_HTTP=true)."
+    ;;
+  *) fail "VYMANAGER_PUBLIC_URL must start with https:// or http://" ;;
+esac
 LISTEN_FMT="$(iputil listen-fmt "$UI_IP" "$UI_PORT")"
 
 PULL_VRF=""
@@ -755,8 +774,25 @@ if [ "$STACK_EXISTS" -eq 0 ]; then
   add_set "container name vymanager-frontend environment BACKEND_URL value $(quote_val "http://${BE_ADDR}:8000")"
   WS_PUBLIC="$(iputil url "$UI_IP" 8000)"
   WS_PUBLIC="ws${WS_PUBLIC#http}"
+  # Fork: behind TLS the browser needs wss:// (ws:// is blocked as mixed content).
+  if [ -n "${VYMANAGER_PUBLIC_WS_URL:-}" ]; then
+    WS_PUBLIC="${VYMANAGER_PUBLIC_WS_URL%/}"
+  fi
   add_set "container name vymanager-frontend environment PUBLIC_WS_URL value $(quote_val "$WS_PUBLIC")"
   add_set "container name vymanager-frontend environment TRUSTED_ORIGINS value $(quote_val "$APP_URL")"
+  # Fork: sign-in settings (OAuth-only with Pocket ID, see HOME.md). Passed
+  # through only when exported before running this script.
+  for var in AUTH_PASSWORD_LOGIN AUTH_ALLOW_INSECURE_HTTP AUTH_SESSION_HOURS \
+             OIDC_PROVIDER_ID OIDC_DISPLAY_NAME OIDC_DISCOVERY_URL OIDC_CLIENT_ID \
+             OIDC_CLIENT_SECRET OIDC_SCOPES OIDC_GROUPS_CLAIM OIDC_ADMIN_GROUP; do
+    val="${!var:-}"
+    if [ -n "$val" ]; then
+      add_set "container name vymanager-frontend environment ${var} value $(quote_val "$val")"
+    fi
+  done
+  if [ "${AUTH_PASSWORD_LOGIN:-}" = "false" ] && [ -z "${OIDC_CLIENT_ID:-}" ]; then
+    fail "AUTH_PASSWORD_LOGIN=false needs the OIDC_* variables, or nobody can sign in."
+  fi
 fi
 
 add_dest_nat "$NAT_RULE_UI" "VyManager UI" "$UI_PORT" "$FE_ADDR" 3000

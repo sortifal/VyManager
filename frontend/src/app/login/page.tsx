@@ -52,9 +52,22 @@ export default function LoginPage() {
       try {
         // Use the frontend proxy instead of direct backend access
         // This works around Docker networking issues where browser can't access backend directly
+        // Sign-in options first: with password sign-in off there is no local
+        // onboarding; the first admin arrives through the identity provider.
+        let passwordsOn = true;
+        try {
+          const res = await fetch("/api/oauth-config/public");
+          const pub = res.ok ? await res.json() : { providers: [] };
+          setOauthProviders(pub.providers ?? []);
+          passwordsOn = pub.passwordLogin !== false;
+          setPasswordLogin(passwordsOn);
+        } catch {
+          setOauthProviders([]);
+        }
+
         const data = await sessionService.getOnboardingStatus();
 
-        if (data.needs_onboarding) {
+        if (data.needs_onboarding && passwordsOn) {
           console.log("[LoginPage] Onboarding needed - redirecting to /onboarding");
           router.push("/onboarding");
           return;
@@ -123,16 +136,12 @@ export default function LoginPage() {
   const [showSessionWarning, setShowSessionWarning] = useState(false);
   const [otherSessions, setOtherSessions] = useState<AuthSessionInfo[]>([]);
 
-  // OAuth providers
+  // OAuth providers, and whether the password form exists at all
+  // (AUTH_PASSWORD_LOGIN=false makes the identity provider the only way in).
   const [oauthProviders, setOauthProviders] = useState<OAuthProviderConfig[]>([]);
+  const [passwordLogin, setPasswordLogin] = useState(true);
   const [oauthLoading, setOauthLoading] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetch("/api/oauth-config/public")
-      .then((r) => (r.ok ? r.json() : { providers: [] }))
-      .then((data) => setOauthProviders(data.providers ?? []))
-      .catch(() => setOauthProviders([]));
-  }, []);
 
   useEffect(() => {
     vortex.current?.setBusy(isLoading || !!oauthLoading);
@@ -342,6 +351,8 @@ export default function LoginPage() {
                       {t("backToPassword")}
                     </Button>
                   </>
+                ) : !passwordLogin ? (
+                  <p className={styles.prompt}>{t("oauthOnlyHint")}</p>
                 ) : (
                   <form ref={formRef} onSubmit={handleSubmit} className={styles.form}>
                     <div className={styles.field}>
@@ -388,8 +399,8 @@ export default function LoginPage() {
 
                 {/* OAuth provider buttons */}
                 {oauthProviders.length > 0 && !twoFactorMethods && (
-                  <div className={styles.alternatives}>
-                    <p className={styles.alternativesLabel}>{t("orContinueWith")}</p>
+                  <div className={passwordLogin ? styles.alternatives : undefined}>
+                    {passwordLogin && <p className={styles.alternativesLabel}>{t("orContinueWith")}</p>}
                     <div className={styles.providers} data-many={oauthProviders.length > 1}>
                       {oauthProviders.map((provider) => {
                         const meta = WELL_KNOWN_PROVIDERS.find((p) => p.providerId === provider.providerId);
@@ -398,8 +409,9 @@ export default function LoginPage() {
                           <Button
                             key={provider.providerId}
                             type="button"
-                            variant="outline"
-                            className={styles.provider}
+                            // OAuth-only: the provider button is the one loud action.
+                            variant={passwordLogin ? "outline" : "default"}
+                            className={passwordLogin ? styles.provider : styles.submit}
                             disabled={!!oauthLoading || isLoading}
                             onClick={() => handleOAuthSignIn(provider.providerId)}
                           >
@@ -408,7 +420,7 @@ export default function LoginPage() {
                             ) : (
                               <ProviderIcon iconKey={iconKey} className="h-4 w-4" />
                             )}
-                            <span>{provider.displayName}</span>
+                            <span>{passwordLogin ? provider.displayName : t("signInWith", { name: provider.displayName })}</span>
                           </Button>
                         );
                       })}

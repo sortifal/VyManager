@@ -17,5 +17,7 @@
     "loginCancelledRetry": "Login cancelled. Please try again from your other device or choose to continue.",
     "loginCancelled": "Login cancelled"
   },
-  "logoAlt": "VyManager Logo"
+  "logoAlt": "VyManager Logo",
+  "signInWith": "Sign in with {name}",
+  "oauthOnlyHint": "Password sign-in is off. Use your identity provider."
 }
