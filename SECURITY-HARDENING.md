@@ -22,8 +22,12 @@ Pocket ID with a YubiKey. Reviewed against upstream commit `60bf929`
 | 11 | VyManager TOTP gate with OAuth only | Could force TOTP enrollment, which needs a password: a lockout | Off when password sign-in is off; the YubiKey passkey at the IdP is the strong factor |
 
 Tests: `frontend/src/lib/auth-env.test.ts` (15 cases, part of `npm run lint`
-and `npm run build`) and the updated `backend/tests/test_sso_jwt_verify.py`.
-Full runs: frontend lint chain passes; backend 34,226 passed, 90 skipped.
+and `npm run build`), the updated `backend/tests/test_sso_jwt_verify.py`, and
+`backend/tests/test_sso_reconcile.py`, which now checks both modes: with
+verification opted out, forged body claims are still ignored; under the
+default, an unsigned planted id_token mints no grants at all.
+Full runs against Postgres 16, as in CI: backend 34,288 passed; all 61
+security tests ran with none skipped; frontend lint chain passes.
 
 ## Checked and already sound upstream
 

@@ -76,12 +76,31 @@ def test_resolve_guid_group_claims_case_insensitive():
 # Endpoint (real DB): reconciliation + forged-claims property
 # ---------------------------------------------------------------------------
 
+# The seeded id_token is unsigned (alg "none") and the provider has no
+# discovery URL, so signature verification is "unavailable".
+#   verify="0":  legacy opt-out; the stored claims are used, which is what
+#                the forged-claims property below needs to exercise.
+#   verify=None: fork default (fail closed); the provider is skipped, so the
+#                planted token mints nothing, forged body claims included.
 @requires_db
-def test_endpoint_reconciles_and_ignores_body_claims(monkeypatch):
+@pytest.mark.parametrize(
+    "verify_env, expect_reconciled, expect_grants",
+    [
+        ("0", True, {("i_sso", "OPERATOR")}),
+        (None, False, set()),
+    ],
+    ids=["verification-opt-out", "default-fail-closed"],
+)
+def test_endpoint_reconciles_and_ignores_body_claims(
+        monkeypatch, verify_env, expect_reconciled, expect_grants):
     import asyncpg
     from fastapi.testclient import TestClient
 
     monkeypatch.setenv("BETTER_AUTH_SECRET", SECRET)
+    if verify_env is None:
+        monkeypatch.delenv("VYMANAGER_SSO_REQUIRE_JWT_VERIFY", raising=False)
+    else:
+        monkeypatch.setenv("VYMANAGER_SSO_REQUIRE_JWT_VERIFY", verify_env)
     db = os.environ["DATABASE_URL"]
 
     # Stored token grants the "ops" group -> OPERATOR on i_sso.
@@ -140,8 +159,9 @@ def test_endpoint_reconciles_and_ignores_body_claims(monkeypatch):
             # Reconcile: derives "ops" from the STORED token -> OPERATOR on i_sso.
             r = client.post("/internal/sso-reconcile",
                             json={"user_id": "u_sso"}, headers=hdr)
-            assert r.status_code == 200 and r.json()["reconciled"] is True
-            assert asyncio.run(grants()) == {("i_sso", "OPERATOR")}
+            assert r.status_code == 200
+            assert r.json()["reconciled"] is expect_reconciled
+            assert asyncio.run(grants()) == expect_grants
 
             # Forged claims in the body must be ignored: even asserting an
             # ADMIN group, the result still reflects the stored token (ops).
@@ -151,6 +171,6 @@ def test_endpoint_reconciles_and_ignores_body_claims(monkeypatch):
                       "claims": {"groups": ["admins"]}, "role": "ADMIN"},
                 headers=hdr)
             assert r2.status_code == 200
-            assert asyncio.run(grants()) == {("i_sso", "OPERATOR")}
+            assert asyncio.run(grants()) == expect_grants
     finally:
         asyncio.run(cleanup())
