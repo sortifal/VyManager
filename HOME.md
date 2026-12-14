@@ -72,11 +72,12 @@ token-verification change, so do not mix in the upstream backend.
 
 Two one-time settings on GitHub:
 
-1. **Enable Actions.** Forks start with Actions off: open the repository's
-   **Actions** tab and click *I understand my workflows, go ahead and enable
-   them*. Then run **Docker Frontend container build** and **Docker Backend
-   Container Build** once with *Run workflow* (branch `srt-bw-redesign`), or
-   push a commit.
+1. **Enable the two image workflows.** GitHub turns off workflows with a
+   schedule on forks. In the repository's **Actions** tab, select **Docker
+   Frontend container build**, click *Enable workflow*, and do the same for
+   **Docker Backend Container Build**. The next push to `srt-bw-redesign`
+   builds both. (The *Run workflow* button only appears once this branch is
+   the default branch or merged into it.)
 2. **Let the router pull the images.** After the first build, open each of
    the two packages (your profile → *Packages*) and check its visibility. If
    it is private, either set it to public in *Package settings*, or keep it
