@@ -191,7 +191,7 @@ export default function OpenvpnPage() {
         {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
+            <h1 className="text-[24px] tracking-[-0.015em] flex items-center gap-2">
               <Lock className="h-6 w-6 text-primary" />
               OpenVPN
             </h1>

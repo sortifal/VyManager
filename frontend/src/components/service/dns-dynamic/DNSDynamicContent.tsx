@@ -243,7 +243,7 @@ export function DNSDynamicContent() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold text-foreground">{t("content.title")}</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("content.title")}</h1>
                   {!hasWritePermission && <Badge variant="secondary">{tc("readOnly")}</Badge>}
                   <Badge variant={configured ? "default" : "secondary"} className={configured ? "bg-green-500/10 text-green-600 border-green-500/20" : ""}>
                     {configured ? t("content.configured") : t("content.unconfigured")}

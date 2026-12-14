@@ -92,7 +92,7 @@ function Section({ title, onAdd, addDisabled, addLabel, children }: SectionProps
   return (
     <Card>
       <CardHeader className="py-3 px-4 flex flex-row items-center justify-between">
-        <CardTitle className="text-sm">{title}</CardTitle>
+        <CardTitle>{title}</CardTitle>
         {onAdd && (
           <Button variant="outline" size="sm" className="h-7 text-xs" onClick={onAdd} disabled={addDisabled}>
             <Plus className="h-3 w-3 mr-1" />
@@ -339,7 +339,7 @@ export function NhrpContent() {
             <div>
               <div className="flex items-center gap-2">
                 <Globe className="h-6 w-6 text-primary" />
-                <h1 className="text-2xl font-bold text-foreground">{t("content.title")}</h1>
+                <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("content.title")}</h1>
                 {!hasWritePermission && (
                   <Badge variant="secondary" className="text-xs">
                     {tc("readOnly")}
@@ -471,7 +471,7 @@ export function NhrpContent() {
                         {/* General settings */}
                         <Card>
                           <CardHeader className="py-3 px-4">
-                            <CardTitle className="text-sm">{t("content.generalSettings")}</CardTitle>
+                            <CardTitle>{t("content.generalSettings")}</CardTitle>
                           </CardHeader>
                           <CardContent className="px-4 pb-3">
                             <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">

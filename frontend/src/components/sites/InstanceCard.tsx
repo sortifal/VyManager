@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Server, Power, PowerOff, Loader2, MoreVertical, Pencil, Trash2, MoveRight } from "lucide-react";
+import { Power, PowerOff, Loader2, MoreVertical, Pencil, Trash2, MoveRight } from "lucide-react";
 import { Instance } from "@/lib/api/session";
 import { ApiError } from "@/lib/types/api";
 import { ReachabilityState } from "@/lib/api/system-updates";
@@ -73,29 +73,18 @@ export function InstanceCard({
 
   return (
     <div
-      className={`rounded-lg border p-4 transition-all ${
+      className={`border p-[22px] transition-colors ${
         isActive
-          ? "border-primary bg-primary/5"
-          : "border-border bg-card hover:border-primary/50"
+          ? "border-fg-3 bg-bg-2"
+          : "border-line bg-background hover:border-line-2"
       }`}
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
         <div className="flex min-w-0 items-center gap-3">
-          <div
-            className={`shrink-0 rounded-lg p-2 ${
-              isActive ? "bg-primary/10" : "bg-muted"
-            }`}
-          >
-            <Server
-              className={`h-5 w-5 ${
-                isActive ? "text-primary" : "text-muted-foreground"
-              }`}
-            />
-          </div>
           <div className="min-w-0">
-            <h3 className="font-semibold text-foreground break-words">{instance.name}</h3>
-            <p className="text-sm text-muted-foreground break-all">
+            <h3 className="text-foreground break-words">{instance.name}</h3>
+            <p className="font-mono text-xs text-fg-3 break-all mt-1">
               {instance.host}:{instance.port}
             </p>
           </div>
@@ -109,7 +98,7 @@ export function InstanceCard({
 
           {/* Status Badge */}
           {isActive && (
-            <Badge variant="default" className="bg-primary">
+            <Badge variant="default">
               {t("connected")}
             </Badge>
           )}
@@ -157,8 +146,8 @@ export function InstanceCard({
 
       {/* Error Message */}
       {error && (
-        <div className="mb-3 p-2 rounded bg-destructive/10 border border-destructive/20">
-          <p className="text-sm text-destructive">{error}</p>
+        <div className="mb-3 px-3 py-2 border border-err">
+          <p className="font-mono text-xs text-err">{error}</p>
         </div>
       )}
 
@@ -168,6 +157,7 @@ export function InstanceCard({
           <Button
             onClick={handleConnect}
             disabled={loading || !instance.is_active}
+            variant="outline"
             size="sm"
             className="w-full"
           >

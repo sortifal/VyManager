@@ -104,7 +104,7 @@ export function OspfAdvancedLists({
       <Card>
         <CardContent className="p-6 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-semibold">{t("advanced.accessLists")}</h3>
+            <h3 className="">{t("advanced.accessLists")}</h3>
             {addButton(() => onAccessListsChange([...accessLists, { acl: "", export: [] }]))}
           </div>
           {accessLists.length === 0 && <p className="text-sm text-muted-foreground">{t("values.none")}</p>}
@@ -151,7 +151,7 @@ export function OspfAdvancedLists({
       <Card>
         <CardContent className="p-6 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-semibold">{t("advanced.neighbors")}</h3>
+            <h3 className="">{t("advanced.neighbors")}</h3>
             {addButton(() => onNeighborsChange([...neighbors, { address: "", poll_interval: null, priority: null }]))}
           </div>
           {neighbors.length === 0 && <p className="text-sm text-muted-foreground">{t("values.none")}</p>}
@@ -192,7 +192,7 @@ export function OspfAdvancedLists({
       <Card>
         <CardContent className="p-6 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-semibold">{t("advanced.summaryAddresses")}</h3>
+            <h3 className="">{t("advanced.summaryAddresses")}</h3>
             {addButton(() =>
               onSummaryAddressesChange([...summaryAddresses, { prefix: "", tag: null, no_advertise: false }]),
             )}
@@ -240,7 +240,7 @@ export function OspfAdvancedLists({
 
       <Card>
         <CardContent className="p-6 space-y-4">
-          <h3 className="font-semibold">{t("advanced.segmentRouting")}</h3>
+          <h3 className="">{t("advanced.segmentRouting")}</h3>
           <div className="grid grid-cols-2 gap-4">
             {srNumber("global_block_low", t("advanced.globalBlockLow"))}
             {srNumber("global_block_high", t("advanced.globalBlockHigh"))}

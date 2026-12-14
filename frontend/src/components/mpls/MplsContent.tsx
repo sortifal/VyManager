@@ -493,7 +493,7 @@ export function MplsContent() {
             <Card key={family}>
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-base">{t("targeted.title", { family: label })}</CardTitle>
+                  <CardTitle>{t("targeted.title", { family: label })}</CardTitle>
                   {entry.enable ? (
                     <Badge variant="secondary" className="bg-green-500/10 text-green-600">{tc("enabled")}</Badge>
                   ) : (
@@ -551,7 +551,7 @@ export function MplsContent() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold text-foreground">MPLS</h1>
+                <h1 className="text-[24px] tracking-[-0.015em] text-foreground">MPLS</h1>
                 {!hasWrite && <Badge variant="secondary" className="text-xs">{tc("readOnly")}</Badge>}
               </div>
               <p className="text-sm text-muted-foreground mt-1">{t("header.subtitle")}</p>
@@ -640,7 +640,7 @@ export function MplsContent() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-base">{t("overview.enabledInterfaces")}</CardTitle>
+                    <CardTitle>{t("overview.enabledInterfaces")}</CardTitle>
                     {hasWrite && (
                       <Button variant="ghost" size="sm" onClick={() => openModal({ kind: "interface" })} disabled={writeBusy}>
                         <Plus className="h-4 w-4 mr-1" />
@@ -687,7 +687,7 @@ export function MplsContent() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-base">{t("overview.ldpSummary")}</CardTitle>
+                    <CardTitle>{t("overview.ldpSummary")}</CardTitle>
                     {ldp && (
                       <Button variant="ghost" size="sm" onClick={() => setActiveTab("ldp-general")} disabled={sectionSaves > 0}>
                         {t("overview.configureLdp")}

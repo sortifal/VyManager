@@ -191,7 +191,7 @@ function IPoEPageInner() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold">{t("title")}</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em]">{t("title")}</h1>
                   {config?.configured ? (
                     <Badge variant="secondary" className="bg-green-500/10 text-green-600">{t("configured")}</Badge>
                   ) : (
@@ -352,7 +352,7 @@ function IPoEPageInner() {
                 {/* Interfaces Tab */}
                 <TabsContent value="interfaces" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("interfaces.title")}</h3>
+                    <h3 className="">{t("interfaces.title")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingInterface(null); setShowInterfaceModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {tc("addInterface")}
@@ -435,7 +435,7 @@ function IPoEPageInner() {
                     <>
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-3">
-                          <h3 className="font-semibold">{t("localAuth.title")}</h3>
+                          <h3 className="">{t("localAuth.title")}</h3>
                           {authInterfaces.length > 0 && (
                             <Select value={selectedAuthIface} onValueChange={setSelectedAuthIface}>
                               <SelectTrigger className="w-36 h-8 text-sm">
@@ -529,7 +529,7 @@ function IPoEPageInner() {
                 <TabsContent value="radius" className="mt-0">
                   <div className="mb-6">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold">{t("radius.settingsTitle")}</h3>
+                      <h3 className="">{t("radius.settingsTitle")}</h3>
                       {hasWrite && (
                         <Button variant="outline" size="sm" onClick={() => setShowRadiusSettingsModal(true)}>
                           <Pencil className="h-3 w-3 mr-1" /> {t("radius.editSettings")}
@@ -569,7 +569,7 @@ function IPoEPageInner() {
                   </div>
 
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("radius.serversTitle")}</h3>
+                    <h3 className="">{t("radius.serversTitle")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingRadiusServer(null); setShowRadiusServerModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("radius.addServer")}
@@ -635,7 +635,7 @@ function IPoEPageInner() {
                 {/* IP Pools Tab */}
                 <TabsContent value="pools" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("pools.ipv4Title")}</h3>
+                    <h3 className="">{t("pools.ipv4Title")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingIPPool(null); setShowIPPoolModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("pools.addPool")}
@@ -693,7 +693,7 @@ function IPoEPageInner() {
                 {/* IPv6 Pools Tab */}
                 <TabsContent value="ipv6pools" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("pools.ipv6Title")}</h3>
+                    <h3 className="">{t("pools.ipv6Title")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingIPv6Pool(null); setShowIPv6PoolModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("pools.addPool")}

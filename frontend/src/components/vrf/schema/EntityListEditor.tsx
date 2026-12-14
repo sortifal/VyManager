@@ -151,7 +151,7 @@ export function EntityListEditor({
   return (
     <Card>
       <CardHeader className="pb-3 flex flex-row items-center justify-between">
-        <CardTitle className="text-base">
+        <CardTitle>
           {st.group(group, "plural", pluralLabel)} {ids.length > 0 && <Badge variant="secondary" className="ml-1">{ids.length}</Badge>}
         </CardTitle>
         {canWrite && group.fixedIds && unusedFixed.length > 0 && (

@@ -251,7 +251,7 @@ export function RoleMappingManager({
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div>
-          <h2 className="text-2xl font-bold text-foreground">
+          <h2 className="text-[24px] tracking-[-0.015em] text-foreground">
             {t("roleMapping.title", { name: provider.displayName })}
           </h2>
           <p className="text-sm text-muted-foreground">
@@ -360,7 +360,7 @@ export function RoleMappingManager({
             ) : (
               <div className="space-y-5">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold flex items-center gap-2">
+                  <h3 className="text-lg flex items-center gap-2">
                     <Users className="h-4 w-4 text-muted-foreground" />
                     {selectedGroup}
                   </h3>

@@ -169,7 +169,7 @@ function L2TPPageInner() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold">{t("page.title")}</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em]">{t("page.title")}</h1>
                   {config?.configured ? (
                     <Badge variant="secondary" className="bg-green-500/10 text-green-600">{t("page.configured")}</Badge>
                   ) : (
@@ -367,7 +367,7 @@ function L2TPPageInner() {
                 {/* Local Users Tab */}
                 <TabsContent value="users" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.localUsers")}</h3>
+                    <h3 className="">{t("page.localUsers")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingUser(null); setShowUserModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("page.addUser")}
@@ -434,7 +434,7 @@ function L2TPPageInner() {
                   {/* RADIUS Global Settings */}
                   <div className="mb-6">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold">{t("page.radiusSettings")}</h3>
+                      <h3 className="">{t("page.radiusSettings")}</h3>
                       {hasWrite && (
                         <Button variant="outline" size="sm" onClick={() => setShowRadiusSettingsModal(true)}>
                           <Pencil className="h-3 w-3 mr-1" /> {t("page.editSettings")}
@@ -473,7 +473,7 @@ function L2TPPageInner() {
 
                   {/* RADIUS Servers */}
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.radiusServers")}</h3>
+                    <h3 className="">{t("page.radiusServers")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => openRadiusServerModal(null)}>
                         <Plus className="h-4 w-4 mr-1" /> {t("page.addServer")}
@@ -539,7 +539,7 @@ function L2TPPageInner() {
                 {/* IP Pools Tab */}
                 <TabsContent value="pools" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.ipv4PoolsTitle")}</h3>
+                    <h3 className="">{t("page.ipv4PoolsTitle")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingIPPool(null); setShowIPPoolModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("page.addPool")}
@@ -597,7 +597,7 @@ function L2TPPageInner() {
                 {/* IPv6 Pools Tab */}
                 <TabsContent value="ipv6pools" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.ipv6PoolsTitle")}</h3>
+                    <h3 className="">{t("page.ipv6PoolsTitle")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingIPv6Pool(null); setShowIPv6PoolModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("page.addPool")}
@@ -666,7 +666,7 @@ function L2TPPageInner() {
                 {/* Authentication Tab */}
                 <TabsContent value="auth" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.authSettings")}</h3>
+                    <h3 className="">{t("page.authSettings")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => setShowAuthModal(true)}>
                         <Pencil className="h-4 w-4 mr-1" /> {tc("edit")}

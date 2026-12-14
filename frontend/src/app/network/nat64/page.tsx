@@ -114,7 +114,7 @@ export default function NAT64Page() {
         <div className="flex h-full items-center justify-center">
           <div className="text-center max-w-md">
             <AlertCircle className="h-12 w-12 text-destructive mx-auto mb-4" />
-            <h2 className="text-xl font-semibold mb-2">{t("page.accessDenied")}</h2>
+            <h2 className="text-xl mb-2">{t("page.accessDenied")}</h2>
             <p className="text-muted-foreground">
               {t("page.accessDeniedMessage")}
             </p>
@@ -132,7 +132,7 @@ export default function NAT64Page() {
           <div className="p-6 pb-4">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-lg font-semibold text-foreground">NAT64</h2>
+                <h2 className="text-lg text-foreground">NAT64</h2>
                 <p className="text-sm text-muted-foreground mt-1">
                   {t("page.ruleCount", { count: rules.length })}
                 </p>
@@ -260,7 +260,7 @@ export default function NAT64Page() {
                 <div className="flex items-start justify-between mb-4">
                   <div>
                     <div className="flex items-center gap-3 mb-2">
-                      <h1 className="text-2xl font-bold text-foreground">
+                      <h1 className="text-[24px] tracking-[-0.015em] text-foreground">
                         {t("page.ruleTitle", { number: String(selectedRule.rule_number) })}
                       </h1>
                       {selectedRule.disable && (
@@ -351,7 +351,7 @@ export default function NAT64Page() {
               {/* Translation Pools Table */}
               <div className="p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-base font-semibold">{t("page.translationPools")}</h3>
+                  <h3 className="text-base">{t("page.translationPools")}</h3>
                   {hasWriteAccess && (
                     <Button
                       size="sm"
@@ -496,7 +496,7 @@ export default function NAT64Page() {
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center max-w-sm">
                 <Globe className="h-12 w-12 text-muted-foreground/50 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-foreground mb-2">
+                <h3 className="text-lg text-foreground mb-2">
                   {t("page.emptyTitle")}
                 </h3>
                 <p className="text-sm text-muted-foreground">

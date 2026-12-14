@@ -72,7 +72,7 @@ export function VrfFailoverTab({ vrf, canWrite, onRefresh }: VrfFailoverTabProps
     <div className="space-y-6">
       <Card>
         <CardHeader className="pb-3 flex flex-row items-center justify-between">
-          <CardTitle className="text-base">
+          <CardTitle>
             {t("failover.title")} {routes.length > 0 && <Badge variant="secondary" className="ml-1">{routes.length}</Badge>}
           </CardTitle>
           {canWrite && (

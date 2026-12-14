@@ -185,7 +185,7 @@ export function PrometheusTab({ config, telegraf, caps, hasWrite, onSuccess }: P
       <Card>
         <CardHeader className="pb-2 pt-4 px-4">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+            <CardTitle className="flex items-center gap-2 text-muted-foreground">
               {/* eslint-disable-next-line vymanager/no-untranslated-text -- product name */}
               <BarChart3 className="h-4 w-4" />
               Blackbox Exporter
@@ -431,7 +431,7 @@ function ExporterCard({ title, description, port, listenAddresses, vrf, extraBad
     <Card>
       <CardHeader className="pb-2 pt-4 px-4">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+          <CardTitle className="flex items-center gap-2 text-muted-foreground">
             <BarChart3 className="h-4 w-4" />
             {title}
             <span className="text-xs font-normal">— {description}</span>

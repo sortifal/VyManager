@@ -59,7 +59,7 @@ export function VrfOspfTab({ vrf, capabilities, canWrite, onRefresh }: VrfOspfTa
     return (
       <div className="flex flex-col items-center justify-center py-16">
         <Globe className="h-12 w-12 text-muted-foreground mb-4" />
-        <h3 className="text-lg font-semibold mb-2">OSPF</h3>
+        <h3 className="text-lg mb-2">OSPF</h3>
         <p className="text-sm text-muted-foreground mb-4">{t("tabs.notConfigured")}</p>
         {canWrite && (
           <Button variant="outline" size="sm" onClick={() => setEditOpen(true)}>

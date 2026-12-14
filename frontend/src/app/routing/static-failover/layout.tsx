@@ -53,7 +53,7 @@ export default function StaticFailoverLayout({
             <div className="flex items-center gap-3 mb-2">
               <MapPin className="h-6 w-6 text-primary" />
               <div>
-                <h2 className="text-lg font-semibold text-foreground">{t("layout.title")}</h2>
+                <h2 className="text-lg text-foreground">{t("layout.title")}</h2>
                 <p className="text-sm text-muted-foreground mt-1">
                   {t("layout.subtitle")}
                 </p>

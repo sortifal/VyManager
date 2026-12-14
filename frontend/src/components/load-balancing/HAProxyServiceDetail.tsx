@@ -197,7 +197,7 @@ export function HAProxyServiceDetail({ serviceName }: Props) {
               <Globe className="h-5 w-5 text-green-500" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold">{service.name}</h1>
+              <h1 className="text-[24px] tracking-[-0.015em]">{service.name}</h1>
               <div className="flex items-center gap-2 mt-0.5">
                 {service.mode && <Badge variant="outline" className="text-xs uppercase">{service.mode}</Badge>}
                 {service.port && <span className="text-sm text-muted-foreground">:{service.port}</span>}

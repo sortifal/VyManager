@@ -194,7 +194,7 @@ function MonitoringPageInner() {
             <Activity className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{t("page.title")}</h1>
+            <h1 className="text-[24px] tracking-[-0.015em]">{t("page.title")}</h1>
             <p className="text-sm text-muted-foreground">
               {t("page.subtitle")}
             </p>

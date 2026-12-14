@@ -164,7 +164,7 @@ export function SaltMinionContent() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold text-foreground">{tn("saltMinion")}</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{tn("saltMinion")}</h1>
                   {!hasWrite && <Badge variant="secondary">{tc("readOnly")}</Badge>}
                 </div>
                 <p className="text-sm text-muted-foreground mt-0.5">
@@ -211,7 +211,7 @@ export function SaltMinionContent() {
         <div className="flex-1 p-6 pt-4 overflow-auto space-y-6">
           {!supported ? (
             <div className="mx-auto max-w-2xl rounded-md border p-6">
-              <h2 className="text-lg font-semibold">{t("content.unsupportedTitle")}</h2>
+              <h2 className="text-lg">{t("content.unsupportedTitle")}</h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 {t("content.unsupportedBody")}
               </p>
@@ -261,7 +261,7 @@ export function SaltMinionContent() {
               <Card>
                 <CardHeader className="pb-2 pt-4 px-4">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+                    <CardTitle className="flex items-center gap-2 text-muted-foreground">
                       <Server className="h-4 w-4" />
                       {t("content.masterServers")}
                     </CardTitle>
@@ -305,7 +305,7 @@ export function SaltMinionContent() {
               {/* Configuration card */}
               <Card>
                 <CardHeader className="pb-2 pt-4 px-4">
-                  <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+                  <CardTitle className="flex items-center gap-2 text-muted-foreground">
                     <Bot className="h-4 w-4" />
                     {t("content.configuration")}
                   </CardTitle>

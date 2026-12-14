@@ -120,7 +120,7 @@ export function SiteCard({
               <Building2 className="h-5 w-5 text-primary" />
             </div>
             <div className="text-left">
-              <h2 className="text-lg font-semibold text-foreground">
+              <h2 className="text-lg text-foreground">
                 {site.name}
               </h2>
               {site.description && (

@@ -227,7 +227,7 @@ export function DHCPv6ServerContent() {
       <div className="flex items-center justify-center h-full">
         <div className="text-center space-y-4">
           <AlertCircle className="h-12 w-12 text-destructive mx-auto" />
-          <h2 className="text-xl font-semibold">{t("content.errorTitle")}</h2>
+          <h2 className="text-xl">{t("content.errorTitle")}</h2>
           <p className="text-muted-foreground max-w-md whitespace-pre-wrap">{error ?? t("content.loadFailed")}</p>
           <Button onClick={retry} variant="outline">
             <RefreshCw className="h-4 w-4 mr-2" />
@@ -484,7 +484,7 @@ export function DHCPv6ServerContent() {
   const emptyState = (icon: ReactNode, title: string) => (
     <div className="flex flex-col items-center justify-center py-12">
       {icon}
-      <h3 className="text-lg font-semibold">{title}</h3>
+      <h3 className="text-lg">{title}</h3>
     </div>
   );
 
@@ -497,7 +497,7 @@ export function DHCPv6ServerContent() {
         <div className="p-4 border-b border-border">
           <div className="flex items-center justify-between mb-3">
             <div>
-              <h2 className="text-lg font-semibold">{t("content.title")}</h2>
+              <h2 className="text-lg">{t("content.title")}</h2>
               {config.disabled && (
                 <Badge variant="outline" className="mt-1 bg-red-500/10 text-red-500 border-red-500/20 text-xs">
                   {tc("disabled")}
@@ -697,7 +697,7 @@ export function DHCPv6ServerContent() {
                       </Badge>
                     )}
                   </div>
-                  <h2 className="text-2xl font-bold">{currentNetwork.name}</h2>
+                  <h2 className="text-[24px] tracking-[-0.015em]">{currentNetwork.name}</h2>
                   {currentNetwork.description && (
                     <p className="text-sm text-muted-foreground mt-0.5">{currentNetwork.description}</p>
                   )}
@@ -1100,7 +1100,7 @@ export function DHCPv6ServerContent() {
           <div className="flex-1 flex items-center justify-center">
             <div className="text-center space-y-4">
               <Server className="h-16 w-16 text-muted-foreground mx-auto" />
-              <h2 className="text-xl font-semibold">{t("content.noNetworks")}</h2>
+              <h2 className="text-xl">{t("content.noNetworks")}</h2>
               {hasWrite && (
                 <Button onClick={() => openNetwork(null)} disabled={writeBusy}>
                   <Plus className="h-4 w-4 mr-2" />

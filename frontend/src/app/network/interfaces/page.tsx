@@ -1183,7 +1183,7 @@ function InterfacesPageInner() {
           <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4 flex items-start gap-3">
             <AlertCircle className="h-5 w-5 text-destructive mt-0.5" />
             <div className="flex-1">
-              <h3 className="font-semibold text-destructive">{t("page.failedToLoadInterfaces")}</h3>
+              <h3 className="text-destructive">{t("page.failedToLoadInterfaces")}</h3>
               <p className="text-sm text-destructive/90 mt-1">{error}</p>
               <Button
                 variant="outline"
@@ -1213,7 +1213,7 @@ function InterfacesPageInner() {
           <div className="p-6 pb-4">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-lg font-semibold text-foreground">{t("page.title")}</h2>
+                <h2 className="text-lg text-foreground">{t("page.title")}</h2>
                 {!loading && (
                   <p className="text-sm text-muted-foreground mt-1">
                     {t("page.total", { count: totalInterfaces + totalVlans + totalWireGuard + totalVxlan + totalTunnel + totalDummy + totalGeneve + totalInput + totalL2tpv3 + totalLoopback + totalMacsec + totalBonding + totalBridge + totalPppoe + totalPseudoEthernet + totalSstpc + totalVirtualEthernet + totalVpp + totalVti + totalWireless + totalWwan })}
@@ -2035,7 +2035,7 @@ function InterfacesPageInner() {
           <div className="p-6 pb-4 border-b border-border">
             <div className="flex items-start justify-between mb-4">
               <div className="flex-1">
-                <h1 className="text-2xl font-bold text-foreground">
+                <h1 className="text-[24px] tracking-[-0.015em] text-foreground">
                   {selectedType === "ethernet" ? t("titles.ethernet") : selectedType === "vlan" ? t("titles.vlan") : selectedType === "vxlan" ? t("titles.vxlan") : selectedType === "tunnel" ? t("titles.tunnel") : selectedType === "l2tpv3" ? t("titles.l2tpv3") : selectedType === "dummy" ? t("titles.dummy") : selectedType === "geneve" ? t("titles.geneve") : selectedType === "input" ? t("titles.input") : selectedType === "loopback" ? t("titles.loopback") : selectedType === "macsec" ? t("titles.macsec") : selectedType === "bonding" ? t("titles.bonding") : selectedType === "bridge" ? t("titles.bridge") : selectedType === "pppoe" ? t("titles.pppoe") : selectedType === "pseudo-ethernet" ? t("titles.pseudoEthernet") : selectedType === "sstpc" ? t("titles.sstpc") : selectedType === "virtual-ethernet" ? t("titles.virtualEthernet") : selectedType === "vpp" ? t("titles.vpp") : selectedType === "vti" ? t("titles.vti") : selectedType === "wireless" ? t("titles.wireless") : selectedType === "wwan" ? t("titles.wwan") : t("titles.wireguard")}
                 </h1>
                 <p className="text-sm text-muted-foreground mt-2">

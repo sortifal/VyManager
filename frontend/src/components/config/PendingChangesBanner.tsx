@@ -282,7 +282,7 @@ export function PendingChangesBanner({ commitConfirm }: PendingChangesBannerProp
       variant={onBanner || scope === choices[0] ? "default" : "outline"}
       onClick={() => commit(scope)}
       disabled={busy !== null || waits}
-      className={cn(onBanner && "bg-white text-violet-700 hover:bg-violet-50 font-semibold")}
+      className={cn(onBanner && "h-[30px]")}
     >
       {busy === scope ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <GitCommitHorizontal className="h-4 w-4 mr-2" />}
       {scope === "all" ? t("commitAll", { count: counts.total }) : t("commitMine", { count: counts.mine })}
@@ -292,20 +292,20 @@ export function PendingChangesBanner({ commitConfirm }: PendingChangesBannerProp
   return (
     <>
       {changes.length > 0 && (
-        <div className="shrink-0 z-10 bg-gradient-to-r from-violet-600 to-indigo-500 shadow-lg border-b border-violet-700/20">
+        <div className="shrink-0 z-10 bg-bg-2 border-b border-line">
           <div className="container mx-auto px-4 py-3">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <ListChecks className="h-5 w-5 text-white flex-shrink-0" />
+                <span className="h-[7px] w-[7px] rounded-full bg-fg-2 flex-shrink-0" />
                 <div className="flex flex-col">
-                  <p className="text-sm font-semibold text-white">{t("title")}</p>
-                  <p className="text-xs text-violet-100">
+                  <p className="text-sm text-foreground">{t("title")}</p>
+                  <p className="font-mono text-xs text-fg-3">
                     {t("summary", { count: counts.total })}
                     {counts.others > 0 && counts.mine > 0 && <> · {t("summaryMine", { count: counts.mine })}</>}
                     {counts.mine === 0 && <> · {t("summaryNoneMine")}</>}
                   </p>
-                  {waits && <p className="text-xs font-medium text-white">{t("waitsForConfirm")}</p>}
-                  {armsTimer && <p className="text-xs font-medium text-white">{t("armsTimer")}</p>}
+                  {waits && <p className="text-xs text-warn">{t("waitsForConfirm")}</p>}
+                  {armsTimer && <p className="text-xs text-warn">{t("armsTimer")}</p>}
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -313,7 +313,7 @@ export function PendingChangesBanner({ commitConfirm }: PendingChangesBannerProp
                   variant="outline"
                   size="sm"
                   onClick={() => openReview("result")}
-                  className="bg-white/20 text-white border-white/40 hover:bg-white/30 hover:text-white font-medium shadow-sm"
+                  className="h-[30px]"
                 >
                   <ListChecks className="h-4 w-4 mr-2" />
                   {t("review")}

@@ -5,14 +5,7 @@ import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  X,
-  ShieldCheck,
-  RefreshCw,
-  ArrowDown,
-  ArrowUp,
-  Clock,
-} from "lucide-react";
+import { X, RefreshCw, ArrowDown, ArrowUp, Clock } from "lucide-react";
 import { CardSizeMenu } from "@/components/dashboard/CardSizeMenu";
 import { OpenVpnStatus, OpenVpnTunnel } from "@/lib/api/openvpn";
 import { useDashboardData } from "@/contexts/DashboardDataContext";
@@ -136,12 +129,11 @@ export function OpenVpnCard({ onRemove, span = 1, onSpanChange, height, onHeight
     <Card className="flex flex-col h-full">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 shrink-0">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-primary" />
-          <CardTitle className="text-lg font-medium">OpenVPN</CardTitle>
+          <CardTitle>OpenVPN</CardTitle>
         </div>
         <div className="flex items-center gap-1.5">
           <Button
-            variant={autoRefresh ? "default" : "outline"}
+            variant="outline"
             size="sm"
             onClick={() => setAutoRefresh((v) => !v)}
             title={autoRefresh ? t("stream.liveVia", { status: sseStatus }) : t("stream.paused")}

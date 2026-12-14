@@ -339,7 +339,7 @@ export function RouteRuleModal({
     const example = policyType === "route6" ? "2001:db8::/32" : "192.0.2.0/24";
     return (
       <div className="space-y-4">
-        <h3 className="font-semibold text-sm">{t(`side.${side}`)}</h3>
+        <h3 className="text-sm">{t(`side.${side}`)}</h3>
         {invertedField(`${side}_address`, t("address.address"), example)}
         {side === "source" && invertedField("source_mac_address", t("address.mac"), "00:11:22:33:44:55")}
         {textField(`${side}_port`, t("address.port"), t("examplePlaceholder", { example: "80,443,8000-9000" }))}
@@ -393,7 +393,7 @@ export function RouteRuleModal({
 
   const compareFields = (prefix: "ttl" | "hop_limit", title: string) => (
     <div className="space-y-3">
-      <h3 className="font-semibold text-sm">{title}</h3>
+      <h3 className="text-sm">{title}</h3>
       <div className="grid grid-cols-3 gap-4">
         {(values?.compare_ops || []).map((cmp) =>
           cmp === "eq" || cmp === "gt" || cmp === "lt" ? (
@@ -517,7 +517,7 @@ export function RouteRuleModal({
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-semibold text-sm">{t("protocol.title")}</h3>
+              <h3 className="text-sm">{t("protocol.title")}</h3>
               <div className="grid grid-cols-2 gap-4">
                 {protocolField()}
                 {tcpMssOn && textField("tcp_mss", t("protocol.tcpMss"), undefined, "tcp_mss", false)}
@@ -546,7 +546,7 @@ export function RouteRuleModal({
 
             {policyType === "route" ? (
               <div className="space-y-4">
-                <h3 className="font-semibold text-sm">{t("icmp.title")}</h3>
+                <h3 className="text-sm">{t("icmp.title")}</h3>
                 <div className="grid grid-cols-3 gap-4">
                   {textField("icmp_type", t("icmp.type"), undefined, "icmp_type")}
                   {textField("icmp_code", t("icmp.code"), undefined, "icmp_code")}
@@ -564,7 +564,7 @@ export function RouteRuleModal({
               </div>
             ) : (
               <div className="space-y-4">
-                <h3 className="font-semibold text-sm">{t("icmp.v6Title")}</h3>
+                <h3 className="text-sm">{t("icmp.v6Title")}</h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="rr-icmpv6-type">{t("icmp.v6Type")}</Label>
@@ -614,7 +614,7 @@ export function RouteRuleModal({
               : compareFields("hop_limit", t("compare.hopLimitTitle"))}
 
             <div className="space-y-4">
-              <h3 className="font-semibold text-sm">{t("packet.title")}</h3>
+              <h3 className="text-sm">{t("packet.title")}</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="rr-packet-type">{t("packet.type")}</Label>
@@ -644,7 +644,7 @@ export function RouteRuleModal({
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-semibold text-sm">{t("state.title")}</h3>
+              <h3 className="text-sm">{t("state.title")}</h3>
               <div className="space-y-2">
                 <Label>{t("state.connectionState")}</Label>
                 <CheckboxGroup
@@ -672,7 +672,7 @@ export function RouteRuleModal({
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-semibold text-sm">{t("time.title")}</h3>
+              <h3 className="text-sm">{t("time.title")}</h3>
               <div className="grid grid-cols-2 gap-4">
                 {textField("time_monthdays", t("time.monthDays"), t("examplePlaceholder", { example: "1,15" }))}
                 <div />
@@ -706,7 +706,7 @@ export function RouteRuleModal({
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-semibold text-sm">{t("limit.title")}</h3>
+              <h3 className="text-sm">{t("limit.title")}</h3>
               <div className="grid grid-cols-2 gap-4">
                 {textField("limit_burst", t("limit.burst"), undefined, "limit_burst")}
                 {rateUnits.length > 0 && (

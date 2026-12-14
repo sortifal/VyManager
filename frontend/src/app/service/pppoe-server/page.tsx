@@ -605,7 +605,7 @@ function PPPoEPageInner() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold">{t("title")}</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em]">{t("title")}</h1>
                   {config?.configured ? (
                     <Badge variant="secondary" className="bg-green-500/10 text-green-600">{t("configured")}</Badge>
                   ) : (
@@ -782,7 +782,7 @@ function PPPoEPageInner() {
                 <TabsContent value="sessions" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
                     <div>
-                      <h3 className="font-semibold">{t("sessions.title")}</h3>
+                      <h3 className="">{t("sessions.title")}</h3>
                       <p className="text-sm text-muted-foreground">
                         {sessionPaused ? t("sessions.paused") : t("sessions.live")}
                       </p>
@@ -979,7 +979,7 @@ function PPPoEPageInner() {
                 {/* Interfaces Tab */}
                 <TabsContent value="interfaces" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("interfaces.title")}</h3>
+                    <h3 className="">{t("interfaces.title")}</h3>
                     {hasWrite && (
                       <Button size="sm" disabled={refreshing} onClick={() => { setEditingInterface(null); openModal(setShowInterfaceModal); }}>
                         <Plus className="h-4 w-4 mr-1" /> {tc("addInterface")}
@@ -1082,7 +1082,7 @@ function PPPoEPageInner() {
 
                   {/* Both lists stay reachable: a mode switch needs its users or servers first. */}
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("auth.localUsers")}</h3>
+                    <h3 className="">{t("auth.localUsers")}</h3>
                     {hasWrite && (
                       <Button size="sm" disabled={refreshing} onClick={() => { setEditingLocalUser(null); openModal(setShowLocalUserModal); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("auth.addUser")}
@@ -1145,7 +1145,7 @@ function PPPoEPageInner() {
 
                   <div className="mt-8 mb-6">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold">{t("radius.settingsTitle")}</h3>
+                      <h3 className="">{t("radius.settingsTitle")}</h3>
                       {hasWrite && (
                         <Button variant="outline" size="sm" disabled={refreshing} onClick={() => openModal(setShowRadiusSettingsModal)}>
                           <Pencil className="h-3 w-3 mr-1" /> {t("radius.editSettings")}
@@ -1181,7 +1181,7 @@ function PPPoEPageInner() {
                   </div>
 
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("radius.serversTitle")}</h3>
+                    <h3 className="">{t("radius.serversTitle")}</h3>
                     {hasWrite && (
                       <Button size="sm" disabled={refreshing} onClick={() => { setEditingRadiusServer(null); openModal(setShowRadiusServerModal); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("radius.addServer")}
@@ -1247,7 +1247,7 @@ function PPPoEPageInner() {
                 {/* IP Pools Tab */}
                 <TabsContent value="pools" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("pools.ipv4Title")}</h3>
+                    <h3 className="">{t("pools.ipv4Title")}</h3>
                     {hasWrite && (
                       <Button size="sm" disabled={refreshing} onClick={() => { setEditingIPPool(null); openModal(setShowIPPoolModal); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("pools.addPool")}
@@ -1305,7 +1305,7 @@ function PPPoEPageInner() {
                 {/* IPv6 Pools Tab */}
                 <TabsContent value="ipv6pools" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("pools.ipv6Title")}</h3>
+                    <h3 className="">{t("pools.ipv6Title")}</h3>
                     {hasWrite && (
                       <Button size="sm" disabled={refreshing} onClick={() => { setEditingIPv6Pool(null); openModal(setShowIPv6PoolModal); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("pools.addPool")}

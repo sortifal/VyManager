@@ -350,7 +350,7 @@ export function BabelContent() {
         <div className="p-6 pb-4 border-b border-border">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">{t("page.title")}</h1>
+              <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("page.title")}</h1>
               <p className="text-sm text-muted-foreground mt-1">
                 {t("page.subtitle")}
               </p>
@@ -598,7 +598,7 @@ export function BabelContent() {
               <div className="grid grid-cols-2 gap-6">
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("parameters.diversityRouting")}</h3>
+                    <h3 className="mb-4">{t("parameters.diversityRouting")}</h3>
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
                         <Checkbox
@@ -635,7 +635,7 @@ export function BabelContent() {
 
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("parameters.timing")}</h3>
+                    <h3 className="mb-4">{t("parameters.timing")}</h3>
                     <div className="space-y-4">
                       <div>
                         <Label htmlFor="babel-resend-delay" className="text-sm">{t("parameters.resendDelay")}</Label>
@@ -710,7 +710,7 @@ export function BabelContent() {
               <div className="grid grid-cols-2 gap-6">
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("redistribute.ipv4Protocols")}</h3>
+                    <h3 className="mb-4">{t("redistribute.ipv4Protocols")}</h3>
                     <div className="space-y-3">
                       {(capabilities?.features.redistribute.protocols.ipv4 ?? []).map((proto) => (
                         <div key={proto} className="flex items-center gap-3">
@@ -735,7 +735,7 @@ export function BabelContent() {
 
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("redistribute.ipv6Protocols")}</h3>
+                    <h3 className="mb-4">{t("redistribute.ipv6Protocols")}</h3>
                     <div className="space-y-3">
                       {(capabilities?.features.redistribute.protocols.ipv6 ?? []).map((proto) => (
                         <div key={proto} className="flex items-center gap-3">
@@ -791,7 +791,7 @@ export function BabelContent() {
               <div className="space-y-6">
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("distributeList.ipv4Global")}</h3>
+                    <h3 className="mb-4">{t("distributeList.ipv4Global")}</h3>
                     <div className="grid grid-cols-2 gap-4">
                       {renderGlobalFilter(t("distributeList.accessListIn"), "access_list_in", distListIpv4Draft, config?.distribute_list.ipv4, accessListNames.ipv4, setDistListIpv4Draft, "babel-dl-v4-acl-in")}
                       {renderGlobalFilter(t("distributeList.accessListOut"), "access_list_out", distListIpv4Draft, config?.distribute_list.ipv4, accessListNames.ipv4, setDistListIpv4Draft, "babel-dl-v4-acl-out")}
@@ -803,7 +803,7 @@ export function BabelContent() {
 
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("distributeList.ipv6Global")}</h3>
+                    <h3 className="mb-4">{t("distributeList.ipv6Global")}</h3>
                     <div className="grid grid-cols-2 gap-4">
                       {renderGlobalFilter(t("distributeList.accessListIn"), "access_list_in", distListIpv6Draft, config?.distribute_list.ipv6, accessListNames.ipv6, setDistListIpv6Draft, "babel-dl-v6-acl-in")}
                       {renderGlobalFilter(t("distributeList.accessListOut"), "access_list_out", distListIpv6Draft, config?.distribute_list.ipv6, accessListNames.ipv6, setDistListIpv6Draft, "babel-dl-v6-acl-out")}
@@ -815,7 +815,7 @@ export function BabelContent() {
 
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="font-semibold">{t("distributeList.perInterface")}</h3>
+                    <h3 className="">{t("distributeList.perInterface")}</h3>
                     {hasWritePermission && (
                       <Button size="sm" onClick={() => { setEditingDlIface(null); setDlIfaceModalOpen(true); }}>
                         <Plus className="h-4 w-4 mr-2" />

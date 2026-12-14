@@ -5,14 +5,7 @@ import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  X,
-  Server,
-  RefreshCw,
-  MemoryStick,
-  HardDrive,
-  Activity,
-} from "lucide-react";
+import { X, RefreshCw, MemoryStick, HardDrive, Activity } from "lucide-react";
 import { CardSizeMenu } from "@/components/dashboard/CardSizeMenu";
 import { useDashboardData } from "@/contexts/DashboardDataContext";
 import { LoadData, DiskPartition } from "@/hooks/useDashboardSSE";
@@ -110,12 +103,11 @@ export function SystemInfoCard({
     <Card className="flex flex-col h-full">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4 shrink-0">
         <div className="flex items-center gap-2">
-          <Server className="h-5 w-5 text-primary" />
-          <CardTitle className="text-lg font-medium">{t("systemInfo.title")}</CardTitle>
+          <CardTitle>{t("systemInfo.title")}</CardTitle>
         </div>
         <div className="flex items-center gap-2">
           <Button
-            variant={autoRefresh ? "default" : "outline"}
+            variant="outline"
             size="sm"
             onClick={() => setAutoRefresh((v) => !v)}
             title={autoRefresh ? t("stream.streaming", { status: sseStatus }) : t("stream.paused")}
@@ -199,9 +191,9 @@ export function SystemInfoCard({
                         <span>{label}</span>
                         <span className="font-medium text-foreground">{value ?? "—"}%</span>
                       </div>
-                      <div className="w-full bg-muted rounded-full h-1.5">
+                      <div className="w-full bg-line-2 h-0.5">
                         <div
-                          className={`h-1.5 rounded-full transition-all ${loadBarColor(value ?? 0)}`}
+                          className={`h-0.5 transition-all ${loadBarColor(value ?? 0)}`}
                           style={{ width: `${Math.max(value ?? 0, 1)}%` }}
                         />
                       </div>
@@ -227,9 +219,9 @@ export function SystemInfoCard({
                     </span>
                     <span className="font-medium">{memPct.toFixed(1)}%</span>
                   </div>
-                  <div className="w-full bg-muted rounded-full h-1.5">
+                  <div className="w-full bg-line-2 h-0.5">
                     <div
-                      className={`h-1.5 rounded-full transition-all ${memoryBarColor(memPct)}`}
+                      className={`h-0.5 transition-all ${memoryBarColor(memPct)}`}
                       style={{ width: `${Math.max(memPct, 1)}%` }}
                     />
                   </div>
@@ -264,9 +256,9 @@ export function SystemInfoCard({
                           {p.used} / {p.size} ({p.use_percent})
                         </span>
                       </div>
-                      <div className="w-full bg-muted rounded-full h-1.5">
+                      <div className="w-full bg-line-2 h-0.5">
                         <div
-                          className={`h-1.5 rounded-full transition-all ${diskBarColor(pct)}`}
+                          className={`h-0.5 transition-all ${diskBarColor(pct)}`}
                           style={{ width: `${Math.max(pct, 1)}%` }}
                         />
                       </div>

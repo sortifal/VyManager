@@ -197,7 +197,7 @@ export function HAProxyQuickSetupModal({ open, onOpenChange, onSuccess }: Props)
               <div className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500/10">
                 <Database className="h-3.5 w-3.5 text-blue-500" />
               </div>
-              <h3 className="text-sm font-semibold">{t("quickSetupModal.backendSection")}</h3>
+              <h3 className="text-sm">{t("quickSetupModal.backendSection")}</h3>
             </div>
 
             <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4">
@@ -306,7 +306,7 @@ export function HAProxyQuickSetupModal({ open, onOpenChange, onSuccess }: Props)
               <div className="flex h-6 w-6 items-center justify-center rounded-full bg-green-500/10">
                 <Globe className="h-3.5 w-3.5 text-green-500" />
               </div>
-              <h3 className="text-sm font-semibold">{t("quickSetupModal.serviceSection")}</h3>
+              <h3 className="text-sm">{t("quickSetupModal.serviceSection")}</h3>
             </div>
 
             <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-4">

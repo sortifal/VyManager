@@ -416,7 +416,7 @@ export function DHCPServerContent() {
         <div className="flex items-center justify-center h-full">
           <div className="text-center space-y-4">
             <AlertCircle className="h-12 w-12 text-destructive mx-auto" />
-            <h2 className="text-xl font-semibold text-foreground">{t("page.errorTitle")}</h2>
+            <h2 className="text-xl text-foreground">{t("page.errorTitle")}</h2>
             <p className="text-muted-foreground max-w-md whitespace-pre-wrap">{error}</p>
             <Button onClick={() => fetchConfig(true)} variant="outline">
               <RefreshCw className="h-4 w-4 mr-2" />
@@ -434,7 +434,7 @@ export function DHCPServerContent() {
           {/* Sidebar Header */}
           <div className="p-4 border-b border-border">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-lg font-semibold text-foreground">{t("page.sidebarTitle")}</h2>
+              <h2 className="text-lg text-foreground">{t("page.sidebarTitle")}</h2>
               <Button
                 variant="ghost"
                 size="icon"
@@ -651,7 +651,7 @@ export function DHCPServerContent() {
                         </Badge>
                       )}
                     </div>
-                    <h2 className="text-2xl font-bold text-foreground">{currentNetwork.name}</h2>
+                    <h2 className="text-[24px] tracking-[-0.015em] text-foreground">{currentNetwork.name}</h2>
                     {currentNetwork.domain_name && (
                       <div className="flex items-center gap-1.5 mt-1 text-sm text-muted-foreground">
                         <Globe className="h-3.5 w-3.5" />
@@ -747,7 +747,7 @@ export function DHCPServerContent() {
                         {filteredSubnets.length === 0 ? (
                           <div className="flex flex-col items-center justify-center py-12">
                             <Network className="h-12 w-12 text-muted-foreground mb-4" />
-                            <h3 className="text-lg font-semibold text-foreground mb-2">
+                            <h3 className="text-lg text-foreground mb-2">
                               {t("page.noSubnets")}
                             </h3>
                             <p className="text-sm text-muted-foreground mb-4">
@@ -941,7 +941,7 @@ export function DHCPServerContent() {
                         {filteredRanges.length === 0 ? (
                           <div className="flex flex-col items-center justify-center py-12">
                             <Settings2 className="h-12 w-12 text-muted-foreground mb-4" />
-                            <h3 className="text-lg font-semibold text-foreground mb-2">
+                            <h3 className="text-lg text-foreground mb-2">
                               {t("page.noRanges")}
                             </h3>
                             <p className="text-sm text-muted-foreground">
@@ -1091,7 +1091,7 @@ export function DHCPServerContent() {
                         {filteredStaticMappings.length === 0 ? (
                           <div className="flex flex-col items-center justify-center py-12">
                             <MapPin className="h-12 w-12 text-muted-foreground mb-4" />
-                            <h3 className="text-lg font-semibold text-foreground mb-2">
+                            <h3 className="text-lg text-foreground mb-2">
                               {t("page.noMappings")}
                             </h3>
                             <p className="text-sm text-muted-foreground">
@@ -1263,7 +1263,7 @@ export function DHCPServerContent() {
                         ) : filteredLeases.length === 0 ? (
                           <div className="flex flex-col items-center justify-center py-12">
                             <Wifi className="h-12 w-12 text-muted-foreground mb-4" />
-                            <h3 className="text-lg font-semibold text-foreground mb-2">
+                            <h3 className="text-lg text-foreground mb-2">
                               {t("page.noLeases")}
                             </h3>
                             <p className="text-sm text-muted-foreground">
@@ -1363,7 +1363,7 @@ export function DHCPServerContent() {
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center space-y-4">
                 <Server className="h-16 w-16 text-muted-foreground mx-auto" />
-                <h2 className="text-xl font-semibold text-foreground">{t("page.noServers")}</h2>
+                <h2 className="text-xl text-foreground">{t("page.noServers")}</h2>
                 <p className="text-muted-foreground max-w-md">
                   {t("page.noServersDescription")}
                 </p>

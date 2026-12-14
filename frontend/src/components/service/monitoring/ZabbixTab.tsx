@@ -102,7 +102,7 @@ export function ZabbixTab({ config, caps, hasWrite, onSuccess }: ZabbixTabProps)
       <Card>
         <CardHeader className="pb-2 pt-4 px-4">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+            <CardTitle className="flex items-center gap-2 text-muted-foreground">
               <Monitor className="h-4 w-4" />
               {t("zabbix.cardTitle")}
             </CardTitle>

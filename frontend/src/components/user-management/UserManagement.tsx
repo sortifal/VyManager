@@ -22,7 +22,7 @@ export function UserManagement() {
     <div className="space-y-4">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-foreground">{t("title")}</h2>
+        <h2 className="text-[24px] tracking-[-0.015em] text-foreground">{t("title")}</h2>
         <p className="text-sm text-muted-foreground mt-1">
           {t("subtitle")}
         </p>

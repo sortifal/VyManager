@@ -151,7 +151,7 @@ export function IsisFrrCard({
   return (
     <Card className="col-span-2">
       <CardContent className="p-6 space-y-4">
-        <h3 className="font-semibold">{t("advanced.fastRerouteLfa")}</h3>
+        <h3 className="">{t("advanced.fastRerouteLfa")}</h3>
 
         {error && (
           <div className="p-2 rounded-md bg-destructive/10 text-destructive text-xs flex items-start gap-2">

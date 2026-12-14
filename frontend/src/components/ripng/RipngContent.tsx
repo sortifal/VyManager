@@ -423,7 +423,7 @@ export function RipngContent() {
     return (
     <Card>
       <CardContent className="p-4">
-        <h3 className="font-semibold mb-3 text-sm">
+        <h3 className="mb-3 text-sm">
           {hasWritePermission ? (
             <Label htmlFor={inputId} className="font-semibold text-sm">{title}</Label>
           ) : (
@@ -523,7 +523,7 @@ export function RipngContent() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <div className="flex items-center gap-3">
-                <h1 className="text-2xl font-bold text-foreground">{t("header.title")}</h1>
+                <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("header.title")}</h1>
                 {!hasWritePermission && (
                   <Badge variant="secondary" className="flex items-center gap-1">
                     <Lock className="h-3 w-3" />
@@ -681,7 +681,7 @@ export function RipngContent() {
               <div className="grid grid-cols-2 gap-6">
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("overview.globalSettings")}</h3>
+                    <h3 className="mb-4">{t("overview.globalSettings")}</h3>
                     <div className="space-y-4">
                       {/* Default Metric */}
                       <div className="space-y-2">
@@ -728,7 +728,7 @@ export function RipngContent() {
 
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("overview.timers")}</h3>
+                    <h3 className="mb-4">{t("overview.timers")}</h3>
                     <div className="space-y-4">
                       <div className="space-y-2">
                         <Label htmlFor="ripng-update-interval">{t("overview.updateInterval")}</Label>
@@ -984,12 +984,12 @@ export function RipngContent() {
             <TabsContent value="filters">
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-base font-semibold mb-3">{t("filters.distributeLists")}</h2>
+                  <h2 className="text-base mb-3">{t("filters.distributeLists")}</h2>
 
                   {/* Global Filters */}
                   <div className="mb-4">
                     <div className="flex items-center justify-between mb-3">
-                      <h3 className="text-sm font-medium text-muted-foreground">{t("filters.globalFilters")}</h3>
+                      <h3 className="text-sm text-muted-foreground">{t("filters.globalFilters")}</h3>
                       {hasWritePermission && (
                         !dlGlobalEditing ? (
                           <Button size="sm" variant="outline" onClick={startEditDlGlobal} disabled={writeBusy}>
@@ -1049,7 +1049,7 @@ export function RipngContent() {
                   {/* Per-Interface Filters */}
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <h3 className="text-sm font-medium text-muted-foreground">{t("filters.perInterfaceFilters")}</h3>
+                      <h3 className="text-sm text-muted-foreground">{t("filters.perInterfaceFilters")}</h3>
                       {hasWritePermission && (
                         <Button size="sm" onClick={() => openDlIfaceModal(null)} disabled={writeBusy}>
                           <Plus className="h-4 w-4 mr-2" />

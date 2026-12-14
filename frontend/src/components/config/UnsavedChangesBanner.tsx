@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { AlertTriangle, Save, FileText, CheckCircle, Clock, RotateCcw, Loader2 } from "lucide-react";
+import { Save, FileText, CheckCircle, RotateCcw, Loader2 } from "lucide-react";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -219,27 +219,25 @@ export function UnsavedChangesBanner({ configDiff, commitConfirm }: UnsavedChang
       <div
         className={cn(
           "shrink-0 z-10",
-          "shadow-lg border-b",
-          isUrgent
-            ? "bg-gradient-to-r from-red-600 to-orange-500 border-red-700/20"
-            : "bg-gradient-to-r from-amber-500 to-yellow-400 border-amber-600/20"
+          "bg-bg-2 border-b",
+          isUrgent ? "border-err" : "border-line"
         )}
       >
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <Clock className="h-5 w-5 text-white flex-shrink-0" />
+              <span className={cn("h-[7px] w-[7px] rounded-full flex-shrink-0", isUrgent ? "bg-err" : "bg-warn")} />
               <div className="flex flex-col">
-                <p className="text-sm font-semibold text-white">
+                <p className="text-sm text-foreground">
                   {t("banner.commitConfirmTitle")}
                 </p>
-                <p className="text-xs text-white/80">
+                <p className="text-xs text-fg-3">
                   {t.rich("banner.countdown", {
                     action: actionLabel,
                     time: formatCountdown(secondsRemaining),
                     minutes: String(cc.confirm_time_minutes ?? ""),
                     countdown: (chunks) => (
-                      <span className={cn("font-mono font-bold", isUrgent && "text-white")}>
+                      <span className={cn("font-mono text-foreground", isUrgent && "text-err")}>
                         {chunks}
                       </span>
                     ),
@@ -250,26 +248,26 @@ export function UnsavedChangesBanner({ configDiff, commitConfirm }: UnsavedChang
                   {starter?.key === "startedByOther" && <> · {t("banner.startedByOther")}</>}
                 </p>
                 {commitConfirmRebootWarns(cc.action) && cc.unsaved_before && (
-                  <p className="text-xs font-medium text-white">{t("banner.rebootWarning")}</p>
+                  <p className="text-xs text-warn">{t("banner.rebootWarning")}</p>
                 )}
               </div>
             </div>
 
             <div className="flex items-center gap-2">
               {error && (
-                <span className="text-xs text-white bg-red-600/30 px-3 py-1 rounded">
+                <span className="font-mono text-xs text-err border border-err px-3 py-1">
                   {error}
                 </span>
               )}
               {offer === "notYours" && (
-                <span className="text-xs text-white/90">{t("banner.confirmNotYours")}</span>
+                <span className="text-xs text-fg-2">{t("banner.confirmNotYours")}</span>
               )}
               {offer === "confirm" && (
                 <Button
                   size="sm"
                   onClick={handleConfirm}
                   disabled={confirming}
-                  className="bg-white text-amber-600 hover:bg-amber-50 font-semibold"
+                  className=""
                 >
                   <CheckCircle className="h-4 w-4 mr-2" />
                   {confirming ? t("banner.confirming") : t("banner.confirm")}
@@ -304,34 +302,32 @@ export function UnsavedChangesBanner({ configDiff, commitConfirm }: UnsavedChang
     <>
       <div
         className={cn(
-          "shrink-0 z-10 bg-gradient-to-r from-blue-600 to-cyan-500",
-          "shadow-lg border-b border-blue-700/20"
+          "shrink-0 z-10 bg-bg-2",
+          "border-b border-line"
         )}
       >
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex-shrink-0">
-                <AlertTriangle className="h-5 w-5 text-white" />
-              </div>
+              <span className="h-[7px] w-[7px] rounded-full bg-warn flex-shrink-0" />
               <div className="flex flex-col">
-                <p className="text-sm font-semibold text-white">
+                <p className="text-sm text-foreground">
                   {t("banner.unsavedTitle")}
                 </p>
-                <p className="text-xs text-blue-100">
+                <p className="font-mono text-xs text-fg-3">
                   {changeDetails
                     ? t("banner.withDetails", { summary: changeSummary, details: changeDetails })
                     : changeSummary}
                 </p>
                 {commitConfirmWarnsBeforeArming(cc) && (
-                  <p className="text-xs font-medium text-white">{t("banner.rebootRiskBeforeArming")}</p>
+                  <p className="text-xs text-warn">{t("banner.rebootRiskBeforeArming")}</p>
                 )}
               </div>
             </div>
 
             <div className="flex items-center gap-2">
               {error && (
-                <span className="text-xs text-white bg-red-600/30 px-3 py-1 rounded">
+                <span className="font-mono text-xs text-err border border-err px-3 py-1">
                   {error}
                 </span>
               )}
@@ -340,7 +336,7 @@ export function UnsavedChangesBanner({ configDiff, commitConfirm }: UnsavedChang
                 variant="outline"
                 size="sm"
                 onClick={() => setShowDiffModal(true)}
-                className="bg-white/20 text-white border-white/40 hover:bg-white/30 hover:text-white font-medium shadow-sm"
+                className="h-[30px]"
               >
                 <FileText className="h-4 w-4 mr-2" />
                 {t("banner.showDiffs")}
@@ -353,7 +349,7 @@ export function UnsavedChangesBanner({ configDiff, commitConfirm }: UnsavedChang
                     size="sm"
                     onClick={() => setShowDiscardDialog(true)}
                     disabled={discarding}
-                    className="bg-red-500/20 text-white border-red-400/40 hover:bg-red-500/30 hover:text-white font-medium shadow-sm"
+                    className="h-[30px] text-err hover:text-err hover:border-err"
                   >
                     <RotateCcw className="h-4 w-4 mr-2" />
                     {t("banner.discard")}
@@ -363,7 +359,7 @@ export function UnsavedChangesBanner({ configDiff, commitConfirm }: UnsavedChang
                     size="sm"
                     onClick={handleSave}
                     disabled={saving}
-                    className="bg-white text-blue-600 hover:bg-blue-50 font-semibold"
+                    className="h-[30px]"
                   >
                     <Save className="h-4 w-4 mr-2" />
                     {saving ? tc("saving") : t("banner.save")}

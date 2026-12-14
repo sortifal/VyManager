@@ -292,7 +292,7 @@ export function BfdContent() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold text-foreground">{t("content.title")}</h1>
+                <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("content.title")}</h1>
                 {!hasWritePermission && (
                   <Badge variant="secondary" className="text-xs">{tc("readOnly")}</Badge>
                 )}

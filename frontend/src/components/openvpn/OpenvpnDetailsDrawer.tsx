@@ -46,7 +46,7 @@ function SectionHeader({
   return (
     <div className="flex items-center gap-2 mb-2 mt-4">
       <Icon className="h-4 w-4 text-primary" />
-      <h3 className="text-sm font-semibold">{title}</h3>
+      <h3 className="text-sm">{title}</h3>
     </div>
   );
 }

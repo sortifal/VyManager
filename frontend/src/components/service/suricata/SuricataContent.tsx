@@ -141,7 +141,7 @@ export function SuricataContent() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold">{t("title")}</h1>
+                <h1 className="text-[24px] tracking-[-0.015em]">{t("title")}</h1>
                 {!hasWrite ? <Badge variant="secondary">{tc("readOnly")}</Badge> : null}
               </div>
               <p className="mt-0.5 text-sm text-muted-foreground">
@@ -197,7 +197,7 @@ export function SuricataContent() {
       <div className="flex-1 space-y-6 overflow-auto p-6">
         {!supported ? (
           <div className="mx-auto max-w-2xl rounded-md border p-6">
-            <h2 className="text-lg font-semibold">{t("unsupportedTitle")}</h2>
+            <h2 className="text-lg">{t("unsupportedTitle")}</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               {t("unsupportedBody")}
             </p>

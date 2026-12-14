@@ -108,7 +108,7 @@ function AdministrationPageInner() {
     <AppLayout>
       <div className="p-8 space-y-6">
         <div>
-          <h1 className="text-3xl font-bold">{t("page.title")}</h1>
+          <h1 className="text-[30px] leading-[1.15] tracking-[-0.015em]">{t("page.title")}</h1>
           <p className="text-muted-foreground mt-2">
             {t("page.subtitle")}
           </p>

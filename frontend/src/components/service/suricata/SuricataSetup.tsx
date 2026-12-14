@@ -83,7 +83,7 @@ export function SuricataSetup({
   return (
     <div className="mx-auto max-w-3xl space-y-6 p-6">
       <section className="space-y-2" id="interfaces">
-        <h2 className="text-lg font-semibold">{t("stepInterfaces")}</h2>
+        <h2 className="text-lg">{t("stepInterfaces")}</h2>
         <p className="text-sm text-muted-foreground">
           {t("stepInterfacesBody")}
         </p>
@@ -91,7 +91,7 @@ export function SuricataSetup({
       </section>
 
       <section className="space-y-2" id="network">
-        <h2 className="text-lg font-semibold">{t("stepNetwork")}</h2>
+        <h2 className="text-lg">{t("stepNetwork")}</h2>
         <p className="text-sm text-muted-foreground">
           {t("stepNetworkBody")}
         </p>
@@ -133,7 +133,7 @@ export function SuricataSetup({
       </section>
 
       <section className="space-y-3" id="variables">
-        <h2 className="text-lg font-semibold">{t("stepNames")}</h2>
+        <h2 className="text-lg">{t("stepNames")}</h2>
         <label className="flex items-start gap-3 text-sm">
           <Checkbox checked={standard} disabled={!hasWrite || saving} onCheckedChange={(checked) => setStandard(checked === true)} />
           <span>

@@ -204,7 +204,7 @@ function StaticRoutesPageInner() {
       <div className="flex items-center justify-center h-full">
         <div className="text-center space-y-4">
           <AlertCircle className="h-12 w-12 text-destructive mx-auto" />
-          <h2 className="text-xl font-semibold text-foreground">{t("page.errorTitle")}</h2>
+          <h2 className="text-xl text-foreground">{t("page.errorTitle")}</h2>
           <p className="text-muted-foreground max-w-md">{error}</p>
           <Button onClick={() => fetchConfig(true)} variant="outline">
             <RefreshCw className="h-4 w-4 mr-2" />
@@ -222,7 +222,7 @@ function StaticRoutesPageInner() {
         <div className="p-6 pb-4 border-b border-border">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">{t("page.title")}</h1>
+              <h1 className="text-[30px] leading-[1.15] tracking-[-0.015em] text-foreground">{t("page.title")}</h1>
               <p className="text-muted-foreground mt-2">
                 {t("page.subtitle")}
               </p>
@@ -417,7 +417,7 @@ function StaticRoutesPageInner() {
                   {filteredRoutes.length === 0 ? (
                     <CardContent className="flex flex-col items-center justify-center py-12">
                       <Route className="h-12 w-12 text-muted-foreground mb-4" />
-                      <h3 className="text-lg font-semibold text-foreground mb-2">
+                      <h3 className="text-lg text-foreground mb-2">
                         {t("routes.emptyTitle")}
                       </h3>
                       <p className="text-sm text-muted-foreground mb-4 text-center max-w-sm">
@@ -632,7 +632,7 @@ function StaticRoutesPageInner() {
                   {filteredArp.length === 0 ? (
                     <CardContent className="flex flex-col items-center justify-center py-12">
                       <Cable className="h-12 w-12 text-muted-foreground mb-4" />
-                      <h3 className="text-lg font-semibold text-foreground mb-2">
+                      <h3 className="text-lg text-foreground mb-2">
                         {t("arp.emptyTitle")}
                       </h3>
                       <p className="text-sm text-muted-foreground mb-4 text-center max-w-sm">
@@ -725,7 +725,7 @@ function StaticRoutesPageInner() {
                   {filteredMroutes.length === 0 ? (
                     <CardContent className="flex flex-col items-center justify-center py-12">
                       <Radio className="h-12 w-12 text-muted-foreground mb-4" />
-                      <h3 className="text-lg font-semibold text-foreground mb-2">
+                      <h3 className="text-lg text-foreground mb-2">
                         {t("mroute.emptyTitle")}
                       </h3>
                       <p className="text-sm text-muted-foreground mb-4 text-center max-w-sm">
@@ -859,7 +859,7 @@ function StaticRoutesPageInner() {
                   {filteredProxyArp.length + filteredProxyNd.length === 0 ? (
                     <CardContent className="flex flex-col items-center justify-center py-12">
                       <Users className="h-12 w-12 text-muted-foreground mb-4" />
-                      <h3 className="text-lg font-semibold text-foreground mb-2">
+                      <h3 className="text-lg text-foreground mb-2">
                         {t("neighborProxy.emptyTitle")}
                       </h3>
                       <p className="text-sm text-muted-foreground mb-4 text-center max-w-sm">

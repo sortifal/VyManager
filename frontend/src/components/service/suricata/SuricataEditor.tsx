@@ -206,7 +206,7 @@ export function SuricataEditor({
       ) : null}
 
       <section id="interfaces" className="space-y-3">
-        <h2 className="text-lg font-semibold">{t("interfaces")}</h2>
+        <h2 className="text-lg">{t("interfaces")}</h2>
         <InterfacePicker
           available={interfaces}
           selected={draft.interfaces}
@@ -216,7 +216,7 @@ export function SuricataEditor({
       </section>
 
       <section id="network" className="space-y-3">
-        <h2 className="text-lg font-semibold">{t("yourNetwork")}</h2>
+        <h2 className="text-lg">{t("yourNetwork")}</h2>
         {home ? (
           <div className="space-y-3 rounded-md border p-4">
             <div className="flex items-start justify-between gap-3">
@@ -297,7 +297,7 @@ export function SuricataEditor({
       <section id="variables" className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold">{t("ruleVariables")}</h2>
+            <h2 className="text-lg">{t("ruleVariables")}</h2>
             <p className="text-sm text-muted-foreground">
               {t("variableSummary", {
                 addressCount: draft.address_groups.length,
@@ -332,7 +332,7 @@ export function SuricataEditor({
       </section>
 
       <section id="logging" className="space-y-3">
-        <h2 className="text-lg font-semibold">{t("logging")}</h2>
+        <h2 className="text-lg">{t("logging")}</h2>
         <label className="flex items-center gap-2 text-sm">
           <Checkbox
             checked={draft.log.enabled}
@@ -408,7 +408,7 @@ export function SuricataEditor({
       </section>
 
       <section id="rules" className="space-y-2 rounded-md border p-4">
-        <h2 className="text-lg font-semibold">{t("detectionRules")}</h2>
+        <h2 className="text-lg">{t("detectionRules")}</h2>
         <p className="text-sm text-muted-foreground">
           {t.rich("rulesBody", {
             mono: (chunks) => <span className="font-mono">{chunks}</span>,
@@ -458,7 +458,7 @@ function GroupTable({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <h3 className="font-medium">{kind === "address" ? t("addressGroups") : t("portGroups")}</h3>
+        <h3 className="">{kind === "address" ? t("addressGroups") : t("portGroups")}</h3>
         <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={onAdd}>
           {kind === "address" ? t("addAddressGroup") : t("addPortGroup")}
         </Button>

@@ -109,7 +109,7 @@ export function PppoeStatsCard({ onRemove, span = 1, onSpanChange, height, onHei
         <div className="flex items-center gap-2">
           <Activity className="h-5 w-5 text-primary" />
           <div>
-            <CardTitle className="text-lg font-medium">{t("pppoe.title")}</CardTitle>
+            <CardTitle>{t("pppoe.title")}</CardTitle>
             {shownError === null && sessionCount !== null && (
               <p className="text-xs text-muted-foreground">{t("pppoe.activeSessions", { count: sessionCount })}</p>
             )}

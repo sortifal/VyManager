@@ -175,7 +175,7 @@ export function SearchOverlay({ open, onOpenChange }: SearchOverlayProps) {
   return (
     <div className="fixed inset-0 z-[200] flex items-start justify-center p-4 pt-[min(10vh,96px)]">
       <div
-        className="absolute inset-0 bg-background/70 backdrop-blur-md animate-in fade-in duration-200"
+        className="absolute inset-0 bg-black/70 animate-in fade-in duration-200"
         onClick={close}
         aria-hidden
       />
@@ -183,7 +183,7 @@ export function SearchOverlay({ open, onOpenChange }: SearchOverlayProps) {
       <div className="relative z-10 flex w-full max-w-3xl max-h-[min(85vh,720px)] flex-col animate-in fade-in zoom-in-95 slide-in-from-top-4 duration-300">
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border/80 bg-card/95 shadow-2xl shadow-black/20 ring-1 ring-white/10">
           {/* Search input */}
-          <div className="flex shrink-0 items-center gap-3 border-b border-border/60 px-4 py-3 bg-gradient-to-r from-primary/5 via-transparent to-transparent">
+          <div className="flex shrink-0 items-center gap-3 border-b border-border/60 px-4 py-3">
             <Search className="h-5 w-5 shrink-0 text-primary" />
             <Input
               ref={inputRef}

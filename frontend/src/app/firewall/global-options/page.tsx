@@ -300,7 +300,7 @@ function FirewallGlobalOptionsPageInner() {
               <Settings className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-foreground">{t("title")}</h1>
+              <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("title")}</h1>
               <p className="text-sm text-muted-foreground">
                 {t("subtitle")}
               </p>
@@ -355,7 +355,7 @@ function FirewallGlobalOptionsPageInner() {
           <div className="space-y-4">
             <Card id="icmp-settings">
               <CardHeader className="py-3 px-4">
-                <CardTitle className="text-sm font-semibold">{t("icmp.title")}</CardTitle>
+                <CardTitle>{t("icmp.title")}</CardTitle>
               </CardHeader>
               <CardContent className="px-4 pb-3 pt-0">
                 {toggleRow("all_ping", "all-ping", t("icmp.allPing"))}
@@ -366,7 +366,7 @@ function FirewallGlobalOptionsPageInner() {
 
             <Card id="source-routing">
               <CardHeader className="py-3 px-4">
-                <CardTitle className="text-sm font-semibold">{t("sourceRouting.title")}</CardTitle>
+                <CardTitle>{t("sourceRouting.title")}</CardTitle>
               </CardHeader>
               <CardContent className="px-4 pb-3 pt-0">
                 {toggleRow("ip_src_route", "ipv4-source-routing", t("sourceRouting.ipv4"))}
@@ -376,7 +376,7 @@ function FirewallGlobalOptionsPageInner() {
 
             <Card id="icmp-redirects">
               <CardHeader className="py-3 px-4">
-                <CardTitle className="text-sm font-semibold">{t("redirects.title")}</CardTitle>
+                <CardTitle>{t("redirects.title")}</CardTitle>
               </CardHeader>
               <CardContent className="px-4 pb-3 pt-0">
                 {toggleRow("receive_redirects", "receive-redirects-ipv4", t("redirects.receiveIpv4"))}
@@ -387,7 +387,7 @@ function FirewallGlobalOptionsPageInner() {
 
             <Card id="security-options">
               <CardHeader className="py-3 px-4">
-                <CardTitle className="text-sm font-semibold">{t("security.title")}</CardTitle>
+                <CardTitle>{t("security.title")}</CardTitle>
               </CardHeader>
               <CardContent className="px-4 pb-3 pt-0">
                 {toggleRow("log_martians", "log-martians", t("security.logMartians"))}
@@ -400,7 +400,7 @@ function FirewallGlobalOptionsPageInner() {
 
             <Card id="dns-resolver">
               <CardHeader className="py-3 px-4">
-                <CardTitle className="text-sm font-semibold">{t("dns.title")}</CardTitle>
+                <CardTitle>{t("dns.title")}</CardTitle>
               </CardHeader>
               <CardContent className="px-4 pb-3 pt-0">
                 <SettingRow fieldId="resolver-cache" label={t("dns.resolverCache")}>
@@ -429,7 +429,7 @@ function FirewallGlobalOptionsPageInner() {
           <div className="space-y-4">
             <Card id="state-policies">
               <CardHeader className="py-3 px-4">
-                <CardTitle className="text-sm font-semibold">{t("statePolicies.title")}</CardTitle>
+                <CardTitle>{t("statePolicies.title")}</CardTitle>
               </CardHeader>
               <CardContent className="px-4 pb-3 pt-0 space-y-4">
                 {STATES.map((state, index) => stateBlock(state, index === 0))}
@@ -451,7 +451,7 @@ function FirewallGlobalOptionsPageInner() {
             {showBridgedTraffic && (
               <Card id="bridged-traffic">
                 <CardHeader className="py-3 px-4">
-                  <CardTitle className="text-sm font-semibold">{t("bridged.title")}</CardTitle>
+                  <CardTitle>{t("bridged.title")}</CardTitle>
                 </CardHeader>
                 <CardContent className="px-4 pb-3 pt-0">
                   <SettingRow fieldId="bridged-ipv4" label={t("bridged.ipv4")}>
@@ -496,7 +496,7 @@ function FirewallGlobalOptionsPageInner() {
             {showGeoip && (
               <Card id="geoip">
                 <CardHeader className="py-3 px-4">
-                  <CardTitle className="text-sm font-semibold">{t("geoip.title")}</CardTitle>
+                  <CardTitle>{t("geoip.title")}</CardTitle>
                 </CardHeader>
                 <CardContent className="px-4 pb-3 pt-0">
                   <SettingRow fieldId="geoip-provider" label={t("geoip.provider")}>
@@ -556,7 +556,7 @@ function FirewallGlobalOptionsPageInner() {
             {showTimeouts && (
               <Card id="connection-timeouts">
                 <CardHeader className="py-3 px-4">
-                  <CardTitle className="text-sm font-semibold">{t("timeouts.title")}</CardTitle>
+                  <CardTitle>{t("timeouts.title")}</CardTitle>
                 </CardHeader>
                 <CardContent className="px-4 pb-3 pt-0 space-y-3">
                   <div className="grid grid-cols-2 gap-3">

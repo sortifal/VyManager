@@ -98,7 +98,7 @@ export function HTTPSContent() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold text-foreground">HTTPS</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em] text-foreground">HTTPS</h1>
                   {!hasWritePermission && (
                     <Badge variant="secondary">{t("content.viewOnly")}</Badge>
                   )}

@@ -116,7 +116,7 @@ export function AuthenticationSettings() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">{t("title")}</h2>
+          <h2 className="text-[24px] tracking-[-0.015em] text-foreground">{t("title")}</h2>
           <p className="text-sm text-muted-foreground mt-1">
             {t("subtitle")}
           </p>
@@ -157,7 +157,7 @@ export function AuthenticationSettings() {
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-muted mb-4">
             <KeyRound className="h-7 w-7 text-muted-foreground" />
           </div>
-          <h3 className="text-base font-semibold text-foreground mb-1">{t("emptyTitle")}</h3>
+          <h3 className="text-base text-foreground mb-1">{t("emptyTitle")}</h3>
           <p className="text-sm text-muted-foreground mb-6 max-w-xs">
             {t("emptyDescription")}
           </p>

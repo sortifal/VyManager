@@ -142,7 +142,7 @@ export function InstancesTab() {
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <AlertCircle className="h-12 w-12 text-destructive mb-4" />
-        <h3 className="text-lg font-semibold text-foreground mb-2">{t("instances.errorTitle")}</h3>
+        <h3 className="text-lg text-foreground mb-2">{t("instances.errorTitle")}</h3>
         <p className="text-sm text-muted-foreground mb-4">{error}</p>
         <Button onClick={loadData} variant="outline" size="sm">
           <RefreshCw className="h-4 w-4 mr-2" />
@@ -158,7 +158,7 @@ export function InstancesTab() {
         {/* Header with actions */}
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-foreground">{t("instances.overviewTitle")}</h3>
+            <h3 className="text-lg text-foreground">{t("instances.overviewTitle")}</h3>
             <p className="text-sm text-muted-foreground">
               {t("instances.summary", { instances: instances.length, sites: sites.length })}
             </p>

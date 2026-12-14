@@ -126,7 +126,7 @@ export default function FlowtablesPage() {
                 <Zap className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-foreground">{t("page.title")}</h1>
+                <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("page.title")}</h1>
                 <p className="text-sm text-muted-foreground">
                   {t("page.subtitle")}
                 </p>
@@ -179,7 +179,7 @@ export default function FlowtablesPage() {
                 <CardContent className="flex items-center gap-4 py-8">
                   <AlertCircle className="h-8 w-8 text-destructive" />
                   <div className="flex-1">
-                    <h3 className="font-semibold text-destructive">{t("page.errorTitle")}</h3>
+                    <h3 className="text-destructive">{t("page.errorTitle")}</h3>
                     <p className="text-sm text-muted-foreground mt-1">{error}</p>
                   </div>
                   <Button onClick={() => fetchConfig(true)} variant="outline">
@@ -195,7 +195,7 @@ export default function FlowtablesPage() {
                   <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center mb-4">
                     <Zap className="h-8 w-8 text-muted-foreground" />
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground">
+                  <h3 className="text-lg text-foreground">
                     {searchQuery ? t("page.noMatching") : t("page.noConfigured")}
                   </h3>
                   <p className="text-sm text-muted-foreground mt-2 mb-6">

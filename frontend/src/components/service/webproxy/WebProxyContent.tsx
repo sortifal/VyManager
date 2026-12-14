@@ -168,7 +168,7 @@ export function WebProxyContent() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold text-foreground">{t("content.title")}</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("content.title")}</h1>
                   {!hasWritePermission && <Badge variant="secondary">{tc("readOnly")}</Badge>}
                   <Badge variant={isConfigured ? "default" : "secondary"} className={isConfigured ? "bg-green-500/10 text-green-600 border-green-500/20" : ""}>
                     {isConfigured ? t("content.configured") : t("content.unconfigured")}
@@ -269,7 +269,7 @@ export function WebProxyContent() {
             <TabsContent value="general" className="space-y-4 mt-4">
               <Card>
                 <div className="flex items-center justify-between p-4 border-b">
-                  <h3 className="font-semibold">{t("content.proxySettings")}</h3>
+                  <h3 className="">{t("content.proxySettings")}</h3>
                   {hasWritePermission && (
                     <Button size="sm" variant="outline" onClick={() => setSettingsOpen(true)}>
                       <Settings2 className="h-4 w-4 mr-2" />{tc("edit")}
@@ -304,7 +304,7 @@ export function WebProxyContent() {
             <TabsContent value="authentication" className="mt-4">
               <Card>
                 <div className="flex items-center justify-between p-4 border-b">
-                  <h3 className="font-semibold">{t("content.proxyAuthentication")}</h3>
+                  <h3 className="">{t("content.proxyAuthentication")}</h3>
                   <div className="flex items-center gap-2">
                     {authConfigured && hasWritePermission && (
                       <Button size="sm" variant="outline" className="text-destructive hover:text-destructive" onClick={() => setClearing("authentication")}>
@@ -350,7 +350,7 @@ export function WebProxyContent() {
             <TabsContent value="cache-peers" className="mt-4">
               <Card>
                 <div className="flex items-center justify-between p-4 border-b">
-                  <h3 className="font-semibold">{t("content.cachePeers")}</h3>
+                  <h3 className="">{t("content.cachePeers")}</h3>
                   {hasWritePermission && (
                     <Button size="sm" variant="outline" onClick={() => { setEditingPeer(null); setPeerOpen(true); }}>
                       <Plus className="h-4 w-4 mr-2" />{t("content.addPeer")}
@@ -405,7 +405,7 @@ export function WebProxyContent() {
             <TabsContent value="listen" className="mt-4">
               <Card>
                 <div className="flex items-center justify-between p-4 border-b">
-                  <h3 className="font-semibold">{t("content.listenAddresses")}</h3>
+                  <h3 className="">{t("content.listenAddresses")}</h3>
                   {hasWritePermission && (
                     <Button size="sm" variant="outline" onClick={() => { setEditingListen(null); setListenOpen(true); }}>
                       <Plus className="h-4 w-4 mr-2" />{t("content.addAddress")}
@@ -455,7 +455,7 @@ export function WebProxyContent() {
               <Card>
                 <div className="flex items-center justify-between p-4 border-b">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-semibold">squidGuard</h3>
+                    <h3 className="">squidGuard</h3>
                     {config?.url_filtering.disable && <Badge variant="secondary" className="bg-muted text-muted-foreground">{tc("disabled")}</Badge>}
                   </div>
                   <div className="flex items-center gap-2">
@@ -501,7 +501,7 @@ export function WebProxyContent() {
               {/* Source Groups */}
               <Card>
                 <div className="flex items-center justify-between p-4 border-b">
-                  <h3 className="font-semibold">{t("content.sourceGroups")}</h3>
+                  <h3 className="">{t("content.sourceGroups")}</h3>
                   {hasWritePermission && (
                     <Button size="sm" variant="outline" onClick={() => { setEditingGroup(null); setGroupOpen(true); }}>
                       <Plus className="h-4 w-4 mr-2" />{t("content.addGroup")}
@@ -548,7 +548,7 @@ export function WebProxyContent() {
               {/* Time Periods */}
               <Card>
                 <div className="flex items-center justify-between p-4 border-b">
-                  <h3 className="font-semibold">{t("content.timePeriods")}</h3>
+                  <h3 className="">{t("content.timePeriods")}</h3>
                   {hasWritePermission && (
                     <Button size="sm" variant="outline" onClick={() => { setEditingPeriod(null); setPeriodOpen(true); }}>
                       <Plus className="h-4 w-4 mr-2" />{t("content.addPeriod")}
@@ -599,7 +599,7 @@ export function WebProxyContent() {
               {/* Rules */}
               <Card>
                 <div className="flex items-center justify-between p-4 border-b">
-                  <h3 className="font-semibold">{t("content.filterRules")}</h3>
+                  <h3 className="">{t("content.filterRules")}</h3>
                   {hasWritePermission && (
                     <Button size="sm" variant="outline" onClick={() => { setEditingRule(null); setRuleOpen(true); }}>
                       <Plus className="h-4 w-4 mr-2" />{t("content.addRule")}

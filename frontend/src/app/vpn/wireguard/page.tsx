@@ -309,7 +309,7 @@ export default function WireGuardPage() {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <Shield className="h-5 w-5 text-primary" />
-                <h2 className="font-semibold">WireGuard</h2>
+                <h2 className="">WireGuard</h2>
               </div>
               <Button
                 variant="ghost"
@@ -505,7 +505,7 @@ export default function WireGuardPage() {
                     </div>
                     <div>
                       <div className="flex items-center gap-3">
-                        <h1 className="text-2xl font-bold text-foreground">
+                        <h1 className="text-[24px] tracking-[-0.015em] text-foreground">
                           {currentInterface.name}
                         </h1>
                         {currentInterface.disabled && (
@@ -662,7 +662,7 @@ export default function WireGuardPage() {
               <div className="flex-1 overflow-hidden flex flex-col">
                 <div className="p-4 border-b flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <h3 className="font-semibold">{t("page.peers")}</h3>
+                    <h3 className="">{t("page.peers")}</h3>
                     <Input
                       placeholder={t("page.searchPeers")}
                       value={searchQuery}

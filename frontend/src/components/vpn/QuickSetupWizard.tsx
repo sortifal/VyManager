@@ -230,9 +230,9 @@ export function QuickSetupWizard({
         <ScrollArea className="flex-1 min-h-0 pr-4">
           {step === "welcome" && (
             <div className="space-y-4 py-4">
-              <div className="rounded-lg bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 p-6 text-center">
+              <div className="border border-line-2 bg-bg-2 p-6 text-center">
                 <Sparkles className="h-12 w-12 mx-auto text-primary mb-4" />
-                <h3 className="text-lg font-semibold mb-2">
+                <h3 className="text-lg mb-2">
                   {t("quickSetup.welcomeTitle")}
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -378,7 +378,7 @@ export function QuickSetupWizard({
             <div className="space-y-4 py-2">
               <div className="rounded-lg bg-green-500/10 border border-green-500/20 p-4 text-center">
                 <Check className="h-10 w-10 mx-auto text-green-600 mb-2" />
-                <h3 className="font-semibold text-green-700">{t("quickSetup.completeTitle")}</h3>
+                <h3 className="text-green-700">{t("quickSetup.completeTitle")}</h3>
                 <p className="text-sm text-green-600">
                   {t("quickSetup.completeText")}
                 </p>

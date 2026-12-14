@@ -172,7 +172,7 @@ export function HAProxyContent() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">HAProxy</h1>
+          <h1 className="text-[24px] tracking-[-0.015em] text-foreground">HAProxy</h1>
           <p className="text-sm text-muted-foreground mt-0.5">
             {t("content.subtitle")}
             {capabilities && (

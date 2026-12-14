@@ -1079,7 +1079,7 @@ export default function FirewallZonesPage() {
           {/* Header */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-semibold">{t("page.title")}</h1>
+              <h1 className="text-[24px] tracking-[-0.015em]">{t("page.title")}</h1>
               <p className="text-sm text-muted-foreground mt-1">{t("page.subtitle")}</p>
             </div>
             <Button variant="outline" size="sm" onClick={() => loadData(true)} className="gap-2">

@@ -171,7 +171,7 @@ export function AddCardModal({ open, onOpenChange, onAddCard }: AddCardModalProp
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Icon className="h-5 w-5 text-primary" />
+                      <Icon className="h-4 w-4 text-fg-3" />
                       <CardTitle className="text-base">{t(`addCardModal.cards.${card.key}.name`)}</CardTitle>
                     </div>
                     {locked && (

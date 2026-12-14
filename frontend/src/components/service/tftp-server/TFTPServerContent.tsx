@@ -182,7 +182,7 @@ export function TFTPServerContent() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold text-foreground">{t("content.title")}</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("content.title")}</h1>
                   {!hasWrite && <Badge variant="secondary">{tc("readOnly")}</Badge>}
                 </div>
                 <p className="text-sm text-muted-foreground mt-0.5">
@@ -244,7 +244,7 @@ export function TFTPServerContent() {
               {/* Settings */}
               <Card>
                 <CardHeader className="pb-2 pt-4 px-4">
-                  <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+                  <CardTitle className="flex items-center gap-2 text-muted-foreground">
                     <Settings2 className="h-4 w-4" />
                     {t("content.settings")}
                   </CardTitle>
@@ -289,7 +289,7 @@ export function TFTPServerContent() {
               <Card>
                 <CardHeader className="pb-2 pt-4 px-4">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+                    <CardTitle className="flex items-center gap-2 text-muted-foreground">
                       <Radio className="h-4 w-4" />
                       {t("content.listenAddresses")}
                       {config.listen_addresses.length > 0 && (

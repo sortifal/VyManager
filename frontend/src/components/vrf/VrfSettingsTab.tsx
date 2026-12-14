@@ -179,7 +179,7 @@ export function VrfSettingsTab({
       <Card>
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-base">{t("settings.coreSettings")}</CardTitle>
+            <CardTitle>{t("settings.coreSettings")}</CardTitle>
             {canWrite && !editing && (
               <Button variant="outline" size="sm" onClick={handleStartEdit}>
                 <Pencil className="h-3.5 w-3.5 mr-1.5" />
@@ -273,7 +273,7 @@ export function VrfSettingsTab({
       {/* IP Settings */}
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">{t("settings.ipv4Settings")}</CardTitle>
+          <CardTitle>{t("settings.ipv4Settings")}</CardTitle>
         </CardHeader>
         <CardContent>
           {editing ? (
@@ -321,7 +321,7 @@ export function VrfSettingsTab({
       {/* IPv6 Settings */}
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">{t("settings.ipv6Settings")}</CardTitle>
+          <CardTitle>{t("settings.ipv6Settings")}</CardTitle>
         </CardHeader>
         <CardContent>
           {editing ? (
@@ -371,7 +371,7 @@ export function VrfSettingsTab({
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-base">{t("settings.protocolRouteMaps")}</CardTitle>
+              <CardTitle>{t("settings.protocolRouteMaps")}</CardTitle>
               {canWrite && (
                 <Button
                   variant="outline"
@@ -488,7 +488,7 @@ export function VrfSettingsTab({
       {/* Configured Protocols Overview */}
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">{t("settings.configuredProtocols")}</CardTitle>
+          <CardTitle>{t("settings.configuredProtocols")}</CardTitle>
         </CardHeader>
         <CardContent>
           {vrf.protocols.length === 0 && vrf.services.length === 0 ? (

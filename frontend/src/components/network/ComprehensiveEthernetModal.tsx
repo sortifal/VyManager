@@ -910,7 +910,7 @@ export function ComprehensiveEthernetModal({
             <TabsContent value="advanced" className="space-y-4">
               {capabilities?.features.offload && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("modal.offloadSettings")}</h3>
+                  <h3 className="text-sm">{t("modal.offloadSettings")}</h3>
 
                   <div className="grid grid-cols-3 gap-4">
 
@@ -1036,7 +1036,7 @@ export function ComprehensiveEthernetModal({
 
               {capabilities?.features.ring_buffer && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("modal.ringBuffer")}</h3>
+                  <h3 className="text-sm">{t("modal.ringBuffer")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="ring-rx">{t("modal.rxBuffer")}</Label>
@@ -1064,7 +1064,7 @@ export function ComprehensiveEthernetModal({
 
               {capabilities?.features.tcp_mss && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">TCP MSS</h3>
+                  <h3 className="text-sm">TCP MSS</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="ip-mss">{t("modal.ipv4AdjustMss")}</Label>
@@ -1114,7 +1114,7 @@ export function ComprehensiveEthernetModal({
 
               {(capabilities?.features.flow_control || capabilities?.features.link_detect) && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("modal.flowLinkTitle")}</h3>
+                  <h3 className="text-sm">{t("modal.flowLinkTitle")}</h3>
                   <div className="space-y-2">
                     {capabilities?.features.flow_control && (
                       <div className="flex items-center space-x-2">
@@ -1149,7 +1149,7 @@ export function ComprehensiveEthernetModal({
             <TabsContent value="ip" className="space-y-4">
               {capabilities?.features.arp && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("modal.arpSettings")}</h3>
+                  <h3 className="text-sm">{t("modal.arpSettings")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="arp-cache-timeout">{t("modal.arpCacheTimeout")}</Label>
@@ -1229,7 +1229,7 @@ export function ComprehensiveEthernetModal({
 
               {capabilities?.features.ip && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("modal.ipSettings")}</h3>
+                  <h3 className="text-sm">{t("modal.ipSettings")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="ip-source-validation">{t("modal.sourceValidation")}</Label>
@@ -1276,7 +1276,7 @@ export function ComprehensiveEthernetModal({
 
               {capabilities?.features.ipv6 && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("modal.ipv6Settings")}</h3>
+                  <h3 className="text-sm">{t("modal.ipv6Settings")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="ipv6-eui64">{t("modal.eui64Prefix")}</Label>
@@ -1379,7 +1379,7 @@ export function ComprehensiveEthernetModal({
             <TabsContent value="dhcp" className="space-y-4">
               {capabilities?.features.dhcp && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("modal.dhcpOptions")}</h3>
+                  <h3 className="text-sm">{t("modal.dhcpOptions")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="dhcp-client-id">{t("modal.clientId")}</Label>
@@ -1470,7 +1470,7 @@ export function ComprehensiveEthernetModal({
 
               {capabilities?.features.dhcpv6 && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("modal.dhcpv6Options")}</h3>
+                  <h3 className="text-sm">{t("modal.dhcpv6Options")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="dhcpv6-duid">DUID</Label>
@@ -1538,7 +1538,7 @@ export function ComprehensiveEthernetModal({
             <TabsContent value="special" className="space-y-4">
               {capabilities?.features.port_mirror && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("modal.portMirroring")}</h3>
+                  <h3 className="text-sm">{t("modal.portMirroring")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="mirror-ingress">{t("modal.ingressInterface")}</Label>
@@ -1554,7 +1554,7 @@ export function ComprehensiveEthernetModal({
 
               {capabilities?.features.eapol && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">EAPoL (802.1X)</h3>
+                  <h3 className="text-sm">EAPoL (802.1X)</h3>
                   <div className="grid grid-cols-1 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="eapol-ca-cert">{t("modal.caCertFile")}</Label>
@@ -1601,7 +1601,7 @@ export function ComprehensiveEthernetModal({
 
               {capabilities?.features.evpn?.uplink_tracking && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">EVPN</h3>
+                  <h3 className="text-sm">EVPN</h3>
                   <div className="flex items-center space-x-2">
                     <Checkbox
                       id="evpn-uplink"
@@ -1617,7 +1617,7 @@ export function ComprehensiveEthernetModal({
 
               {capabilities?.features.redirect && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("modal.trafficRedirect")}</h3>
+                  <h3 className="text-sm">{t("modal.trafficRedirect")}</h3>
                   <div className="space-y-2">
                     <Label htmlFor="redirect">{t("modal.redirectTo")}</Label>
                     <InterfaceSelect id="redirect" value={redirect} onValueChange={setRedirect} noneOption={{ label: tc("none"), value: "" }} />
@@ -1627,7 +1627,7 @@ export function ComprehensiveEthernetModal({
 
               {capabilities?.features.switchdev?.supported && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">Switchdev</h3>
+                  <h3 className="text-sm">Switchdev</h3>
                   <div className="flex items-center space-x-2">
                     <Checkbox
                       id="switchdev"
@@ -1643,7 +1643,7 @@ export function ComprehensiveEthernetModal({
 
               {capabilities?.features.interrupt_coalescing?.supported && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("modal.interruptCoalescing")}</h3>
+                  <h3 className="text-sm">{t("modal.interruptCoalescing")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="ic-rx-usecs">{t("modal.rxUsecs")}</Label>

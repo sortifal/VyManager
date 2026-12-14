@@ -329,7 +329,7 @@ export function Pim6Content() {
         <div className="p-6 pb-4 border-b border-border">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">{t("content.title")}</h1>
+              <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("content.title")}</h1>
               <p className="text-sm text-muted-foreground mt-1">
                 {t("content.subtitle")}
               </p>
@@ -467,7 +467,7 @@ export function Pim6Content() {
                 {/* Timers */}
                 <Card>
                   <CardContent className="p-5 space-y-4">
-                    <h3 className="text-sm font-semibold">{t("content.timers")}</h3>
+                    <h3 className="text-sm">{t("content.timers")}</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {numberField("pim6-join-prune", t("content.joinPruneInterval"), "join_prune_interval", "timer")}
                       {numberField("pim6-keepalive", t("content.keepAliveTimer"), "keep_alive_timer", "timer")}
@@ -666,7 +666,7 @@ export function Pim6Content() {
 
                 {/* RP Addresses Table */}
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-sm font-semibold">{t("content.rpAddresses")}</h3>
+                  <h3 className="text-sm">{t("content.rpAddresses")}</h3>
                   {hasWritePermission && (
                     <Button size="sm" onClick={() => openRp(null)} disabled={writeBusy}>
                       <Plus className="h-4 w-4 mr-2" />

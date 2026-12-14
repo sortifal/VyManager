@@ -196,7 +196,7 @@ export function DHCPv6RelayModal({ open, onOpenChange, config, capabilities, onS
           <Separator />
 
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold">{t("content.globalOptions")}</h3>
+            <h3 className="text-sm">{t("content.globalOptions")}</h3>
 
             <div className="space-y-2">
               <Label htmlFor="dhcpv6r-hop-count">{t("content.maxHopCount")}</Label>

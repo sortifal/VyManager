@@ -210,7 +210,7 @@ export function SSHContent() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold text-foreground">SSH</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em] text-foreground">SSH</h1>
                   {!hasWrite && <Badge variant="secondary">{tc("readOnly")}</Badge>}
                 </div>
                 <p className="text-sm text-muted-foreground mt-0.5">{t("content.subtitle")}</p>
@@ -552,7 +552,7 @@ function SectionCard({ icon, title, onEdit, disabled, children }: SectionCardPro
     <Card>
       <CardHeader className="pb-2 pt-4 px-4">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+          <CardTitle className="flex items-center gap-2 text-muted-foreground">
             {icon}
             {title}
           </CardTitle>

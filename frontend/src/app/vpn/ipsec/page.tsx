@@ -251,7 +251,7 @@ function IPSecPageInner() {
                 <Shield className="h-8 w-8 text-primary" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold">IPSec VPN</h1>
+                <h1 className="text-[24px] tracking-[-0.015em]">IPSec VPN</h1>
                 <p className="text-muted-foreground">
                   {t("page.subtitle")}
                 </p>
@@ -342,7 +342,7 @@ function IPSecPageInner() {
                 {/* Site-to-Site Tab */}
                 <TabsContent value="s2s" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.s2s.title")}</h3>
+                    <h3 className="">{t("page.s2s.title")}</h3>
                     <div className="flex items-center gap-2">
                       <Button variant="outline" size="sm" onClick={refreshStatus} disabled={statusLoading}>
                         <RefreshCw className={cn("h-4 w-4 mr-1", statusLoading && "animate-spin")} /> {t("page.s2s.refreshStatus")}
@@ -481,7 +481,7 @@ function IPSecPageInner() {
                 {/* Remote Access Tab */}
                 <TabsContent value="ra" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.ra.title")}</h3>
+                    <h3 className="">{t("page.ra.title")}</h3>
                     <div className="flex items-center gap-2">
                       {hasWrite && (config?.remote_access.connections.length ?? 0) > 0 && (
                         <Button
@@ -566,7 +566,7 @@ function IPSecPageInner() {
                 {/* IKE Groups Tab */}
                 <TabsContent value="ike" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.ikeGroups")}</h3>
+                    <h3 className="">{t("page.ikeGroups")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingIKE(null); setShowIKEModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("page.ike.add")}
@@ -621,7 +621,7 @@ function IPSecPageInner() {
                 {/* ESP Groups Tab */}
                 <TabsContent value="esp" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.espGroups")}</h3>
+                    <h3 className="">{t("page.espGroups")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingESP(null); setShowESPModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("page.esp.add")}
@@ -676,7 +676,7 @@ function IPSecPageInner() {
                 {/* Authentication Tab */}
                 <TabsContent value="auth" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.psk.title")}</h3>
+                    <h3 className="">{t("page.psk.title")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingPSK(null); setShowPSKModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("page.psk.add")}
@@ -735,7 +735,7 @@ function IPSecPageInner() {
                   {capabilities?.features.ipsec.ppk && (
                     <div className="mt-8">
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-semibold">{t("page.ppk.title")}</h3>
+                        <h3 className="">{t("page.ppk.title")}</h3>
                         {hasWrite && (
                           <Button size="sm" onClick={() => { setEditingPPK(null); setShowPPKModal(true); }}>
                             <Plus className="h-4 w-4 mr-1" /> {t("page.ppk.add")}
@@ -795,7 +795,7 @@ function IPSecPageInner() {
                 {/* Pools Tab */}
                 <TabsContent value="pools" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.pool.title")}</h3>
+                    <h3 className="">{t("page.pool.title")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingPool(null); setShowPoolModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("page.pool.add")}
@@ -856,7 +856,7 @@ function IPSecPageInner() {
                 {/* Settings Tab */}
                 <TabsContent value="settings" className="mt-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("page.settings.title")}</h3>
+                    <h3 className="">{t("page.settings.title")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => setShowSettingsModal(true)}>
                         <Pencil className="h-4 w-4 mr-1" /> {t("page.settings.edit")}
@@ -965,7 +965,7 @@ function IPSecPageInner() {
                   </div>
 
                   <div className="flex items-center justify-between mt-8 mb-4">
-                    <h3 className="font-semibold">{t("page.radius.title")}</h3>
+                    <h3 className="">{t("page.radius.title")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingRadius(null); setShowRadiusModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("page.radius.add")}
@@ -1017,7 +1017,7 @@ function IPSecPageInner() {
                   )}
 
                   <div className="flex items-center justify-between mt-8 mb-4">
-                    <h3 className="font-semibold">{t("page.profiles")}</h3>
+                    <h3 className="">{t("page.profiles")}</h3>
                     {hasWrite && (
                       <Button size="sm" onClick={() => { setEditingProfile(null); setShowProfileModal(true); }}>
                         <Plus className="h-4 w-4 mr-1" /> {t("page.profile.add")}

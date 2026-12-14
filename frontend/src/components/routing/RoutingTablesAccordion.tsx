@@ -55,7 +55,7 @@ export function RoutingTablesAccordion({ tables, features, onRefresh }: RoutingT
       <Card>
         <CardContent className="flex flex-col items-center justify-center py-12">
           <TableProperties className="h-12 w-12 text-muted-foreground mb-4" />
-          <h3 className="text-lg font-semibold text-foreground mb-2">
+          <h3 className="text-lg text-foreground mb-2">
             {t("accordion.emptyTitle")}
           </h3>
           <p className="text-sm text-muted-foreground mb-4 text-center max-w-sm">

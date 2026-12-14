@@ -37,7 +37,7 @@ export function NoInstanceAlert({
           </div>
 
           {/* Title */}
-          <h2 className="text-xl font-semibold text-center text-foreground mb-2">
+          <h2 className="text-xl text-center text-foreground mb-2">
             {title ?? t("noInstance.title")}
           </h2>
 

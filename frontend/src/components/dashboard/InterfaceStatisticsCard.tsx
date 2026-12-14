@@ -6,17 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import {
-  X,
-  Network,
-  RefreshCw,
-  ChevronLeft,
-  ChevronRight,
-  ChevronDown,
-  AlertTriangle,
-  ArrowDown,
-  ArrowUp,
-} from "lucide-react";
+import { X, RefreshCw, ChevronLeft, ChevronRight, ChevronDown, AlertTriangle, ArrowDown, ArrowUp } from "lucide-react";
 import { InterfaceCounter } from "@/lib/api/show";
 import { getInterfaceType, formatBytes } from "@/lib/utils";
 import { useDashboardData } from "@/contexts/DashboardDataContext";
@@ -81,7 +71,7 @@ function TypePill({ type }: { type: string }) {
   const meta = TYPE_META[type] ?? { abbr: "?", color: "bg-slate-400", key: "other" };
   return (
     <span
-      className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold text-white shrink-0 ${meta.color}`}
+      className="inline-flex items-center border border-line-2 px-[5px] py-[3px] font-mono text-[10px] leading-[10px] uppercase tracking-[0.1em] text-fg-2 shrink-0"
       title={t(`interfaceStatistics.types.${meta.key}`)}
     >
       {meta.abbr}
@@ -119,10 +109,10 @@ function TrafficBars({
       })}
     >
       <div className="flex items-center gap-1.5">
-        <ArrowDown className="h-3 w-3 text-blue-500 shrink-0" />
-        <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
+        <ArrowDown className="h-3 w-3 text-fg-3 shrink-0" />
+        <div className="flex-1 h-0.5 bg-line-2 overflow-hidden">
           <div
-            className="h-full bg-blue-500 rounded-full transition-all duration-300"
+            className="h-full bg-foreground transition-all duration-300"
             style={{ width: `${rxPct}%` }}
           />
         </div>
@@ -131,10 +121,10 @@ function TrafficBars({
         </span>
       </div>
       <div className="flex items-center gap-1.5">
-        <ArrowUp className="h-3 w-3 text-orange-500 shrink-0" />
-        <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
+        <ArrowUp className="h-3 w-3 text-fg-3 shrink-0" />
+        <div className="flex-1 h-0.5 bg-line-2 overflow-hidden">
           <div
-            className="h-full bg-orange-500 rounded-full transition-all duration-300"
+            className="h-full bg-fg-3 transition-all duration-300"
             style={{ width: `${txPct}%` }}
           />
         </div>
@@ -419,8 +409,7 @@ export function InterfaceStatisticsCard({
     <Card className="flex flex-col h-full">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 shrink-0">
         <div className="flex items-center gap-2">
-          <Network className="h-5 w-5 text-primary" />
-          <CardTitle className="text-lg font-medium">{t("interfaceStatistics.title")}</CardTitle>
+          <CardTitle>{t("interfaceStatistics.title")}</CardTitle>
         </div>
         <div className="flex items-center gap-1.5">
           <Input
@@ -430,7 +419,7 @@ export function InterfaceStatisticsCard({
             className="h-7 w-28 text-xs"
           />
           <Button
-            variant={autoRefresh ? "default" : "outline"}
+            variant="outline"
             size="sm"
             onClick={() => setAutoRefresh((v) => !v)}
             title={autoRefresh ? t("stream.streaming", { status: sseStatus }) : t("stream.paused")}
@@ -475,18 +464,18 @@ export function InterfaceStatisticsCard({
                 const active = sortKey === key;
                 const activeColor =
                   key === "rx_bytes"
-                    ? "bg-blue-500 text-white"
+                    ? "border-foreground text-foreground"
                     : key === "tx_bytes"
-                    ? "bg-orange-500 text-white"
-                    : "bg-primary text-primary-foreground";
+                    ? "border-foreground text-foreground"
+                    : "border-foreground text-foreground";
                 return (
                   <button
                     key={key}
                     onClick={() => handleSort(key)}
-                    className={`px-2 py-0.5 rounded font-medium transition-colors ${
+                    className={`border px-2 py-0.5 font-mono transition-colors ${
                       active
                         ? activeColor
-                        : "bg-muted hover:bg-muted/80 text-muted-foreground hover:text-foreground"
+                        : "border-line-2 text-fg-2 hover:text-foreground"
                     }`}
                   >
                     {labels[key]} {active && (sortDir === "asc" ? "↑" : "↓")}

@@ -123,11 +123,11 @@ export function TransceiverHealthCard({
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4 shrink-0">
         <div className="flex min-w-0 items-center gap-2">
           <Gauge className="h-5 w-5 shrink-0 text-primary" />
-          <CardTitle className="text-lg font-medium">{t("transceiver.title")}</CardTitle>
+          <CardTitle>{t("transceiver.title")}</CardTitle>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <Button
-            variant={autoRefresh ? "default" : "outline"}
+            variant="outline"
             size="sm"
             onClick={() => setAutoRefresh((v) => !v)}
             title={autoRefresh ? t("stream.liveVia", { status: sseStatus }) : t("stream.paused")}

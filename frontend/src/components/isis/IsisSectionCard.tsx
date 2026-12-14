@@ -37,7 +37,7 @@ export function IsisSectionCard({
     <Card className={className}>
       <CardContent className="p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="font-semibold">{title}</h3>
+          <h3 className="">{title}</h3>
           {canEdit && (
             !editing ? (
               <Button size="sm" variant="ghost" className="h-7 px-2" onClick={onEdit} aria-label={tc("edit")}>

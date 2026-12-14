@@ -196,7 +196,7 @@ export function HAProxyBackendDetail({ backendName }: Props) {
               <Database className="h-5 w-5 text-blue-500" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold">{backend.name}</h1>
+              <h1 className="text-[24px] tracking-[-0.015em]">{backend.name}</h1>
               <div className="flex items-center gap-2 mt-0.5">
                 {backend.mode && <Badge variant="outline" className="text-xs uppercase">{backend.mode}</Badge>}
                 {backend.balance && <span className="text-sm text-muted-foreground">{backend.balance}</span>}

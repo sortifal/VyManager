@@ -143,7 +143,7 @@ export function AppsTab({ config, capabilities, hasWritePermission, refreshing, 
                             <div className="flex items-center gap-3">
                               <AppIcon app={app} />
                               <div className="min-w-0">
-                                <h3 className="font-semibold text-base leading-tight">{catalogText.appName(app)}</h3>
+                                <h3 className="text-base leading-tight">{catalogText.appName(app)}</h3>
                                 <Badge variant="outline" className="text-xs mt-1">{catalogText.category(app.category)}</Badge>
                               </div>
                             </div>

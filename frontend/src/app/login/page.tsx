@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import localFont from "next/font/local";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { LanguageSelector } from "@/components/ui/language-selector";
@@ -20,16 +19,8 @@ import { OAuthProviderConfig } from "@/lib/api/oauth";
 import { ProviderIcon } from "@/components/authentication/ProviderIcon";
 import { WELL_KNOWN_PROVIDERS } from "@/lib/api/oauth";
 import { interpretSignInResult, leftoverPasswordSessions, mustEnrollTwoFactor, parseTwoFactorQuery } from "@/lib/two-factor";
-import { VortexCanvas, type VortexHandle } from "@/components/login/VortexCanvas";
+import { AsciiField, type AsciiHandle } from "@/components/login/AsciiField";
 import styles from "@/components/login/login.module.css";
-
-// Served from the repo, so the page has no call out to a font CDN. Routers are
-// often managed from networks that cannot reach one.
-const manrope = localFont({
-  src: "./manrope-latin-wght-normal.woff2",
-  weight: "200 800",
-  display: "swap",
-});
 
 const SHAKE: Keyframe[] = [
   { transform: "translateX(0)" },
@@ -49,7 +40,7 @@ export default function LoginPage() {
   const [forceEnroll, setForceEnroll] = useState(false);
   const [host, setHost] = useState("");
   const [leaving, setLeaving] = useState(false);
-  const vortex = useRef<VortexHandle>(null);
+  const vortex = useRef<AsciiHandle>(null);
 
   useEffect(() => {
     setHost(window.location.host);
@@ -296,7 +287,7 @@ export default function LoginPage() {
 
   return (
     <div className={`${styles.page} ${leaving ? styles.leaving : ""}`}>
-      <VortexCanvas ref={vortex} alt={t("logoAlt")} />
+      <AsciiField ref={vortex} mode="orbit" className={styles.field_bg} />
 
       {/* inert while leaving: the faded form must not be focused or submitted again. */}
       <div className={styles.language} inert={leaving}>
@@ -304,16 +295,15 @@ export default function LoginPage() {
       </div>
 
       <main className={styles.layout} inert={leaving}>
-        <div className={styles.brand}>
-          <p className={`${styles.wordmark} ${manrope.className}`}>VyManager</p>
-          <p className={styles.tagline}>{t("subtitle")}</p>
-        </div>
-
         <div className={styles.column}>
           {showForm && (
             <>
               <div className={styles.panel}>
-                <h1 className={`${styles.heading} ${manrope.className}`}>{t("signIn")}</h1>
+                <div className={styles.brand}>
+                  <p className={styles.wordmark}>VyManager</p>
+                  <p className={styles.tagline}>{t("subtitle")}</p>
+                </div>
+                <h1 className={styles.heading}>{t("signIn")}</h1>
                 <p className={styles.host}>
                   {host && t.rich("connectingTo", { host, strong: (chunks) => <strong>{chunks}</strong> })}
                 </p>
@@ -386,7 +376,7 @@ export default function LoginPage() {
                     <Button type="submit" className={styles.submit} disabled={isLoading}>
                       {isLoading ? (
                         <>
-                          <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                          <Loader2 className="h-4 w-4 animate-spin" />
                           {t("signingIn")}
                         </>
                       ) : (

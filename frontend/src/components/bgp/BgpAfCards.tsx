@@ -109,7 +109,7 @@ function SectionHeader({
   return (
     <div className="flex items-start justify-between gap-4 mb-4">
       <div>
-        <h3 className="text-sm font-medium">{title}</h3>
+        <h3 className="text-sm">{title}</h3>
         <p className="text-xs text-muted-foreground mt-1">{help}</p>
       </div>
       {canEdit && (

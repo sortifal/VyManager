@@ -154,7 +154,7 @@ export function TwoFactorChallenge({
 
       <Button
         type="submit"
-        className="w-full h-11 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-primary-foreground shadow-lg shadow-primary/20 transition-all"
+        className="w-full h-11 bg-primary hover:bg-foreground text-primary-foreground transition-all"
         disabled={isLoading || !code.trim()}
       >
         {isLoading ? (

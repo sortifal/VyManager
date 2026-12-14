@@ -74,7 +74,7 @@ function SystemSettingsPageInner() {
       <div className="p-8 space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
+          <h1 className="text-[30px] leading-[1.15] tracking-[-0.015em] flex items-center gap-2">
             <Server className="h-8 w-8" />
             {t("page.title")}
           </h1>

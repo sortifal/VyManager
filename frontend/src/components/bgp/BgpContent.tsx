@@ -763,7 +763,7 @@ export function BgpContent({ scope }: { scope?: BgpScope }) {
             {/* A host has its own title and refresh. */}
             {!scoped && (
               <div>
-                <h1 className="text-2xl font-bold text-foreground">BGP</h1>
+                <h1 className="text-[24px] tracking-[-0.015em] text-foreground">BGP</h1>
                 <p className="text-sm text-muted-foreground mt-1">
                   {t("content.subtitle")}
                   {config?.system_as && (
@@ -1032,7 +1032,7 @@ export function BgpContent({ scope }: { scope?: BgpScope }) {
                 {config?.listen && (config.listen.limit || config.listen.ranges.length > 0) && (
                   <Card>
                     <CardContent className="p-6">
-                      <h3 className="text-sm font-medium mb-4">{t("content.overview.listenTitle")}</h3>
+                      <h3 className="text-sm mb-4">{t("content.overview.listenTitle")}</h3>
                       {config.listen.limit && (
                         <p className="text-sm text-muted-foreground mb-3">
                           {t("content.overview.connectionLimit")} <span className="font-mono">{config.listen.limit}</span>
@@ -1407,7 +1407,7 @@ export function BgpContent({ scope }: { scope?: BgpScope }) {
                     {isL2vpnEvpn && evpnFlagsSupported && (
                       <Card>
                         <CardContent className="p-6">
-                          <h3 className="text-sm font-medium mb-4">{t("content.af.evpnTitle")}</h3>
+                          <h3 className="text-sm mb-4">{t("content.af.evpnTitle")}</h3>
                           <p className="text-xs text-muted-foreground mb-4">
                             {t("content.af.evpnDescription")}
                           </p>
@@ -1446,7 +1446,7 @@ export function BgpContent({ scope }: { scope?: BgpScope }) {
                     {afLeaves.includes("network") && (
                     <Card>
                       <CardContent className="p-6">
-                        <h3 className="text-sm font-medium mb-4">{t("content.af.networks")}</h3>
+                        <h3 className="text-sm mb-4">{t("content.af.networks")}</h3>
                         <p className="text-xs text-muted-foreground mb-4">
                           {t("content.af.networksHelp")}
                         </p>
@@ -1557,7 +1557,7 @@ export function BgpContent({ scope }: { scope?: BgpScope }) {
                     {afRedistributeAll.length > 0 && (
                     <Card>
                       <CardContent className="p-6">
-                        <h3 className="text-sm font-medium mb-4">{t("content.af.redistribute")}</h3>
+                        <h3 className="text-sm mb-4">{t("content.af.redistribute")}</h3>
                         <p className="text-xs text-muted-foreground mb-4">
                           {t("content.af.redistributeHelp")}
                         </p>
@@ -1703,7 +1703,7 @@ export function BgpContent({ scope }: { scope?: BgpScope }) {
                     {afLeaves.includes("aggregate-address") && (
                     <Card>
                       <CardContent className="p-6">
-                        <h3 className="text-sm font-medium mb-4">{t("content.af.aggregate")}</h3>
+                        <h3 className="text-sm mb-4">{t("content.af.aggregate")}</h3>
                         <p className="text-xs text-muted-foreground mb-4">
                           {t("content.af.aggregateHelp")}
                         </p>
@@ -1828,7 +1828,7 @@ export function BgpContent({ scope }: { scope?: BgpScope }) {
                     {(capabilities?.maximum_paths_afis ?? []).includes(selectedAfi) && (
                       <Card>
                         <CardContent className="p-6">
-                          <h3 className="text-sm font-medium mb-4">{t("content.af.maximumPaths")}</h3>
+                          <h3 className="text-sm mb-4">{t("content.af.maximumPaths")}</h3>
                           <div className="flex items-end gap-3">
                             <div className="w-[160px] space-y-1">
                               <Label className="text-xs">{t("content.af.ebgp")}</Label>
@@ -1915,7 +1915,7 @@ export function BgpContent({ scope }: { scope?: BgpScope }) {
                 {/* General Settings */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="text-sm font-medium mb-4">{t("content.params.general")}</h3>
+                    <h3 className="text-sm mb-4">{t("content.params.general")}</h3>
                     <div className="grid grid-cols-2 gap-4 mb-6">
                       <div className="space-y-2">
                         <Label className="text-xs">{t("content.params.clusterId")}</Label>
@@ -2010,7 +2010,7 @@ export function BgpContent({ scope }: { scope?: BgpScope }) {
                 {/* Bestpath Selection */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="text-sm font-medium mb-4">{t("content.params.bestpathTitle")}</h3>
+                    <h3 className="text-sm mb-4">{t("content.params.bestpathTitle")}</h3>
                     <div className="space-y-3 rounded-lg border p-4">
                       {([
                         { key: "as_path_confed" as const },
@@ -2115,7 +2115,7 @@ export function BgpContent({ scope }: { scope?: BgpScope }) {
                   || capabilities?.features.update_delay?.supported) && (
                   <Card>
                     <CardContent className="p-6">
-                      <h3 className="text-sm font-medium mb-4">{t("content.params.sessionTitle")}</h3>
+                      <h3 className="text-sm mb-4">{t("content.params.sessionTitle")}</h3>
                       <div className="grid grid-cols-2 gap-4">
                         {capabilities?.features.as_notation?.supported && (
                           <div className="space-y-2">
@@ -2179,7 +2179,7 @@ export function BgpContent({ scope }: { scope?: BgpScope }) {
                 {/* Administrative Distance */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="text-sm font-medium mb-4">{t("content.params.distanceTitle")}</h3>
+                    <h3 className="text-sm mb-4">{t("content.params.distanceTitle")}</h3>
                     <div className="grid grid-cols-3 gap-4">
                       {([
                         { key: "external" as const, placeholder: "20" },

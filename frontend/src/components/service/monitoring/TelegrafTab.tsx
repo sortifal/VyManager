@@ -101,7 +101,7 @@ export function TelegrafTab({ config, frrExporter, caps, hasWrite, onSuccess }: 
       <Card>
         <CardHeader className="pb-2 pt-4 px-4">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+            <CardTitle className="flex items-center gap-2 text-muted-foreground">
               <Settings className="h-4 w-4" />
               {t("telegraf.generalSettings")}
             </CardTitle>

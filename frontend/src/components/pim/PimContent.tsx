@@ -344,7 +344,7 @@ export function PimContent() {
         <div className="p-6 pb-4 border-b border-border">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">{t("content.title")}</h1>
+              <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("content.title")}</h1>
               <p className="text-sm text-muted-foreground mt-1">
                 {t("content.subtitle")}
               </p>
@@ -486,7 +486,7 @@ export function PimContent() {
                 {/* Multicast Settings */}
                 <Card>
                   <CardContent className="p-5 space-y-4">
-                    <h3 className="text-sm font-semibold">{t("content.multicastSettings")}</h3>
+                    <h3 className="text-sm">{t("content.multicastSettings")}</h3>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div className="flex items-center space-x-2">
                         <Checkbox
@@ -524,7 +524,7 @@ export function PimContent() {
                 {/* Timers */}
                 <Card>
                   <CardContent className="p-5 space-y-4">
-                    <h3 className="text-sm font-semibold">{t("content.timers")}</h3>
+                    <h3 className="text-sm">{t("content.timers")}</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {numberField("pim-join-prune", t("content.joinPruneInterval"), "join_prune_interval", "timer")}
                       {numberField("pim-keepalive", t("content.keepAliveTimer"), "keep_alive_timer", "timer")}
@@ -537,7 +537,7 @@ export function PimContent() {
                 {/* IGMP */}
                 <Card>
                   <CardContent className="p-5 space-y-4">
-                    <h3 className="text-sm font-semibold">IGMP</h3>
+                    <h3 className="text-sm">IGMP</h3>
                     {numberField("pim-igmp-watermark", t("content.watermarkWarning"), "igmp_watermark_warning",
                       "watermark_warning", "max-w-xs")}
                   </CardContent>
@@ -546,7 +546,7 @@ export function PimContent() {
                 {/* Prefix Lists */}
                 <Card>
                   <CardContent className="p-5 space-y-4">
-                    <h3 className="text-sm font-semibold">{t("content.prefixLists")}</h3>
+                    <h3 className="text-sm">{t("content.prefixLists")}</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="pim-reg-accept">{t("content.registerAcceptList")}</Label>
@@ -575,7 +575,7 @@ export function PimContent() {
                 {/* SPT Switchover */}
                 <Card>
                   <CardContent className="p-5 space-y-4">
-                    <h3 className="text-sm font-semibold">{t("content.sptSwitchover")}</h3>
+                    <h3 className="text-sm">{t("content.sptSwitchover")}</h3>
                     <div className="space-y-3">
                       <div className="flex items-center space-x-2">
                         <Checkbox
@@ -801,7 +801,7 @@ export function PimContent() {
 
                 {/* RP Addresses Table */}
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-sm font-semibold">{t("content.rpAddresses")}</h3>
+                  <h3 className="text-sm">{t("content.rpAddresses")}</h3>
                   {hasWritePermission && (
                     <Button size="sm" onClick={() => openRp(null)} disabled={writeBusy}>
                       <Plus className="h-4 w-4 mr-2" />

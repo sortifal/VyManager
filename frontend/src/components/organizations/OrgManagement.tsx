@@ -167,7 +167,7 @@ export function OrgManagement() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">{t("orgs.title")}</h2>
+          <h2 className="text-[24px] tracking-[-0.015em] text-foreground">{t("orgs.title")}</h2>
           <p className="text-sm text-muted-foreground">
             {t("orgs.subtitle")}
           </p>

@@ -325,7 +325,7 @@ export function DNSForwardingContent() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold text-foreground">{t("content.title")}</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("content.title")}</h1>
                   {!hasWrite && <Badge variant="secondary">{tc("readOnly")}</Badge>}
                   <Badge
                     variant={config.configured ? "default" : "secondary"}
@@ -406,7 +406,7 @@ export function DNSForwardingContent() {
             <TabsContent value="forwarding" className="space-y-4 mt-4">
               <Card>
                 <div className="flex items-center justify-between p-4 border-b">
-                  <h3 className="font-semibold">{t("labels.nameServers")}</h3>
+                  <h3 className="">{t("labels.nameServers")}</h3>
                   {addButton(t("content.addNameServer"), () => openNameServer(null))}
                 </div>
                 {config.name_servers.length === 0 ? (
@@ -438,7 +438,7 @@ export function DNSForwardingContent() {
 
               <Card>
                 <div className="flex items-center justify-between p-4 border-b">
-                  <h3 className="font-semibold">{t("content.domainForwarders")}</h3>
+                  <h3 className="">{t("content.domainForwarders")}</h3>
                   {addButton(t("content.addDomain"), () => openDomain(null))}
                 </div>
                 {config.domain_forwarders.length === 0 ? (
@@ -495,7 +495,7 @@ export function DNSForwardingContent() {
 
               <Card>
                 <div className="p-4 border-b">
-                  <h3 className="font-semibold">{t("content.resolverSettings")}</h3>
+                  <h3 className="">{t("content.resolverSettings")}</h3>
                 </div>
                 <CardContent className="pt-4 space-y-4 text-sm">
                   <div className="grid grid-cols-2 gap-x-8 gap-y-2">
@@ -516,7 +516,7 @@ export function DNSForwardingContent() {
             <TabsContent value="local-dns" className="mt-4">
               <Card>
                 <div className="flex items-center justify-between p-4 border-b">
-                  <h3 className="font-semibold">{t("content.authoritativeZones")}</h3>
+                  <h3 className="">{t("content.authoritativeZones")}</h3>
                   {addButton(t("content.addZone"), () => openAuth(null))}
                 </div>
                 {config.authoritative_domains.length === 0 ? (
@@ -562,7 +562,7 @@ export function DNSForwardingContent() {
               <TabsContent value="zone-cache" className="mt-4">
                 <Card>
                   <div className="flex items-center justify-between p-4 border-b">
-                    <h3 className="font-semibold">{t("content.tabZoneCache")}</h3>
+                    <h3 className="">{t("content.tabZoneCache")}</h3>
                     {addButton(t("content.addZoneCache"), () => openZoneCache(null))}
                   </div>
                   {config.zone_caches.length === 0 ? (
@@ -606,7 +606,7 @@ export function DNSForwardingContent() {
             <TabsContent value="advanced" className="mt-4">
               <div className="grid grid-cols-2 gap-4">
                 <Card>
-                  <div className="p-4 border-b"><h3 className="font-semibold text-sm">{t("content.timeouts")}</h3></div>
+                  <div className="p-4 border-b"><h3 className="text-sm">{t("content.timeouts")}</h3></div>
                   <CardContent className="pt-4 space-y-2 text-sm">
                     <ValueRow label={t("labels.timeout")} value={shown(config.timeout)} />
                     <ValueRow label={t("labels.negativeTtl")} value={shown(config.negative_ttl)} />
@@ -626,7 +626,7 @@ export function DNSForwardingContent() {
                   </CardContent>
                 </Card>
                 <Card>
-                  <div className="p-4 border-b"><h3 className="font-semibold text-sm">{t("content.routing")}</h3></div>
+                  <div className="p-4 border-b"><h3 className="text-sm">{t("content.routing")}</h3></div>
                   <CardContent className="pt-4 space-y-2 text-sm">
                     <ValueRow label={t("labels.dns64Prefix")} value={shown(config.dns64_prefix)} />
                     <ChipList label={t("labels.sourceAddresses")} values={config.source_addresses} />
@@ -641,7 +641,7 @@ export function DNSForwardingContent() {
                   </CardContent>
                 </Card>
                 <Card>
-                  <div className="p-4 border-b"><h3 className="font-semibold text-sm">{t("content.ecsOptions")}</h3></div>
+                  <div className="p-4 border-b"><h3 className="text-sm">{t("content.ecsOptions")}</h3></div>
                   <CardContent className="pt-4 space-y-2 text-sm">
                     <ValueRow label={t("labels.ecsIpv4Bits")} value={shown(ecs.ecs_ipv4_bits)} />
                     <ChipList label={t("labels.ecsAddFor")} values={ecs.ecs_add_for} />

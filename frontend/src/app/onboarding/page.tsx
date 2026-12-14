@@ -265,7 +265,7 @@ export default function OnboardingPage() {
   // Show loading state while checking if onboarding is allowed
   if (isCheckingAccess) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
           <p className="text-sm text-muted-foreground">{t("verifyingAccess")}</p>
@@ -275,7 +275,7 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-background via-background to-muted/20 flex items-center justify-center p-4">
+    <div className="relative min-h-screen bg-background flex items-center justify-center p-4">
       <div className="absolute top-4 right-4">
         <LanguageSelector compact />
       </div>
@@ -332,7 +332,7 @@ export default function OnboardingPage() {
           {step === 1 && (
             <form onSubmit={handleStep1} className="space-y-4">
               <div className="text-center mb-6">
-                <h3 className="text-xl font-semibold mb-2">{t("admin.title")}</h3>
+                <h3 className="text-xl mb-2">{t("admin.title")}</h3>
                 <p className="text-sm text-muted-foreground">
                   {t("admin.subtitle")}
                 </p>
@@ -420,7 +420,7 @@ export default function OnboardingPage() {
           {step === 2 && (
             <form onSubmit={handleStep2} className="space-y-4">
               <div className="text-center mb-6">
-                <h3 className="text-xl font-semibold mb-2">{t("site.title")}</h3>
+                <h3 className="text-xl mb-2">{t("site.title")}</h3>
                 <p className="text-sm text-muted-foreground">
                   {t("site.subtitle")}
                 </p>
@@ -476,7 +476,7 @@ export default function OnboardingPage() {
           {step === 3 && (
             <form onSubmit={handleStep3} className="space-y-4">
               <div className="text-center mb-6">
-                <h3 className="text-xl font-semibold mb-2">{t("instance.title")}</h3>
+                <h3 className="text-xl mb-2">{t("instance.title")}</h3>
                 <p className="text-sm text-muted-foreground">
                   {t("instance.subtitle")}
                 </p>

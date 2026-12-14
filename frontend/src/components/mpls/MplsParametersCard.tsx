@@ -66,7 +66,7 @@ export function MplsParametersCard({ parameters, ranges, hasWrite, busy, onSavin
     <Card>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-base">{t("overview.parameters")}</CardTitle>
+          <CardTitle>{t("overview.parameters")}</CardTitle>
           {hasWrite && draft === null && (
             <Button
               variant="ghost"

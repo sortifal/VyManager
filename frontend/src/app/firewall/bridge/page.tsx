@@ -475,7 +475,7 @@ export default function BridgeFirewallPage() {
                 <Network className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <h1 className="text-lg font-semibold text-foreground">{t("page.title")}</h1>
+                <h1 className="text-lg text-foreground">{t("page.title")}</h1>
                 <p className="text-xs text-muted-foreground">{t("page.totalRules", { count: totalRules })}</p>
               </div>
             </div>
@@ -601,7 +601,7 @@ export default function BridgeFirewallPage() {
                     </Badge>
                   )}
                 </div>
-                <h2 className="text-2xl font-bold text-foreground">
+                <h2 className="text-[24px] tracking-[-0.015em] text-foreground">
                   {t("page.chainTitle", { chain: chainLabel(selectedChain) })}
                 </h2>
               </div>

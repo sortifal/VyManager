@@ -29,7 +29,7 @@ export default function SettingsPage() {
       <div className="p-8 space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
+          <h1 className="text-[30px] leading-[1.15] tracking-[-0.015em] flex items-center gap-2">
             <SettingsIcon className="h-8 w-8" />
             {t("title")}
           </h1>
@@ -40,7 +40,7 @@ export default function SettingsPage() {
 
         {/* Power Management Section */}
         <div>
-          <h2 className="text-xl font-semibold mb-4">{t("powerManagement")}</h2>
+          <h2 className="text-xl mb-4">{t("powerManagement")}</h2>
           <div className="grid gap-4 md:grid-cols-2">
             {/* Reboot Card */}
             <Card>

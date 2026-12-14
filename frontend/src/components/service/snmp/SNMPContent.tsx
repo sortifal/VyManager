@@ -298,7 +298,7 @@ export function SNMPContent() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold text-foreground">SNMP</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em] text-foreground">SNMP</h1>
                   {!hasWrite && <Badge variant="secondary">{tc("readOnly")}</Badge>}
                   <Badge
                     variant={config.configured ? "default" : "secondary"}
@@ -378,7 +378,7 @@ export function SNMPContent() {
             <TabsContent value="general" className="space-y-6 mt-4">
               <Card>
                 <CardHeader className="pb-2 pt-4 px-4">
-                  <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+                  <CardTitle className="flex items-center gap-2 text-muted-foreground">
                     <Globe className="h-4 w-4" />
                     {t("content.systemInformation")}
                   </CardTitle>
@@ -948,7 +948,7 @@ function SectionCard({ icon, title, count, hasWrite, busy, onAdd, emptyText, chi
     <Card>
       <CardHeader className="pb-2 pt-4 px-4">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+          <CardTitle className="flex items-center gap-2 text-muted-foreground">
             {icon}
             {title}
             {count > 0 && <Badge variant="secondary">{count}</Badge>}

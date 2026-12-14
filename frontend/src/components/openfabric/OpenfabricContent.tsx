@@ -326,7 +326,7 @@ export function OpenfabricContent() {
         <div className="p-6 pb-4 border-b border-border">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">{t("content.title")}</h1>
+              <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("content.title")}</h1>
               <p className="text-sm text-muted-foreground mt-1">{t("content.subtitle")}</p>
             </div>
             <div className="flex items-center gap-2">
@@ -422,7 +422,7 @@ export function OpenfabricContent() {
               <Card className="mb-6">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold">{t("shared.netAddress")}</h3>
+                    <h3 className="">{t("shared.netAddress")}</h3>
                     {hasWritePermission && config.enabled && !netEditing && (
                       <Button size="sm" variant="outline" onClick={startEditNet} disabled={writeBusy}>
                         <Pencil className="h-4 w-4 mr-2" />
@@ -474,7 +474,7 @@ export function OpenfabricContent() {
               </Card>
 
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold">{t("shared.domains")}</h3>
+                <h3 className="">{t("shared.domains")}</h3>
                 {hasWritePermission && addDomainButton}
               </div>
 

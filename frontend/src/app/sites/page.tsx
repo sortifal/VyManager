@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/toaster";
@@ -18,7 +17,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import {
   Building2,
-  Users,
   Loader2,
   AlertCircle,
   RefreshCw,
@@ -30,12 +28,9 @@ import {
   Pencil,
   Trash2,
   LogOut,
-  User,
   Download,
   LayoutGrid,
   Table,
-  KeyRound,
-  Key,
 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { signOutFully } from "@/lib/logout";
@@ -284,220 +279,86 @@ export default function SitesPage() {
   return (
     <div className="flex h-screen overflow-hidden bg-background">
       {/* Left Navigation */}
-      <div className="w-64 border-r border-border bg-card flex flex-col h-full">
-          <div className="p-6 pb-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center">
-                <Image
-                  src="/vy-icon.png"
-                  alt={t("page.logoAlt")}
-                  width={40}
-                  height={40}
-                  className="object-contain"
-                  loader={({ src }) => src}
-                />
-              </div>
-              <div>
-                <h2 className="text-lg font-semibold text-foreground">{t("page.title")}</h2>
-                <p className="text-xs text-muted-foreground">{t("page.subtitle")}</p>
-              </div>
-            </div>
+      <div className="w-[232px] shrink-0 border-r border-line bg-background flex flex-col h-full">
+          {/* Brand: wordmark + kicker */}
+          <div className="border-b border-line px-[22px] py-[22px]">
+            <div className="ds-wordmark text-foreground">{t("page.title")}</div>
+            <div className="ds-kicker mt-2">{t("page.subtitle")}</div>
           </div>
 
-          <Separator />
-
-          {/* Navigation Items */}
-          <ScrollArea className="flex-1 px-3">
-            <div className="space-y-1 py-3">
-              {/* Organization switcher (multi-org users only) */}
+          {/* Navigation: numbered, square, hairline-bordered active item */}
+          <ScrollArea className="flex-1 px-2.5">
+            <nav className="flex flex-col gap-0.5 py-[14px]">
               {orgUiVisible && (
                 <div className="pb-2">
                   <OrgSwitcher />
                 </div>
               )}
-              {/* Sites */}
-              <button
-                onClick={() => setSelectedSection("sites")}
-                className={cn(
-                  "w-full text-left rounded-lg px-3 py-3 transition-all",
-                  selectedSection === "sites"
-                    ? "bg-accent text-accent-foreground shadow-sm"
-                    : "hover:bg-accent/50"
-                )}
-              >
-                <div className="flex items-center gap-3">
-                  <div className={cn(
-                    "rounded-md p-1.5",
-                    selectedSection === "sites" ? "bg-primary/10" : "bg-muted"
-                  )}>
-                    <Building2 className={cn(
-                      "h-4 w-4",
-                      selectedSection === "sites" ? "text-primary" : "text-muted-foreground"
-                    )} />
-                  </div>
-                  <span className="font-medium text-sm">{t("page.navSites")}</span>
-                  {selectedSection === "sites" && (
-                    <ChevronRight className="h-4 w-4 text-primary ml-auto" />
-                  )}
-                </div>
-              </button>
-
-              {/* User Management */}
-              <button
-                onClick={() => setSelectedSection("user-management")}
-                className={cn(
-                  "w-full text-left rounded-lg px-3 py-3 transition-all",
-                  selectedSection === "user-management"
-                    ? "bg-accent text-accent-foreground shadow-sm"
-                    : "hover:bg-accent/50"
-                )}
-              >
-                <div className="flex items-center gap-3">
-                  <div className={cn(
-                    "rounded-md p-1.5",
-                    selectedSection === "user-management" ? "bg-primary/10" : "bg-muted"
-                  )}>
-                    <Users className={cn(
-                      "h-4 w-4",
-                      selectedSection === "user-management" ? "text-primary" : "text-muted-foreground"
-                    )} />
-                  </div>
-                  <span className="font-medium text-sm">{t("page.navUserManagement")}</span>
-                  {selectedSection === "user-management" && (
-                    <ChevronRight className="h-4 w-4 text-primary ml-auto" />
-                  )}
-                </div>
-              </button>
-
-              {/* Authentication */}
-              <button
-                onClick={() => setSelectedSection("authentication")}
-                className={cn(
-                  "w-full text-left rounded-lg px-3 py-3 transition-all",
-                  selectedSection === "authentication"
-                    ? "bg-accent text-accent-foreground shadow-sm"
-                    : "hover:bg-accent/50"
-                )}
-              >
-                <div className="flex items-center gap-3">
-                  <div className={cn(
-                    "rounded-md p-1.5",
-                    selectedSection === "authentication" ? "bg-primary/10" : "bg-muted"
-                  )}>
-                    <KeyRound className={cn(
-                      "h-4 w-4",
-                      selectedSection === "authentication" ? "text-primary" : "text-muted-foreground"
-                    )} />
-                  </div>
-                  <span className="font-medium text-sm">{t("page.navAuthentication")}</span>
-                  {selectedSection === "authentication" && (
-                    <ChevronRight className="h-4 w-4 text-primary ml-auto" />
-                  )}
-                </div>
-              </button>
-
-              {/* API Tokens */}
-              <button
-                onClick={() => setSelectedSection("api-tokens")}
-                className={cn(
-                  "w-full text-left rounded-lg px-3 py-3 transition-all",
-                  selectedSection === "api-tokens"
-                    ? "bg-accent text-accent-foreground shadow-sm"
-                    : "hover:bg-accent/50"
-                )}
-              >
-                <div className="flex items-center gap-3">
-                  <div className={cn(
-                    "rounded-md p-1.5",
-                    selectedSection === "api-tokens" ? "bg-primary/10" : "bg-muted"
-                  )}>
-                    <Key className={cn(
-                      "h-4 w-4",
-                      selectedSection === "api-tokens" ? "text-primary" : "text-muted-foreground"
-                    )} />
-                  </div>
-                  <span className="font-medium text-sm">{t("page.navApiTokens")}</span>
-                  {selectedSection === "api-tokens" && (
-                    <ChevronRight className="h-4 w-4 text-primary ml-auto" />
-                  )}
-                </div>
-              </button>
-
-              {/* Organizations (System Administrators only) */}
-              {isSystemAdministrator(session?.user) && (
+              {([
+                ["sites", t("page.navSites")],
+                ["user-management", t("page.navUserManagement")],
+                ["authentication", t("page.navAuthentication")],
+                ["api-tokens", t("page.navApiTokens")],
+                ...(isSystemAdministrator(session?.user)
+                  ? ([["organizations", t("page.navOrganizations")]] as const)
+                  : []),
+              ] as const).map(([section, label], index) => (
                 <button
-                  onClick={() => setSelectedSection("organizations")}
+                  key={section}
+                  onClick={() => setSelectedSection(section)}
                   className={cn(
-                    "w-full text-left rounded-lg px-3 py-3 transition-all",
-                    selectedSection === "organizations"
-                      ? "bg-accent text-accent-foreground shadow-sm"
-                      : "hover:bg-accent/50"
+                    "flex w-full items-center gap-3 border px-3 py-[9px] text-left text-sm transition-colors",
+                    selectedSection === section
+                      ? "border-line-2 bg-bg-2 text-foreground"
+                      : "border-transparent text-fg-2 hover:text-foreground"
                   )}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className={cn(
-                      "rounded-md p-1.5",
-                      selectedSection === "organizations" ? "bg-primary/10" : "bg-muted"
-                    )}>
-                      <Building2 className={cn(
-                        "h-4 w-4",
-                        selectedSection === "organizations" ? "text-primary" : "text-muted-foreground"
-                      )} />
-                    </div>
-                    <span className="font-medium text-sm">{t("page.navOrganizations")}</span>
-                    {selectedSection === "organizations" && (
-                      <ChevronRight className="h-4 w-4 text-primary ml-auto" />
-                    )}
-                  </div>
+                  <span className={cn("ds-num", selectedSection === section && "text-fg-2")}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {label}
                 </button>
-              )}
-            </div>
+              ))}
+            </nav>
           </ScrollArea>
 
-          {/* Theme Selector */}
-          <div className="border-t border-border p-4 pt-4 space-y-2">
+          {/* Preferences */}
+          <div className="border-t border-line px-2.5 py-2.5 space-y-1.5">
             <ThemeSelector />
             <LanguageSelector />
           </div>
 
-          {/* User Info & Logout */}
-          <div className="p-4 pt-0">
-            <div className="rounded-lg bg-muted/50 p-3">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
-                  <User className="h-4 w-4 text-primary" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-foreground truncate">
-                    {session?.user?.name || session?.user?.email || t("page.userFallback")}
-                  </p>
-                  {isSystemAdministrator(session?.user) && (
-                    <p className="text-[10px] text-muted-foreground truncate">
-                      {t("page.systemAdministrator")}
-                    </p>
-                  )}
-                </div>
-              </div>
-              <Button
-                onClick={handleLogout}
-                variant="outline"
-                className="w-full justify-center gap-2 text-xs"
-                size="sm"
-              >
-                <LogOut className="h-3 w-3" />
-                {t("page.logout")}
-              </Button>
+          {/* User + log out */}
+          <div className="flex items-center gap-2 border-t border-line px-[22px] py-2.5">
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-mono text-xs text-fg-2">
+                {session?.user?.name || session?.user?.email || t("page.userFallback")}
+              </p>
+              {isSystemAdministrator(session?.user) && (
+                <p className="truncate font-mono text-[11px] text-fg-4">
+                  {t("page.systemAdministrator")}
+                </p>
+              )}
             </div>
+            <Button
+              onClick={handleLogout}
+              variant="ghost"
+              size="icon-sm"
+              className="shrink-0"
+              title={t("page.logout")}
+            >
+              <LogOut className="h-3.5 w-3.5" />
+            </Button>
           </div>
         </div>
 
         {/* Middle Submenu - Site List */}
         {selectedSection === "sites" && (
-          <div className="w-80 border-r border-border bg-card flex flex-col h-full">
+          <div className="w-80 border-r border-line bg-background flex flex-col h-full">
             <div className="p-6 pb-4">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-lg font-semibold text-foreground">{t("page.sitesHeading")}</h2>
+                  <h2 className="text-lg text-foreground">{t("page.sitesHeading")}</h2>
                   <p className="text-sm text-muted-foreground mt-1">
                     {t("page.siteCount", { count: sites.length })}
                   </p>
@@ -526,6 +387,7 @@ export default function SitesPage() {
 
               {/* Add Site Button */}
               <Button
+                variant="outline"
                 className="w-full mt-3 gap-2"
                 onClick={() => {
                   setSiteToEdit(null);
@@ -678,7 +540,7 @@ export default function SitesPage() {
               <div className="p-6 pb-4 border-b border-border">
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
-                    <h1 className="text-2xl font-bold text-foreground">
+                    <h1 className="text-[24px] tracking-[-0.015em] text-foreground">
                       {selectedSite.name}
                     </h1>
                     {selectedSite.description && (
@@ -759,7 +621,7 @@ export default function SitesPage() {
                   <div className="flex items-center justify-center py-12">
                     <div className="text-center">
                       <Server className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
-                      <h3 className="text-lg font-semibold text-foreground mb-2">
+                      <h3 className="text-lg text-foreground mb-2">
                         {t("page.noInstances")}
                       </h3>
                       <p className="text-sm text-muted-foreground mb-6">
@@ -777,7 +639,7 @@ export default function SitesPage() {
                   <div className="flex items-center justify-center py-12">
                     <div className="text-center">
                       <Search className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
-                      <h3 className="text-lg font-semibold text-foreground mb-2">
+                      <h3 className="text-lg text-foreground mb-2">
                         {t("page.noInstancesFound")}
                       </h3>
                       <p className="text-sm text-muted-foreground">
@@ -837,7 +699,7 @@ export default function SitesPage() {
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center">
                 <Building2 className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
-                <h3 className="text-lg font-semibold text-foreground mb-2">
+                <h3 className="text-lg text-foreground mb-2">
                   {t("page.selectSite")}
                 </h3>
                 <p className="text-sm text-muted-foreground">

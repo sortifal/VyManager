@@ -22,7 +22,7 @@ function ErrorFallbackContent({ onReport, onReset }: { onReport: () => void; onR
   return (
     <>
       <div className="space-y-1">
-        <h2 className="text-lg font-semibold">{t("error.title")}</h2>
+        <h2 className="text-lg">{t("error.title")}</h2>
         <p className="max-w-md text-sm text-muted-foreground">
           {t("error.description")}
         </p>

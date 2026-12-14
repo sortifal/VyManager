@@ -122,7 +122,7 @@ export function ImagesTab({ config, hasWritePermission, onReload }: Props) {
       <Card>
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-base flex items-center gap-2">
+            <CardTitle className="flex items-center gap-2">
               {t("images.pulledImages")}
               {!imagesLoading && !imagesError && (
                 <Badge variant="outline" className="font-normal">{pulledImages.length}</Badge>

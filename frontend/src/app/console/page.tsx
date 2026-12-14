@@ -77,7 +77,7 @@ export default function ConsolePage() {
               <Terminal className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h1 className="text-xl font-semibold">{t("title")}</h1>
+              <h1 className="text-xl">{t("title")}</h1>
               <p className="text-sm text-muted-foreground">
                 {t("subtitle")}
               </p>

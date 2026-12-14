@@ -499,7 +499,7 @@ export function HighAvailabilityContent() {
         <div className="p-6 pb-4 border-b border-border">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">{t("title")}</h1>
+              <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("title")}</h1>
               <p className="text-sm text-muted-foreground mt-1">
                 {t("subtitle")}
               </p>

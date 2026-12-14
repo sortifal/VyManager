@@ -137,7 +137,7 @@ export function CreateLargeCommunityListModal({
 
           {/* Initial Rule */}
           <div className="pt-4 border-t">
-            <h3 className="font-semibold text-sm mb-4">{t("shared.initialRuleNumbered", { number: ruleNumber })}</h3>
+            <h3 className="text-sm mb-4">{t("shared.initialRuleNumbered", { number: ruleNumber })}</h3>
 
             <div className="space-y-4">
               <div className="space-y-2">

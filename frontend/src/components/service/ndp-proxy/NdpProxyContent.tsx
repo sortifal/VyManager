@@ -179,7 +179,7 @@ export function NdpProxyContent() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold text-foreground">{t("content.title")}</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("content.title")}</h1>
                   <Badge
                     variant={config.configured ? "default" : "secondary"}
                     className={config.configured ? "bg-green-500/10 text-green-600 border-green-500/20" : ""}
@@ -257,7 +257,7 @@ export function NdpProxyContent() {
           {/* Global Settings card */}
           <Card>
             <CardHeader className="pb-2 pt-4 px-4">
-              <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+              <CardTitle className="flex items-center gap-2 text-muted-foreground">
                 <Network className="h-4 w-4" />
                 {t("content.globalSettings")}
               </CardTitle>
@@ -276,7 +276,7 @@ export function NdpProxyContent() {
           <Card>
             <CardHeader className="pb-2 pt-4 px-4">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+                <CardTitle className="flex items-center gap-2 text-muted-foreground">
                   <Network className="h-4 w-4" />
                   {t("content.interfaces")}
                 </CardTitle>

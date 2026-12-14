@@ -187,7 +187,7 @@ export default function FirewallGroupsPage() {
         {/* Header */}
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">{t("page.title")}</h1>
+            <h1 className="text-[30px] leading-[1.15] tracking-[-0.015em] text-foreground">{t("page.title")}</h1>
             <p className="text-muted-foreground mt-1">
               {t("page.subtitle")}
             </p>
@@ -262,7 +262,7 @@ export default function FirewallGroupsPage() {
           <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4 flex items-start gap-3">
             <AlertCircle className="h-5 w-5 text-destructive mt-0.5" />
             <div className="flex-1">
-              <h3 className="font-semibold text-destructive">{t("page.loadFailed")}</h3>
+              <h3 className="text-destructive">{t("page.loadFailed")}</h3>
               <p className="text-sm text-destructive/90 mt-1">{error}</p>
               <Button variant="outline" size="sm" onClick={loadData} className="mt-3">
                 <RefreshCw className="h-3.5 w-3.5 mr-2" />

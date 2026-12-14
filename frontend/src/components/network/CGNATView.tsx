@@ -228,7 +228,7 @@ export function CGNATView({ config, onRefresh, canWrite, loading }: CGNATViewPro
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-base font-semibold">{t("cgnat.externalPools")}</h3>
+                <h3 className="text-base">{t("cgnat.externalPools")}</h3>
                 {canWrite && (
                   <Button size="sm" onClick={() => openDialog({ kind: "external", pool: null })} disabled={!writable}>
                     <Plus className="h-4 w-4 mr-1" />
@@ -306,7 +306,7 @@ export function CGNATView({ config, onRefresh, canWrite, loading }: CGNATViewPro
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-base font-semibold">{t("cgnat.internalPools")}</h3>
+                <h3 className="text-base">{t("cgnat.internalPools")}</h3>
                 {canWrite && (
                   <Button size="sm" onClick={() => openDialog({ kind: "internal", pool: null })} disabled={!writable}>
                     <Plus className="h-4 w-4 mr-1" />
@@ -370,7 +370,7 @@ export function CGNATView({ config, onRefresh, canWrite, loading }: CGNATViewPro
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-semibold">{t("cgnat.rulesTitle")}</h3>
+              <h3 className="text-base">{t("cgnat.rulesTitle")}</h3>
               {canWrite && (
                 <Button size="sm" onClick={() => openDialog({ kind: "rule", rule: null })} disabled={!writable}>
                   <Plus className="h-4 w-4 mr-1" />

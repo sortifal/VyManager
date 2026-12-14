@@ -167,7 +167,7 @@ export function ManageUserAccessView({ user, onBack, onChanged }: ManageUserAcce
             <UserCircle className="h-6 w-6 text-muted-foreground" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-foreground">{user.name || user.email}</h2>
+            <h2 className="text-[24px] tracking-[-0.015em] text-foreground">{user.name || user.email}</h2>
             <p className="text-sm text-muted-foreground">{user.email}</p>
           </div>
         </div>
@@ -218,7 +218,7 @@ export function ManageUserAccessView({ user, onBack, onChanged }: ManageUserAcce
       ) : (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold">{t("access.grantsTitle")}</h3>
+            <h3 className="text-sm">{t("access.grantsTitle")}</h3>
             <Button
               size="sm"
               variant="outline"

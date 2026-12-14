@@ -252,7 +252,7 @@ export default function NAT66Page() {
         <div className="flex h-full items-center justify-center">
           <div className="text-center max-w-md">
             <AlertCircle className="h-12 w-12 text-destructive mx-auto mb-4" />
-            <h2 className="text-xl font-semibold mb-2">{t("page.accessDenied")}</h2>
+            <h2 className="text-xl mb-2">{t("page.accessDenied")}</h2>
             <p className="text-muted-foreground">
               {t("page.accessDeniedMessage")}
             </p>
@@ -269,7 +269,7 @@ export default function NAT66Page() {
         <div className="p-6 pb-4 border-b border-border">
           <div className="flex items-start justify-between mb-4">
             <div className="flex-1">
-              <h1 className="text-2xl font-bold text-foreground">NAT66</h1>
+              <h1 className="text-[24px] tracking-[-0.015em] text-foreground">NAT66</h1>
               <p className="text-sm text-muted-foreground mt-1">
                 {t("page.subtitle")}
               </p>
@@ -373,7 +373,7 @@ export default function NAT66Page() {
                 <CardContent className="flex items-center gap-4 py-8">
                   <AlertCircle className="h-8 w-8 text-destructive" />
                   <div className="flex-1">
-                    <h3 className="font-semibold text-destructive">{t("page.errorLoading")}</h3>
+                    <h3 className="text-destructive">{t("page.errorLoading")}</h3>
                     <p className="text-sm text-muted-foreground mt-1">{error}</p>
                   </div>
                   <Button onClick={() => fetchConfig(true)} variant="outline">

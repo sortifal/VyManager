@@ -424,7 +424,7 @@ export function IsisContent({ scope }: { scope?: IsisScope }) {
             {/* A host has its own title and refresh. */}
             {!scoped && (
               <div>
-                <h1 className="text-2xl font-bold text-foreground">{t("page.title")}</h1>
+                <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("page.title")}</h1>
                 <p className="text-sm text-muted-foreground mt-1">
                   {t("page.subtitle")}
                 </p>
@@ -575,7 +575,7 @@ export function IsisContent({ scope }: { scope?: IsisScope }) {
                 <div className="grid grid-cols-2 gap-6">
                   <Card>
                     <CardContent className="p-6">
-                      <h3 className="font-semibold mb-4">{scope ? scope.text.settingsTitle : t("overview.globalSettings")}</h3>
+                      <h3 className="mb-4">{scope ? scope.text.settingsTitle : t("overview.globalSettings")}</h3>
                       <div className="space-y-4">
                         <div className="space-y-2">
                           <Label htmlFor="isis-net" className="text-sm">{t("overview.net")}</Label>
@@ -634,7 +634,7 @@ export function IsisContent({ scope }: { scope?: IsisScope }) {
 
                   <Card>
                     <CardContent className="p-6">
-                      <h3 className="font-semibold mb-4">{t("overview.options")}</h3>
+                      <h3 className="mb-4">{t("overview.options")}</h3>
                       <div className="space-y-3">
                         {ISIS_GENERAL_FLAGS.map(([field]) => (
                           <div key={field} className="flex items-center gap-3">
@@ -654,7 +654,7 @@ export function IsisContent({ scope }: { scope?: IsisScope }) {
                   <Card className="col-span-2">
                     <CardContent className="p-6">
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-semibold">{t("overview.defaultInformation")}</h3>
+                        <h3 className="">{t("overview.defaultInformation")}</h3>
                         {canChange && (
                           <Button size="sm" variant="outline" onClick={() => setDefaultInfoModal({ key: nextKey(), existing: null })}>
                             <Plus className="h-4 w-4 mr-2" />

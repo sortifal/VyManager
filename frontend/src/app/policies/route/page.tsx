@@ -242,7 +242,7 @@ function RoutePageInner() {
         <div className="flex items-center justify-center h-full">
           <div className="text-center space-y-4">
             <AlertCircle className="h-12 w-12 text-destructive mx-auto" />
-            <h2 className="text-xl font-semibold text-foreground">{t("errorTitle")}</h2>
+            <h2 className="text-xl text-foreground">{t("errorTitle")}</h2>
             <p className="text-muted-foreground max-w-md whitespace-pre-wrap">{error}</p>
             <Button onClick={() => void reload()} variant="outline" disabled={refreshing}>
               <RefreshCw className={cn("h-4 w-4 mr-2", refreshing && "animate-spin")} />
@@ -265,7 +265,7 @@ function RoutePageInner() {
                 <RouteIcon className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <h1 className="text-lg font-semibold text-foreground">{t("title")}</h1>
+                <h1 className="text-lg text-foreground">{t("title")}</h1>
                 <p className="text-xs text-muted-foreground">
                   {t("summary", { policies: policies.length, rules: totalRules })}
                 </p>
@@ -389,7 +389,7 @@ function RoutePageInner() {
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <div className="flex items-center gap-3">
-                      <h2 className="text-2xl font-bold text-foreground font-mono">
+                      <h2 className="text-[24px] tracking-[-0.015em] text-foreground font-mono">
                         {selectedPolicyData.name}
                       </h2>
                       {hasWrite && (
@@ -444,7 +444,7 @@ function RoutePageInner() {
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <Network className="h-4 w-4 text-muted-foreground" />
-                        <h3 className="font-semibold text-sm">{t("appliedInterfaces")}</h3>
+                        <h3 className="text-sm">{t("appliedInterfaces")}</h3>
                         <Badge variant="secondary" className="text-xs">
                           {selectedPolicyData.interfaces.length}
                         </Badge>
@@ -503,7 +503,7 @@ function RoutePageInner() {
                   <Card>
                     <CardContent className="flex flex-col items-center justify-center py-12">
                       <RouteIcon className="h-12 w-12 text-muted-foreground mb-4" />
-                      <h3 className="text-lg font-semibold text-foreground mb-2">
+                      <h3 className="text-lg text-foreground mb-2">
                         {ruleSearchQuery.trim() ? t("noRulesMatch") : t("noRules")}
                       </h3>
                       <p className="text-sm text-muted-foreground mb-4 text-center max-w-sm">
@@ -614,7 +614,7 @@ function RoutePageInner() {
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center space-y-4">
                 <RouteIcon className="h-16 w-16 text-muted-foreground mx-auto" />
-                <h2 className="text-xl font-semibold text-foreground">
+                <h2 className="text-xl text-foreground">
                   {t("noPolicySelected")}
                 </h2>
                 <p className="text-muted-foreground max-w-md">

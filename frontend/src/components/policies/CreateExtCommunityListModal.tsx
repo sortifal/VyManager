@@ -193,7 +193,7 @@ export function CreateExtCommunityListModal({
 
           {/* Initial Rule Section */}
           <div className="pt-4 border-t">
-            <h3 className="font-semibold text-sm mb-4">{t("extCommunity.initialRuleConfig")}</h3>
+            <h3 className="text-sm mb-4">{t("extCommunity.initialRuleConfig")}</h3>
 
             {/* Action Selection */}
             <div className="space-y-3 mb-4">

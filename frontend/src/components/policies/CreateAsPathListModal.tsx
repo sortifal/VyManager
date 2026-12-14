@@ -130,7 +130,7 @@ export function CreateAsPathListModal({
 
           {/* Initial Rule */}
           <div className="pt-4 border-t">
-            <h3 className="font-semibold text-sm mb-4">{t("shared.initialRule")}</h3>
+            <h3 className="text-sm mb-4">{t("shared.initialRule")}</h3>
 
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">

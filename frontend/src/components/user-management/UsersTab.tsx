@@ -128,7 +128,7 @@ export function UsersTab() {
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <AlertCircle className="h-12 w-12 text-destructive mb-4" />
-        <h3 className="text-lg font-semibold text-foreground mb-2">{t("users.errorTitle")}</h3>
+        <h3 className="text-lg text-foreground mb-2">{t("users.errorTitle")}</h3>
         <p className="text-sm text-muted-foreground mb-4">{error}</p>
         <Button onClick={loadUsers} variant="outline" size="sm">
           <RefreshCw className="h-4 w-4 mr-2" />
@@ -154,7 +154,7 @@ export function UsersTab() {
         {/* Header with actions */}
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-foreground">{t("tabs.users")}</h3>
+            <h3 className="text-lg text-foreground">{t("tabs.users")}</h3>
             <p className="text-sm text-muted-foreground">
               {t("users.total", { count: users.length })}
             </p>

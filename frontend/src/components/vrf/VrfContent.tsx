@@ -80,7 +80,7 @@ export function VrfContent({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-semibold">{vrf.name}</h1>
+                <h1 className="text-xl">{vrf.name}</h1>
                 {vrf.disabled && (
                   <Badge variant="outline" className="text-xs">
                     {tc("disabled")}

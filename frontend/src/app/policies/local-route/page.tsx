@@ -194,7 +194,7 @@ function LocalRoutePageInner() {
         <div className="flex items-center justify-center h-full">
           <div className="text-center space-y-4">
             <AlertCircle className="h-12 w-12 text-destructive mx-auto" />
-            <h2 className="text-xl font-semibold text-foreground">{t("page.errorLoading")}</h2>
+            <h2 className="text-xl text-foreground">{t("page.errorLoading")}</h2>
             <p className="text-muted-foreground max-w-md">{error}</p>
             <Button onClick={() => fetchConfig(true)} variant="outline">
               <RefreshCw className="h-4 w-4 mr-2" />
@@ -217,7 +217,7 @@ function LocalRoutePageInner() {
                 <Route className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-foreground">{t("page.title")}</h1>
+                <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("page.title")}</h1>
                 <p className="text-sm text-muted-foreground">
                   {t("page.subtitle")}
                 </p>
@@ -302,7 +302,7 @@ function LocalRoutePageInner() {
               {displayedRules.length === 0 ? (
                 <div className="border-2 border-dashed border-border rounded-lg p-12 text-center">
                   <Route className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                  <h3 className="text-lg text-foreground mb-2">
                     {searchQuery ? t("page.noRulesMatch") : t("page.noRulesConfigured", { type: "IPv4" })}
                   </h3>
                   {!searchQuery && (
@@ -371,7 +371,7 @@ function LocalRoutePageInner() {
               {displayedRules.length === 0 ? (
                 <div className="border-2 border-dashed border-border rounded-lg p-12 text-center">
                   <Route className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                  <h3 className="text-lg text-foreground mb-2">
                     {searchQuery ? t("page.noRulesMatch") : t("page.noRulesConfigured", { type: "IPv6" })}
                   </h3>
                   {!searchQuery && (

@@ -1011,7 +1011,7 @@ function FirewallPoliciesPageInner() {
                 <Shield className="h-5 w-5 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
-                <h1 className="text-lg font-semibold text-foreground">{t("page.title")}</h1>
+                <h1 className="text-lg text-foreground">{t("page.title")}</h1>
                 <p className="text-xs text-muted-foreground">
                   {t("page.ruleCount", { count: totalRules })}
                 </p>
@@ -1309,7 +1309,7 @@ function FirewallPoliciesPageInner() {
                     </Badge>
                   )}
                 </div>
-                <h2 className="text-2xl font-bold text-foreground capitalize">
+                <h2 className="text-[24px] tracking-[-0.015em] text-foreground capitalize">
                   {t("page.chainTitle", { chain: selectedProtocol === "ipv4" ? selectedChain : selectedChainIPv6 })}
                 </h2>
               </div>
@@ -1472,7 +1472,7 @@ function FirewallPoliciesPageInner() {
                   <CardContent className="flex items-center gap-4 py-8">
                     <AlertCircle className="h-8 w-8 text-destructive" />
                     <div className="flex-1">
-                      <h3 className="font-semibold text-destructive">{t("page.errorLoadingTitle")}</h3>
+                      <h3 className="text-destructive">{t("page.errorLoadingTitle")}</h3>
                       <p className="text-sm text-muted-foreground mt-1">
                         {selectedProtocol === "ipv4" ? error : errorIPv6}
                       </p>

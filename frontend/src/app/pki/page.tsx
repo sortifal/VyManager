@@ -221,7 +221,7 @@ function PKIPageInner() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold">{t("page.title")}</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em]">{t("page.title")}</h1>
                   {config?.configured ? (
                     <Badge variant="secondary" className="bg-green-500/10 text-green-600">{t("page.configured")}</Badge>
                   ) : (
@@ -310,7 +310,7 @@ function PKIPageInner() {
             {/* Certificates Tab */}
             <TabsContent value="certificates" className="mt-4">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">{t("page.certificates")}</h2>
+                <h2 className="text-lg">{t("page.certificates")}</h2>
                 {hasWrite && (
                   <Button size="sm" onClick={() => { setEditingCert(null); setShowCertModal(true); }}>
                     <Plus className="h-4 w-4 mr-2" /> {t("page.addCertificate")}
@@ -401,7 +401,7 @@ function PKIPageInner() {
             {/* Certificate Authorities Tab */}
             <TabsContent value="ca" className="mt-4">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">{t("page.certificateAuthorities")}</h2>
+                <h2 className="text-lg">{t("page.certificateAuthorities")}</h2>
                 {hasWrite && (
                   <Button size="sm" onClick={() => { setEditingCA(null); setShowCAModal(true); }}>
                     <Plus className="h-4 w-4 mr-2" /> {t("page.addCA")}
@@ -486,7 +486,7 @@ function PKIPageInner() {
             {/* Key Pairs Tab */}
             <TabsContent value="keypairs" className="mt-4">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">{t("page.keyPairs")}</h2>
+                <h2 className="text-lg">{t("page.keyPairs")}</h2>
                 {hasWrite && (
                   <Button size="sm" onClick={() => { setEditingKeyPair(null); setShowKeyPairModal(true); }}>
                     <Plus className="h-4 w-4 mr-2" /> {t("page.addKeyPair")}
@@ -564,7 +564,7 @@ function PKIPageInner() {
             {/* DH Parameters Tab */}
             <TabsContent value="dh" className="mt-4">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">{t("shared.dhParameters")}</h2>
+                <h2 className="text-lg">{t("shared.dhParameters")}</h2>
                 {hasWrite && (
                   <Button size="sm" onClick={() => { setEditingDH(null); setShowDHModal(true); }}>
                     <Plus className="h-4 w-4 mr-2" /> {t("page.addDHParameters")}
@@ -630,7 +630,7 @@ function PKIPageInner() {
             {/* OpenSSH Tab */}
             <TabsContent value="openssh" className="mt-4">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">{t("page.openSSHKeys")}</h2>
+                <h2 className="text-lg">{t("page.openSSHKeys")}</h2>
                 {hasWrite && (
                   <Button size="sm" onClick={() => { setEditingOpenSSH(null); setShowOpenSSHModal(true); }}>
                     <Plus className="h-4 w-4 mr-2" /> {t("page.addOpenSSHKey")}
@@ -710,7 +710,7 @@ function PKIPageInner() {
             {/* OpenVPN Tab */}
             <TabsContent value="openvpn" className="mt-4">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">{t("page.openVPNSecrets")}</h2>
+                <h2 className="text-lg">{t("page.openVPNSecrets")}</h2>
                 {hasWrite && (
                   <Button size="sm" onClick={() => { setEditingOpenVPN(null); setShowOpenVPNModal(true); }}>
                     <Plus className="h-4 w-4 mr-2" /> {t("page.addSharedSecret")}
@@ -778,7 +778,7 @@ function PKIPageInner() {
             {/* X509 Defaults Tab */}
             <TabsContent value="x509" className="mt-4">
               <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">{t("page.x509Defaults")}</h2>
+                <h2 className="text-lg">{t("page.x509Defaults")}</h2>
                 {hasWrite && (
                   <div className="flex items-center gap-2">
                     {config && x509DefaultsPresent(config.x509_defaults) && (

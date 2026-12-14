@@ -112,7 +112,7 @@ export function TransceiverDiagnosticsDialog({
                 ))}
               </div>
             ) : null}
-            {Object.keys(status.measurements).length > 0 ? <div><h3 className="mb-2 text-sm font-semibold">{t("transceiver.liveMeasurements")}</h3><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{Object.entries(status.measurements).map(([key, measurement]) => <Card key={key}><CardContent className="p-3"><p className="text-xs text-muted-foreground">{isMeasurementKey(key) ? t(`transceiver.measurements.${key}`) : key}</p><p className="mt-1 font-mono font-medium">{measurement.value || "-"}</p></CardContent></Card>)}</div></div> : null}
+            {Object.keys(status.measurements).length > 0 ? <div><h3 className="mb-2 text-sm">{t("transceiver.liveMeasurements")}</h3><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{Object.entries(status.measurements).map(([key, measurement]) => <Card key={key}><CardContent className="p-3"><p className="text-xs text-muted-foreground">{isMeasurementKey(key) ? t(`transceiver.measurements.${key}`) : key}</p><p className="mt-1 font-mono font-medium">{measurement.value || "-"}</p></CardContent></Card>)}</div></div> : null}
             {status.alarms.length || status.warnings.length ? <div className="space-y-1 text-sm">{status.alarms.map((item) => <p key={`a-${item}`} className="text-destructive">{t("transceiver.alarmItem", { item })}</p>)}{status.warnings.map((item) => <p key={`w-${item}`} className="text-yellow-700 dark:text-yellow-400">{t("transceiver.warningItem", { item })}</p>)}</div> : null}
           </div>
         ) : null}

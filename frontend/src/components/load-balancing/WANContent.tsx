@@ -325,7 +325,7 @@ export function WANContent() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">{t("title")}</h1>
+          <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("title")}</h1>
           <p className="text-sm text-muted-foreground mt-0.5">
             {t("subtitle")}
           </p>
@@ -425,7 +425,7 @@ export function WANContent() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-base font-semibold">{t("interfaces.title")}</h2>
+            <h2 className="text-base">{t("interfaces.title")}</h2>
             <p className="text-xs text-muted-foreground">
               {t("interfaces.subtitle")}
             </p>
@@ -553,7 +553,7 @@ export function WANContent() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-base font-semibold">{t("rules.title")}</h2>
+            <h2 className="text-base">{t("rules.title")}</h2>
             <p className="text-xs text-muted-foreground">
               {t("rules.subtitle")}
             </p>

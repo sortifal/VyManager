@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
@@ -11,7 +10,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { ChevronDown, LogOut, User, Building2, Power, PowerOff, Bug } from "lucide-react";
+import { ChevronDown, LogOut, PowerOff, Bug } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/lib/auth-client";
@@ -199,37 +198,23 @@ export function Sidebar() {
   const visibleNavigation = filterNavigation(getSidebarNavigation({ appliance }));
 
   return (
-    <div className="flex h-screen w-64 flex-col border-r border-border/50 bg-card">
-      {/* Header */}
-      <div className="flex h-16 items-center border-b border-border/50 px-6 shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-            <Image
-              src="/vy-icon.png"
-              alt={t("logoAlt")}
-              width={40}
-              height={40}
-              className="object-contain"
-              loader={({ src }) => src}
-            />
-          </div>
-          <div>
-            <h1 className="text-lg font-semibold text-foreground glow-text">VyManager</h1>
-            <p className="text-xs text-muted-foreground">{t("subtitle")}</p>
-          </div>
-        </div>
+    <div className="flex h-screen w-[232px] shrink-0 flex-col border-r border-line bg-background">
+      {/* Brand: wordmark + kicker, no logo */}
+      <div className="shrink-0 border-b border-line px-[22px] pt-[22px] pb-[22px]">
+        <div className="ds-wordmark text-foreground">VyManager</div>
+        <div className="ds-kicker mt-2">{t("subtitle")}</div>
       </div>
 
       {/* Search */}
-      <div className="px-3 pt-3 pb-1 shrink-0">
+      <div className="px-2.5 pt-[14px] shrink-0">
         <SearchCommand />
       </div>
 
-      {/* Navigation */}
-      <ScrollArea className="flex-1 px-3 py-4 min-h-0">
-        <nav className="space-y-1">
-          {visibleNavigation.map((item) => {
-            const Icon = item.icon;
+      {/* Navigation: numbered, square, hairline-bordered active item */}
+      <ScrollArea className="flex-1 min-h-0 px-2.5 py-[14px]">
+        <nav className="flex flex-col gap-0.5">
+          {visibleNavigation.map((item, index) => {
+            const num = String(index + 1).padStart(2, "0");
             const isActive = pathname === item.href ||
               item.children?.some(child => pathname === child.href);
 
@@ -241,55 +226,36 @@ export function Sidebar() {
                   open={isOpen}
                   onOpenChange={() => toggleItem(item.title)}
                 >
-                  <CollapsibleTrigger className="group flex w-full items-center justify-between rounded-md px-3 py-2 text-sm font-medium transition-all hover:bg-accent/50 hover:text-accent-foreground dark:hover:shadow-sm dark:hover:shadow-primary/5">
-                    <div className="flex items-center gap-3">
-                      <Icon className={cn(
-                        "h-4 w-4 transition-colors",
-                        isActive ? "text-primary glow-text" : "text-muted-foreground group-hover:text-primary/80"
-                      )} />
-                      <span className={cn(
-                        "transition-colors",
-                        isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground/80"
-                      )}>{navTitle(item.title)}</span>
-                    </div>
+                  <CollapsibleTrigger
+                    className={cn(
+                      "group flex w-full items-center gap-3 border border-transparent px-3 py-[9px] text-left text-sm transition-colors",
+                      isActive ? "text-foreground" : "text-fg-2 hover:text-foreground"
+                    )}
+                  >
+                    <span className={cn("ds-num", isActive && "text-fg-2")}>{num}</span>
+                    <span className="flex-1 truncate">{navTitle(item.title)}</span>
                     <ChevronDown
                       className={cn(
-                        "h-4 w-4 text-muted-foreground transition-transform group-hover:text-foreground/60",
+                        "h-3.5 w-3.5 text-fg-4 transition-transform group-hover:text-fg-2",
                         isOpen && "rotate-180"
                       )}
                     />
                   </CollapsibleTrigger>
-                  <CollapsibleContent className="mt-1 space-y-1 pl-4">
+                  <CollapsibleContent className="ml-[22px] mb-1 flex flex-col gap-0.5 border-l border-line pl-2">
                     {item.children.map((child: NavChild) => {
                       const isChildActive = pathname === child.href;
-                      const ChildIcon = child.icon;
                       return (
                         <Link
                           key={`${child.href}-${child.title}`}
                           href={child.href}
                           className={cn(
-                            "flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-all",
+                            "flex items-center border px-3 py-[7px] text-[13px] transition-colors",
                             isChildActive
-                              ? "bg-accent/50 text-accent-foreground font-medium shadow-sm shadow-primary/10"
-                              : "text-muted-foreground hover:bg-accent/30 hover:text-accent-foreground dark:hover:shadow-sm dark:hover:shadow-primary/5"
+                              ? "border-line-2 bg-bg-2 text-foreground"
+                              : "border-transparent text-fg-2 hover:text-foreground"
                           )}
                         >
-                          {ChildIcon ? (
-                            <ChildIcon
-                              className={cn(
-                                "h-3.5 w-3.5 shrink-0 transition-colors",
-                                isChildActive ? "text-primary glow-text" : "text-muted-foreground group-hover:text-primary/70"
-                              )}
-                            />
-                          ) : (
-                            <span
-                              className={cn(
-                                "h-1.5 w-1.5 shrink-0 rounded-full transition-all",
-                                isChildActive ? "bg-primary glow-primary-subtle" : "bg-muted-foreground/40 group-hover:bg-primary/60"
-                              )}
-                            />
-                          )}
-                          {navTitle(child.title)}
+                          <span className="truncate">{navTitle(child.title)}</span>
                         </Link>
                       );
                     })}
@@ -303,95 +269,82 @@ export function Sidebar() {
                 key={item.title}
                 href={item.href!}
                 className={cn(
-                  "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-all",
+                  "flex items-center gap-3 border px-3 py-[9px] text-sm transition-colors",
                   isActive
-                    ? "bg-accent/50 text-accent-foreground shadow-sm shadow-primary/10"
-                    : "text-muted-foreground hover:bg-accent/30 hover:text-accent-foreground dark:hover:shadow-sm dark:hover:shadow-primary/5"
+                    ? "border-line-2 bg-bg-2 text-foreground"
+                    : "border-transparent text-fg-2 hover:text-foreground"
                 )}
               >
-                <Icon className={cn(
-                  "h-4 w-4 transition-colors",
-                  isActive ? "text-primary glow-text" : "text-muted-foreground group-hover:text-primary/70"
-                )} />
-                {navTitle(item.title)}
+                <span className={cn("ds-num", isActive && "text-fg-2")}>{num}</span>
+                <span className="truncate">{navTitle(item.title)}</span>
               </Link>
             );
           })}
         </nav>
       </ScrollArea>
 
-      {/* Footer */}
-      <div className="border-t border-border/50 p-3 space-y-2 shrink-0">
-        {/* Report a Bug */}
-        <Button
-          onClick={() => setBugReportOpen(true)}
-          variant="ghost"
-          size="sm"
-          className="w-full justify-center gap-2 text-xs text-muted-foreground hover:text-foreground"
-        >
-          <Bug className="h-3.5 w-3.5" />
-          {t("reportBug")}
-        </Button>
-        <BugReportModal open={bugReportOpen} onOpenChange={setBugReportOpen} />
-
-        {/* Theme & Language */}
-        <ThemeSelector />
-        <LanguageSelector />
-
-        {/* Active Instance Indicator */}
+      {/* Footer: instance status, preferences, user */}
+      <div className="shrink-0 border-t border-line">
+        {/* Active instance: a status dot always paired with words */}
         {activeSession ? (
-          <div className="flex items-center gap-2 rounded-lg bg-primary/10 border border-primary/30 px-2.5 py-2 glow-border">
-            <Building2 className="h-4 w-4 text-primary glow-text shrink-0" />
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-primary truncate">
-                {activeSession.instance_name}
-              </p>
-              <p className="text-[11px] text-muted-foreground truncate leading-tight">
-                {activeSession.site_name}
-              </p>
+          <div className="flex items-center gap-2.5 border-b border-line px-[22px] py-[14px]">
+            <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-ok" title={t("connected")} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-mono text-xs text-foreground">{activeSession.instance_name}</p>
+              <p className="truncate font-mono text-[11px] text-fg-3">{activeSession.site_name}</p>
             </div>
-            <span
-              className="h-2 w-2 rounded-full bg-primary animate-pulse glow-primary-subtle shrink-0"
-              title={t("connected")}
-            />
             {!appliance && (
-            <Button
-              onClick={async () => {
-                await disconnectFromInstance();
-                router.push("/sites");
-              }}
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7 shrink-0 text-muted-foreground hover:text-foreground"
-              title={t("disconnectInstance")}
-            >
-              <PowerOff className="h-3.5 w-3.5" />
-            </Button>
+              <Button
+                onClick={async () => {
+                  await disconnectFromInstance();
+                  router.push("/sites");
+                }}
+                variant="ghost"
+                size="icon-sm"
+                className="shrink-0"
+                title={t("disconnectInstance")}
+              >
+                <PowerOff className="h-3.5 w-3.5" />
+              </Button>
             )}
           </div>
         ) : appliance ? null : (
-          <Button
-            onClick={() => router.push("/sites")}
-            variant="default"
-            size="sm"
-            className="w-full justify-center gap-2 text-xs"
-          >
-            <Power className="h-3 w-3" />
-            {t("connectToInstance")}
-          </Button>
+          <div className="border-b border-line px-[22px] py-[14px]">
+            <Button
+              onClick={() => router.push("/sites")}
+              variant="default"
+              className="w-full justify-center"
+            >
+              {t("connectToInstance")}
+            </Button>
+          </div>
         )}
 
-        {/* User Info & Logout (single compact row) */}
-        <div className="flex items-center gap-2 rounded-lg bg-muted/30 border border-border/50 px-2.5 py-1.5">
-          <User className="h-4 w-4 text-primary glow-text shrink-0" />
-          <span className="flex-1 min-w-0 truncate text-xs font-semibold text-foreground">
+        <div className="flex flex-col gap-1.5 px-2.5 py-2.5">
+          <ThemeSelector />
+          <LanguageSelector />
+          <Button
+            onClick={() => setBugReportOpen(true)}
+            variant="ghost"
+            size="sm"
+            className="w-full justify-start gap-2 font-mono text-[11px] uppercase tracking-[0.1em]"
+          >
+            <Bug className="h-3.5 w-3.5" />
+            {t("reportBug")}
+          </Button>
+          <BugReportModal open={bugReportOpen} onOpenChange={setBugReportOpen} />
+        </div>
+
+        {/* User + log out */}
+        <div className="flex items-center gap-2 border-t border-line px-[22px] py-2.5">
+          <span className="min-w-0 flex-1 truncate font-mono text-xs text-fg-2">
             {session?.user?.name || session?.user?.email || t("userFallback")}
           </span>
           <Button
             onClick={handleLogout}
             variant="ghost"
-            size="icon"
-            className="h-7 w-7 shrink-0 text-muted-foreground hover:text-foreground"
+            size="sm"
+            className="shrink-0 font-mono text-xs"
             title={t("logout")}
           >
             <LogOut className="h-3.5 w-3.5" />

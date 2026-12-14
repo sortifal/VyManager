@@ -465,7 +465,7 @@ export function Ospfv3Content() {
         <div className="p-6 pb-4 border-b border-border">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">{t("page.title")}</h1>
+              <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("page.title")}</h1>
               <p className="text-sm text-muted-foreground mt-1">
                 {t("page.subtitle")}
               </p>
@@ -631,7 +631,7 @@ export function Ospfv3Content() {
                 {/* Parameters Card */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("overview.parameters")}</h3>
+                    <h3 className="mb-4">{t("overview.parameters")}</h3>
                     <div className="space-y-4">
                       <div>
                         <Label htmlFor="ospfv3-router-id" className="text-sm">{t("fields.routerId")}</Label>
@@ -662,7 +662,7 @@ export function Ospfv3Content() {
                 {/* Options Card */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("fields.options")}</h3>
+                    <h3 className="mb-4">{t("fields.options")}</h3>
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
                         <Checkbox
@@ -690,7 +690,7 @@ export function Ospfv3Content() {
                 <Card className="col-span-2">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold">{t("fields.defaultInformation")}</h3>
+                      <h3 className="">{t("fields.defaultInformation")}</h3>
                       {hasWritePermission && (
                         !diEditing ? (
                           <Button size="sm" variant="outline" onClick={startEditDI}>
@@ -1196,7 +1196,7 @@ export function Ospfv3Content() {
                 {/* Distance */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("advanced.administrativeDistance")}</h3>
+                    <h3 className="mb-4">{t("advanced.administrativeDistance")}</h3>
                     <div className="space-y-4">
                       <div>
                         <Label htmlFor="ospfv3-dist-global" className="text-sm">{t("advanced.globalDistance")}</Label>
@@ -1253,7 +1253,7 @@ export function Ospfv3Content() {
                 {/* Graceful Restart */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("advanced.gracefulRestart")}</h3>
+                    <h3 className="mb-4">{t("advanced.gracefulRestart")}</h3>
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
                         <Checkbox

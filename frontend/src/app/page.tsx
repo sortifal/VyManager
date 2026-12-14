@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 import { Loader2, Plus, Save, Edit3, X } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
-import { Github, Globe, MessageCircle, Sparkles, ArrowUpCircle, Tag } from "lucide-react";
 import { authClient, useSession } from "@/lib/auth-client";
 import { confirmLoggedIn } from "@/lib/session-ready";
 import { useSessionStore } from "@/store/session-store";
@@ -79,7 +78,7 @@ function SortableCard({ card, children }: { card: DashboardCard; children: React
       ref={setNodeRef}
       style={style}
       className={`h-full ${isDragging ? "cursor-grabbing" : "cursor-grab"} ${
-        isOver ? "ring-2 ring-primary ring-offset-2" : ""
+        isOver ? "outline outline-1 outline-foreground outline-offset-2" : ""
       }`}
       {...attributes}
       {...listeners}
@@ -110,16 +109,16 @@ function DroppableColumnOverlay({
   return (
     <div
       ref={setNodeRef}
-      className={`relative h-full min-h-[800px] rounded-lg transition-all ${
+      className={`relative h-full min-h-[800px] transition-colors ${
         isOver
-          ? "bg-primary/30 border-4 border-primary border-solid shadow-2xl"
+          ? "bg-bg-2 border border-foreground"
           : isDragging
-            ? "border-2 border-dashed border-primary/50 bg-primary/5"
-            : "border-2 border-dashed border-border/20 bg-transparent"
+            ? "border border-dashed border-fg-3"
+            : "border border-dashed border-line-2 bg-transparent"
       }`}
     >
-      <div className={`flex flex-col items-center justify-center h-full text-lg font-bold pointer-events-none ${
-        isDragging ? "opacity-100 text-primary" : "opacity-30 text-muted-foreground"
+      <div className={`flex flex-col items-center justify-center h-full font-mono text-xs uppercase tracking-[0.12em] pointer-events-none ${
+        isDragging ? "text-fg-2" : "text-fg-4"
       }`}>
         <div>{t("page.column", { number: columnNumber })}</div>
         {isDragging && <div className="text-sm font-normal mt-2">{t("page.dropHere")}</div>}
@@ -525,12 +524,12 @@ export default function Home() {
 
   return (
     <AppLayout>
-      <div className="p-8">
-        <div className="mb-8">
+      <div className="px-9 py-[22px]">
+        <div className="mb-[22px]">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">{t("page.title")}</h1>
-              <p className="text-muted-foreground mt-2">
+              <h1 className="text-[30px] leading-[1.15] tracking-[-0.015em] text-foreground">{t("page.title")}</h1>
+              <p className="text-fg-3 text-sm mt-1.5">
                 {t("page.subtitle")}
               </p>
             </div>
@@ -577,23 +576,18 @@ export default function Home() {
           </div>
 
           {/* Beta Information Card */}
-          <div className="mt-6 relative overflow-hidden rounded-lg border border-primary/20 bg-gradient-to-br from-primary/5 via-purple-500/5 to-cyan-500/5 backdrop-blur-sm">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50" />
-            <div className="relative p-4">
-              <div className="flex items-center gap-2 mb-3">
-                <Sparkles className="h-4 w-4 text-primary" />
-                <span className="text-sm font-semibold text-primary">{t("page.openBeta")}</span>
-              </div>
+          <div className="mt-[22px] border-y border-line py-2.5">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-fg-3">
+              <span className="text-[11px] uppercase tracking-[0.12em] text-fg-2">{t("page.openBeta")}</span>
 
-              <div className="flex flex-wrap gap-4 text-sm">
+              <div className="contents">
                 {versionInfo && (
                   <div className="flex items-center gap-2">
-                    <Tag className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-muted-foreground">
+                                        <span>
                       v{versionInfo.current_version}
                     </span>
                     {versionInfo.environment === "dev" && (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase bg-yellow-500/20 text-yellow-600 dark:text-yellow-400">
+                      <span className="border border-line-2 px-[5px] py-[3px] text-[10px] leading-[10px] uppercase tracking-[0.1em] text-warn">
                         dev
                       </span>
                     )}
@@ -605,46 +599,43 @@ export default function Home() {
                     href={versionInfo.release_url ?? "#"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 font-medium transition-colors"
+                    className="flex items-center gap-2 text-foreground hover:underline underline-offset-4"
                   >
-                    <ArrowUpCircle className="h-4 w-4" />
+                    <span className="h-[7px] w-[7px] rounded-full bg-ok" />
                     {t("page.updateAvailable", { version: versionInfo.latest_version ?? "" })}
                   </a>
                 )}
 
                 <div className="flex items-center gap-2">
-                  <Github className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-muted-foreground">{t("page.developmentBy")}</span>
+                                    <span>{t("page.developmentBy")}</span>
                   <a
                     href="https://github.com/Community-VyProjects/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:text-primary/80 font-medium transition-colors underline decoration-primary/30 hover:decoration-primary/60"
+                    className="text-fg-2 hover:text-foreground underline underline-offset-4 decoration-line-2"
                   >
                     VyProjects Org
                   </a>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <Globe className="h-4 w-4 text-muted-foreground" />
-                  <a
+                                    <a
                     href="https://vyprojects.org"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:text-primary/80 font-medium transition-colors underline decoration-primary/30 hover:decoration-primary/60"
+                    className="text-fg-2 hover:text-foreground underline underline-offset-4 decoration-line-2"
                   >
                     {t("page.website")}
                   </a>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <MessageCircle className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-muted-foreground">{t("page.joinOur")}</span>
+                                    <span>{t("page.joinOur")}</span>
                   <a
                     href="https://discord.gg/4mE6QsZtKm"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-purple-500 hover:text-purple-400 font-medium transition-colors underline decoration-purple-500/30 hover:decoration-purple-500/60"
+                    className="text-fg-2 hover:text-foreground underline underline-offset-4 decoration-line-2"
                   >
                     Discord
                   </a>
@@ -676,7 +667,7 @@ export default function Home() {
             <div className="relative">
               {/* Main grid with explicit card placement */}
               <div
-                className="grid grid-cols-3 gap-6 relative z-10 pointer-events-none"
+                className="grid grid-cols-3 gap-[14px] relative z-10 pointer-events-none"
                 style={{ gridAutoRows: `${ROW_UNIT}px` }}
               >
                 <SortableContext
@@ -708,7 +699,7 @@ export default function Home() {
 
               {/* Droppable column overlays (always visible in edit mode) */}
               {editMode && (
-                <div className={`absolute inset-0 grid grid-cols-3 gap-6 z-0 ${activeId ? 'pointer-events-auto' : 'pointer-events-none'}`}>
+                <div className={`absolute inset-0 grid grid-cols-3 gap-[14px] z-0 ${activeId ? 'pointer-events-auto' : 'pointer-events-none'}`}>
                   <DroppableColumnOverlay
                     columnId="column-0"
                     editMode={editMode}

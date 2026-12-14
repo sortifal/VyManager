@@ -139,7 +139,7 @@ export function DHCPRelayModal({ open, onOpenChange, config, capabilities, onSuc
           <Separator />
 
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold">{t("content.relayOptions")}</h3>
+            <h3 className="text-sm">{t("content.relayOptions")}</h3>
 
             <div className="space-y-2">
               <Label htmlFor="dhcpr-hop-count">{t("content.hopCount")}</Label>

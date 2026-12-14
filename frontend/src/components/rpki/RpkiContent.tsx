@@ -291,7 +291,7 @@ export function RpkiContent() {
             <div>
               <div className="flex items-center gap-2">
                 <Shield className="h-6 w-6 text-primary" />
-                <h1 className="text-2xl font-bold text-foreground">RPKI</h1>
+                <h1 className="text-[24px] tracking-[-0.015em] text-foreground">RPKI</h1>
                 {!hasWritePermission && (
                   <Badge variant="secondary" className="text-xs">{tc("readOnly")}</Badge>
                 )}
@@ -515,7 +515,7 @@ export function RpkiContent() {
           {activeTab === "settings" && (
             <Card className="max-w-lg">
               <CardHeader className="pb-3 flex flex-row items-center justify-between">
-                <CardTitle className="text-base">{t("settings.globalTimers")}</CardTitle>
+                <CardTitle>{t("settings.globalTimers")}</CardTitle>
                 {hasWritePermission && !settingsEditing && (
                   <Button
                     variant="outline"

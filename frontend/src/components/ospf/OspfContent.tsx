@@ -527,7 +527,7 @@ export function OspfContent() {
         <div className="p-6 pb-4 border-b border-border">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">{t("page.title")}</h1>
+              <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("page.title")}</h1>
               <p className="text-sm text-muted-foreground mt-1">
                 {t("page.subtitle")}
               </p>
@@ -685,7 +685,7 @@ export function OspfContent() {
                 {/* Parameters Card */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("overview.parameters")}</h3>
+                    <h3 className="mb-4">{t("overview.parameters")}</h3>
                     <div className="space-y-4">
                       <div>
                         <Label className="text-sm">{t("fields.routerId")}</Label>
@@ -754,7 +754,7 @@ export function OspfContent() {
                 {/* Options Card */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("fields.options")}</h3>
+                    <h3 className="mb-4">{t("fields.options")}</h3>
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
                         <Checkbox
@@ -809,7 +809,7 @@ export function OspfContent() {
                 <Card className="col-span-2">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold">{t("overview.defaultInformation")}</h3>
+                      <h3 className="">{t("overview.defaultInformation")}</h3>
                       {hasWritePermission && (
                         !diEditing ? (
                           <Button size="sm" variant="outline" onClick={startEditDI}>
@@ -1319,7 +1319,7 @@ export function OspfContent() {
                 {/* SPF Timers */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("advanced.spfThrottleTimers")}</h3>
+                    <h3 className="mb-4">{t("advanced.spfThrottleTimers")}</h3>
                     <div className="space-y-4">
                       <div>
                         <Label className="text-sm">{t("advanced.delayMs")}</Label>
@@ -1358,7 +1358,7 @@ export function OspfContent() {
                 {/* Distance */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("advanced.administrativeDistance")}</h3>
+                    <h3 className="mb-4">{t("advanced.administrativeDistance")}</h3>
                     <div className="space-y-4">
                       <div>
                         <Label className="text-sm">{t("advanced.globalDistance")}</Label>
@@ -1415,7 +1415,7 @@ export function OspfContent() {
                 {/* Max Metric */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("advanced.maxMetricRouterLsa")}</h3>
+                    <h3 className="mb-4">{t("advanced.maxMetricRouterLsa")}</h3>
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
                         <Checkbox
@@ -1453,7 +1453,7 @@ export function OspfContent() {
                 {/* Graceful Restart */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("advanced.gracefulRestart")}</h3>
+                    <h3 className="mb-4">{t("advanced.gracefulRestart")}</h3>
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
                         <Checkbox
@@ -1572,7 +1572,7 @@ export function OspfContent() {
                 {/* MPLS-TE */}
                 <Card>
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("advanced.mplsTe")}</h3>
+                    <h3 className="mb-4">{t("advanced.mplsTe")}</h3>
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
                         <Checkbox
@@ -1615,7 +1615,7 @@ export function OspfContent() {
                 {/* Misc Advanced */}
                 <Card className="col-span-2">
                   <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">{t("advanced.miscellaneous")}</h3>
+                    <h3 className="mb-4">{t("advanced.miscellaneous")}</h3>
                     <div className="grid grid-cols-4 gap-4">
                       <div>
                         <Label className="text-sm">{t("advanced.ldpSyncHolddown")}</Label>

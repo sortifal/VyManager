@@ -757,7 +757,7 @@ export function ComprehensiveVLANModal({
             <TabsContent value="ip" className="space-y-4">
               {feat?.vif_ip && (
                 <>
-                  <h3 className="text-sm font-semibold">{t("fields.ipv4Settings")}</h3>
+                  <h3 className="text-sm">{t("fields.ipv4Settings")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     {feat?.vif_ip_adjust_mss && (
                       <div className="space-y-2">
@@ -857,7 +857,7 @@ export function ComprehensiveVLANModal({
             <TabsContent value="ipv6" className="space-y-4">
               {feat?.vif_ipv6 && (
                 <>
-                  <h3 className="text-sm font-semibold">{t("fields.ipv6Settings")}</h3>
+                  <h3 className="text-sm">{t("fields.ipv6Settings")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="ipv6-eui64">{t("fields.eui64Prefix")}</Label>
@@ -977,7 +977,7 @@ export function ComprehensiveVLANModal({
             <TabsContent value="dhcp" className="space-y-4">
               {feat?.vif_dhcp_options && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("fields.dhcpOptions")}</h3>
+                  <h3 className="text-sm">{t("fields.dhcpOptions")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="dhcp-client-id">{t("fields.clientId")}</Label>
@@ -1063,7 +1063,7 @@ export function ComprehensiveVLANModal({
 
               {(capabilities?.features.tcp_mss?.clamp_to_pmtu_ipv4 || capabilities?.features.tcp_mss?.clamp_to_pmtu_ipv6) && (
                 <div className="space-y-2">
-                  <h3 className="text-sm font-semibold">TCP MSS</h3>
+                  <h3 className="text-sm">TCP MSS</h3>
                   <div className="flex items-center space-x-2">
                     <Checkbox
                       id="mss-clamping"
@@ -1079,7 +1079,7 @@ export function ComprehensiveVLANModal({
 
               {feat?.vif_dhcpv6_options && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-semibold">{t("fields.dhcpv6Options")}</h3>
+                  <h3 className="text-sm">{t("fields.dhcpv6Options")}</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="dhcpv6-duid">DUID</Label>

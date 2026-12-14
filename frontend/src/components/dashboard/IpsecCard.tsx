@@ -171,11 +171,11 @@ export function IpsecCard({ onRemove, span = 1, onSpanChange, height, onHeightCh
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
             <Lock className="h-4 w-4 text-primary" />
           </div>
-          <CardTitle className="text-lg font-medium">IPSec</CardTitle>
+          <CardTitle>IPSec</CardTitle>
         </div>
         <div className="flex items-center gap-1.5">
           <Button
-            variant={autoRefresh ? "default" : "outline"}
+            variant="outline"
             size="sm"
             onClick={() => setAutoRefresh((v) => !v)}
             title={autoRefresh ? t("stream.liveVia", { status: sseStatus }) : t("stream.paused")}

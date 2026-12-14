@@ -181,7 +181,7 @@ export function DHCPRelayContent() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl font-bold text-foreground">{t("content.title")}</h1>
+                  <h1 className="text-[24px] tracking-[-0.015em] text-foreground">{t("content.title")}</h1>
                   {statusBadge}
                   {!hasWritePermission && (
                     <Badge variant="secondary">{tc("readOnly")}</Badge>
@@ -268,7 +268,7 @@ export function DHCPRelayContent() {
                 <div className="rounded-full p-4 bg-muted mb-4">
                   <Network className="h-10 w-10 text-muted-foreground/50" />
                 </div>
-                <h3 className="text-base font-semibold mb-1">{t("content.emptyTitle")}</h3>
+                <h3 className="text-base mb-1">{t("content.emptyTitle")}</h3>
                 <p className="text-sm text-muted-foreground text-center max-w-sm mb-6">
                   {t("content.emptyDescription")}
                 </p>
@@ -488,7 +488,7 @@ function DetailCard({ title, icon, children }: DetailCardProps) {
   return (
     <Card>
       <CardHeader className="pb-2 pt-4 px-4">
-        <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
+        <CardTitle className="flex items-center gap-2 text-muted-foreground">
           {icon}
           {title}
         </CardTitle>

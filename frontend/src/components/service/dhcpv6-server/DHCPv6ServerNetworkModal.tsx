@@ -151,7 +151,7 @@ export function DHCPv6ServerNetworkModal({ open, onOpenChange, network, config, 
 
               {!isEdit && (
                 <div className="space-y-3 border-t pt-4">
-                  <h3 className="text-sm font-semibold">{t("network.firstSubnet")}</h3>
+                  <h3 className="text-sm">{t("network.firstSubnet")}</h3>
                   <SubnetBasicFields
                     idPrefix="dhcpv6-network-subnet"
                     draft={draft.subnet}
